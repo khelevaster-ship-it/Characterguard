@@ -1,0 +1,710 @@
+# Credits
+CharacterGuard is AI-made (Claude, Anthropic). MIT licence.
+- Measuring scale: means and spreads of word and 4-letter-pattern frequencies over dialogue from 694 voices in
+  public-domain novels from Project Gutenberg (https://www.gutenberg.org). Only those numbers ship, no text. The full list of books is below.
+- Example script: Richard Brinsley Sheridan, The School for Scandal (1777), Project Gutenberg ebook 1929, public domain.
+  One block is deliberately moved under another character's name for the tests.
+- Test plays (Project Gutenberg): 1097, 1515, 1519, 1523, 1526, 3618, 383, 1929, 3543, 8121, 854.
+- Method: Cosine Delta, Smith and Aldridge (2011), "Improving Authorship Attribution: Optimizing Burrows' Delta Method", JQL 18(1).
+- Thanks to Project Gutenberg's volunteers.
+
+## Texts
+
+Each voice in the library was built from dialogue in public-domain novels from **Project Gutenberg** (https://www.gutenberg.org). The library stores only word-frequency measurements, not the texts. Thanks to Project Gutenberg's volunteers, who transcribed and proofread every one.
+
+There are 694 voices. Each line lists the author, followed by the Project Gutenberg ebook numbers and titles (https://www.gutenberg.org/ebooks/NUMBER).
+
+- **A. L. O. E., 1821-1893**: PG#25516 The Crown of Success; PG#26094 Hebrew Heroes: A Tale Founded on Jewish History; PG#29863 The Rambles of a Rat; PG#35533 The Haunted Room: A Tale
+- **Abbott, Edwin Abbott, 1838-1926**: PG#48843 Philochristus: Memoirs of a Disciple of the Lord; PG#54223 Onesimus: Memoirs of a Disciple of St. Paul; PG#56843 Silanus the Christian
+- **Abbott, Jacob, 1803-1879**: PG#11140 Rollo at Play; Or, Safe Amusements; PG#12260 Jonas on a Farm in Winter; PG#14475 Mary Erskine
+- **Adams, Andy, 1859-1935**: PG#1987 The Outlet; PG#12281 Cattle Brands: A Collection of Western Camp-Fire Stories; PG#12791 Wells Brothers: The Young Cattle Kings; PG#12797 The Log of a Cowboy: A Narrative of the Old Trail Days
+- **Adams, F. Colburn (Francis Colburn), 1850-1891**: PG#4677 Our World; Or, the Slaveholder's Daughter; PG#4680 Manuel Pereira; Or, The Sovereign Rule of South Carolina; PG#4958 Justice in the By-Ways, a Tale of Life; PG#4959 The Life and Adventures of Maj. Roger Sherman Potter
+- **Aiken, Albert W., 1846-1894**: PG#58940 The Wolf Demon; or, The Queen of the Kanawha; PG#65087 Ben, the Trapper; Or, The Mountain Demon: A Tale of the Black Hills; PG#65527 Dead Shot; Or, The White Vulture: A Romance of the Yellowstone; PG#66064 The Border Riflemen; or, The Forest Fiend. A Romance of the Black-Hawk Uprising
+- **Aimwell, Walter, 1822-1859**: PG#18153 Oscar; Or, The Boy Who Had His Own Way; PG#67723 Whistler; or, The Manly Boy; PG#67950 Marcus; or, The Boy-Tamer; PG#72775 Clinton
+- **Ainsworth, William Harrison, 1805-1882**: PG#2866 Windsor Castle; PG#11082 Old Saint Paul's: A Tale of the Plague and the Fire; PG#16215 Jack Sheppard: A Romance; PG#23564 Rookwood
+- **Alcock, Deborah, 1835-1913**: PG#40346 The Spanish brothers; PG#49782 The Czar; PG#49915 By far Euphrates; PG#77308 Under the Southern Cross
+- **Alcott, Louisa May, 1832-1888**: PG#163 Flower Fables; PG#514 Little Women; PG#2726 Eight Cousins; PG#2786 Jack and Jill
+- **Aldrich, Thomas Bailey, 1836-1907**: PG#1948 The Story of a Bad Boy; PG#5435 The Stillwater Tragedy
+- **Alexander, Mrs., 1825-1902**: PG#18418 A Crooked Path: A Novel; PG#41740 Ralph Wilton's weird; PG#49714 At Bay
+- **Alger, Horatio, Jr., 1832-1899**: PG#293 Paul Prescott's Charge; PG#296 The Cash Boy; PG#399 Cast Upon the Breakers; PG#462 The Errand Boy; Or, How Phil Brent Won Success
+- **Allen, Grant, 1848-1899**: PG#4340 The British Barbarians; PG#4396 The Woman Who Did; PG#5832 Recalled to Life; PG#5869 Michael's Crag
+- **Allen, James Lane, 1849-1925**: PG#2316 The Choir Invisible; PG#3791 The Reign of Law; a tale of the Kentucky hemp fields; PG#9179 The Bride of the Mistletoe; PG#11532 A Kentucky Cardinal: A Story
+- **Allen, Willis Boyd, 1855-1938**: PG#43008 Around the Yule Log; PG#66956 Silver Rags
+- **Allonby, Edith, 1875-1905**: PG#64223 Jewel sowers: a novel; PG#75316 The fulfilment; PG#76409 Marigold
+- **Altsheler, Joseph A. (Joseph Alexander), 1862-1919**: PG#1078 The Scouts of the Valley; PG#3653 The Guns of Bull Run: A Story of the Civil War's Eve; PG#3811 The Star of Gettysburg: A Story of Southern High Tide; PG#5207 The Guns of Shiloh: A Story of the Great Western Campaign
+- **Anderson, Sherwood, 1876-1941**: PG#416 Winesburg, Ohio: A Group of Tales of Ohio Small Town Life; PG#7045 Marching Men; PG#7048 Triumph of the Egg, and Other Stories; PG#7414 Poor White: A Novel
+- **Andrews, Mary Raymond Shipman, 1860-1936**: PG#15496 The Militants Stories of Some Parsons, Soldiers, and Other Fighters in the World; PG#15796 Joy in the Morning
+- **Anstey, F., 1856-1934**: PG#26853 Vice Versa; or, A Lesson to Fathers; PG#27284 The Talking Horse, and Other Tales; PG#27507 The Giant's Robe; PG#28459 In Brief Authority
+- **Arthur, T. S. (Timothy Shay), 1809-1885**: PG#4586 Danger; Or, Wounded in the House of a Friend; PG#4587 Finger Posts on the Way of Life; PG#4588 The Allen House; Or, Twenty Years Ago and Now; PG#4589 All's for the Best
+- **Atherton, Gertrude Franklin Horn, 1857-1948**: PG#491 Rezanov; PG#3706 The Valiant Runaways; PG#6091 Senator North; PG#6884 Sleeping Fires: a Novel
+- **Aumonier, Stacy, 1887-1928**: PG#74926 The golden windmill, and other stories; PG#77648 The friends, and other stories; PG#78481 Miss Bracegirdle and others
+- **Austen, Jane, 1775-1817**: PG#105 Persuasion; PG#121 Northanger Abbey; PG#141 Mansfield Park; PG#158 Emma
+- **Austin, F. Britten (Frederick Britten), 1885-1941**: PG#60530 Battlewrack; PG#65837 On the Borderland
+- **Austin, Jane G. (Jane Goodwin), 1831-1894**: PG#4676 Outpost; PG#22052 Standish of Standish: A Story of the Pilgrims; PG#67608 Betty Alden: The first-born daughter of the Pilgrims
+- **Austin, Mary, 1868-1934**: PG#35502 The Basket Woman: A Book of Indian Tales for Children; PG#38592 A Woman of Genius; PG#61530 Outland
+- **Avery, Harold, 1867-1943**: PG#10027 The Triple Alliance, Its Trials and Triumphs; PG#29415 Soldiers of the Queen; PG#31231 Under Padlock and Seal; PG#33680 Highway Pirates; or, The Secret Place at Coverthorne
+- **Ayres, Ruby M. (Ruby Mildred), 1883-1955**: PG#17446 The Second Honeymoon; PG#30286 The Phantom Lover; PG#30817 The Beggar Man
+- **Bacheller, Irving, 1859-1950**: PG#2799 Eben Holden: A Tale of the North Country; PG#7486 The Master of Silence: A Romance; PG#11503 Keeping up with Lizzie; PG#12102 Darrel of the Blessed Isles
+- **Badger, Jos. E. (Joseph Edward), 1848-1909**: PG#783 The Lost City; PG#66227 Delaware Tom; or, The Traitor Guide; PG#66248 The Texas Hawks; or, The Strange Decoy; PG#66407 The Scarlet Shoulders; or, The Miner Rangers
+- **Bailey, Arthur Scott, 1877-1949**: PG#5727 The tale of Freddie Firefly; PG#6754 The tale of Brownie Beaver
+- **Baker, Sarah S. (Sarah Schoonmaker), 1824-1906**: PG#22195 Little Tora, The Swedish Schoolmistress and Other Stories; PG#28349 The Golden House; PG#56819 The Babes in the Basket; or, Daph and Her Charge; PG#68677 Timid Lucy
+- **Ballantyne, R. M. (Robert Michael), 1825-1894**: PG#646 The Coral Island: A Tale of the Pacific Ocean; PG#6357 Snowflakes and Sunbeams; Or, The Young Fur-traders: A Tale of the Far North; PG#10929 The Dog Crusoe and His Master: A Story of Adventure in the Western Prairies; PG#11602 The World of Ice
+- **Ballou, Maturin M. (Maturin Murray), 1820-1895**: PG#4675 The Sea-Witch; Or, The African Quadroon: A Story of the Slave Coast; PG#4795 The Circassian Slave, or, the Sultan's favorite : a story of Constantinople and the Caucasus; PG#4956 The Duke's Prize; a Story of Art and Heart in Florence; PG#4957 The Heart's Secret; Or, the Fortunes of a Soldier: a Story of Love and the Low Latitudes.
+- **Bangs, John Kendrick, 1862-1922**: PG#2618 A House-Boat on the Styx; PG#3162 The Enchanted Typewriter; PG#3169 The Pursuit of the House-Boat; PG#3324 A Rebellious Heroine
+- **Barbour, Ralph Henry, 1870-1944**: PG#6487 The New Boy at Hilltop, and Other Stories; PG#37021 Four Afloat: Being the Adventures of the Big Four on the Water; PG#45689 The Arrival of Jimpson, and Other Stories for Boys about Boys; PG#54190 The Spirit of the School
+- **Barclay, Florence L. (Florence Louisa), 1862-1921**: PG#3659 The Rosary; PG#16368 The White Ladies of Worcester: A Romance of the Twelfth Century; PG#26235 The Mistress of Shenstone; PG#33309 Through the Postern Gate: A Romance in Seven Days
+- **Baring, Maurice, 1874-1945**: PG#2492 Orpheus in Mayfair, and Other Stories and Sketches; PG#42702 Passing By; PG#42703 Overlooked; PG#71285 Dead letters
+- **Baring-Gould, S. (Sabine), 1834-1924**: PG#30354 The Broom-Squire; PG#40631 In the Roar of the Sea; PG#42011 Pabo, the Priest: A Novel; PG#44455 Noémi
+- **Barr, Amelia E., 1831-1919**: PG#287 Remember the Alamo; PG#787 The Man Between: An International Romance; PG#5757 The Maid of Maiden Lane; PG#6806 The Hallam Succession
+- **Barr, Robert, 1850-1912**: PG#4982 A Rock in the Baltic; PG#8668 Revenge!; PG#8681 The Face and the Mask; PG#8716 The Strong Arm
+- **Barrie, J. M. (James Matthew), 1860-1937**: PG#16 Peter Pan; PG#1376 The Little White Bird; Or, Adventures in Kensington Gardens; PG#5093 The Little Minister
+- **Bartlett, Frederick Orin, 1876-1945**: PG#28315 One way out; PG#76048 Big Laurel; PG#76684 New lives for old; PG#78046 Joan and Co.
+- **Bates, Arlo, 1850-1918**: PG#8522 The Puritans; PG#8570 The Philistines; PG#8671 The Pagans; PG#40312 The Intoxicated Ghost, and other stories
+- **Baum, L. Frank (Lyman Frank), 1856-1919**: PG#55 The Wonderful Wizard of Oz; PG#419 The Magic of Oz; PG#420 Dorothy and the Wizard in Oz; PG#436 The Master Key An Electrical Fairy Tale Founded Upon the Mysteries of Electricity
+- **Beach, Rex, 1877-1949**: PG#4082 The Barrier; PG#5062 The Winds of Chance; PG#5076 The Spoilers; PG#5086 Rainbow's End
+- **Beck, L. Adams (Lily Adams), 1862-1931**: PG#1853 The ninth vibration and other stories; PG#8434 "The Ladies": A Shining Constellation of Wit and Beauty; PG#65311 The Chaste Diana; PG#65312 The Divine Lady: A Romance of Nelson and Emma Hamilton
+- **Becke, Louis, 1855-1913**: PG#3818 By Reef and Palm; PG#12798 By Rock and Pool on an Austral Shore, and Other Stories; PG#23440 Edward Barry South Sea Pearler; PG#23821 Yorke The Adventurer
+- **Bedford-Jones, H. (Henry), 1887-1949**: PG#30979 Nuala O'Malley; PG#35078 The Mesa Trail; PG#60795 Arizona Argonauts; PG#60796 The Second Mate
+- **Bell, J. J. (John Joy), 1871-1934**: PG#9873 Till the Clock Stops; PG#12269 Wee Macgreegor Enlists; PG#60310 Kitty Carstairs; PG#63806 Courtin' Christina
+- **Bellamy, Edward, 1850-1898**: PG#624 Looking Backward, 2000 to 1887; PG#6903 Miss Ludington's Sister; PG#7052 Dr. Heidenhoff's Process; PG#7303 Equality
+- **Belloc, Hilaire, 1870-1953**: PG#47860 The Mercy of Allah; PG#60967 A Change in the Cabinet; PG#66103 Lambkin's Remains; PG#66671 Mr. Clutterbuck's Election
+- **Bennett, Arnold, 1867-1931**: PG#2813 The Grand Babylon Hôtel; PG#4734 The Grim Smile of the Five Towns; PG#5247 The Old Wives' Tale; PG#10658 Hilda Lessways
+- **Benson, Arthur Christopher, 1862-1925**: PG#4510 Watersprings; PG#4612 The Altar Fire; PG#15964 The Child of the Dawn; PG#16438 Memoirs of Arthur Hamilton, B. A. of Trinity College, Cambridge Extracted from His Letters and Diaries, with Reminiscences of His Conversation by His Friend Christopher Carr of the Same College
+- **Benson, E. F. (Edward Frederic), 1867-1940**: PG#2072 Michael; PG#6840 Queen Lucia; PG#25919 Miss Mapp; PG#28999 Daisy's Aunt
+- **Benson, Robert Hugh, 1871-1914**: PG#11626 The Dawn of All; PG#14021 Lord of the World; PG#14275 The Necromancers; PG#15808 The History of Richard Raynal, Solitary
+- **Benson, Stella, 1892-1933**: PG#11324 This Is the End; PG#14907 Living Alone; PG#60346 I Pose; PG#67195 The Poor Man
+- **Beresford, J. D. (John Davys), 1873-1947**: PG#15116 The Jervaise Comedy; PG#27188 The Wonder; PG#53028 The Hampdenshire Wonder; PG#53611 Goslings
+- **Besant, Walter, 1836-1901**: PG#16129 In Luck at Last; PG#34738 The Ivory Gate, a new edition; PG#42618 The Lady of Lynn; PG#47098 All Sorts and Conditions of Men: An Impossible Story
+- **Biggers, Earl Derr, 1884-1933**: PG#1814 The Agony Column; PG#30836 Seven Keys to Baldpate; PG#56077 Love Insurance; PG#73771 The house without a key
+- **Bindloss, Harold, 1866-1945**: PG#3663 The Girl from Keller's; PG#9778 Vane of the Timberlands; PG#10076 Lister's Great Adventure; PG#10930 The Buccaneer Farmer Published in England under the Title "Askew's Victory"
+- **Bird, Robert Montgomery, 1806-1854**: PG#13970 Nick of the Woods; Or, Adventures of Prairie Life; PG#34121 Calavar; or, The Knight of The Conquest, A Romance of Mexico; PG#65637 The Hawks of Hawk-Hollow: A Tradition of Pennsylavania
+- **Birmingham, George A., 1865-1950**: PG#10538 Hyacinth; PG#19586 The Simpkins Plot; PG#21394 Priscilla's Spies; PG#23946 Lalage's Lovers
+- **Black, William, 1841-1898**: PG#15587 Macleod of Dare; PG#16217 Prince Fortunatus; PG#17308 Sunrise; PG#24094 The Beautiful Wretch; The Pupil of Aurelius; and The Four Macnicols
+- **Blackmore, R. D. (Richard Doddridge), 1825-1900**: PG#840 Lorna Doone: A Romance of Exmoor; PG#6824 Mary Anerley: A Yorkshire Tale; PG#7112 Erema; Or, My Father's Sin; PG#7435 Springhaven: A Tale of the Great War
+- **Blackwood, Algernon, 1869-1951**: PG#5894 The Extra Day; PG#6021 A Prisoner in Fairyland (The Book That 'Uncle Paul' Wrote); PG#9964 The Centaur
+- **Blanchard, Amy Ella, 1856-1926**: PG#19025 A Sweet Little Maid; PG#26208 Three Little Cousins; PG#28966 A Dear Little Girl at School; PG#30007 A Dear Little Girl's Thanksgiving Holidays
+- **Bloundelle-Burton, John, 1850-1917**: PG#33643 In the Day of Adversity; PG#52102 Across the Salt Seas: A Romance of the War of Succession; PG#52209 The Silent Shore: A Romance; PG#52210 The Hispaniola Plate (1683-1893)
+- **Boldrewood, Rolf, 1826-1915**: PG#1198 Robbery under Arms A Story of Life and Adventure in the Bush and in the Australian Goldfields; PG#34240 Nevermore; PG#35165 The Crooked Stick; Or, Pollie's Probation; PG#35431 A Modern Buccaneer
+- **Bonner, Geraldine, 1870-1930**: PG#9775 Treasure and Trouble Therewith: A Tale of California; PG#19113 The Emigrant Trail; PG#63911 Hard-Pan: A Story of Bonanza Fortunes; PG#69322 The leading lady
+- **Boothby, Guy, 1867-1905**: PG#21640 A Bid for Fortune; Or, Dr. Nikola's Vendetta; PG#32132 "Long Live the King!"; PG#33610 Pharos, The Egyptian: A Romance; PG#35277 The Childerbridge Mystery
+- **Bosher, Kate Langley, 1865-1932**: PG#6075 Miss Gibbie Gault; PG#12971 The Man in Lonely Land; PG#12972 People Like That: A Novel; PG#15571 Mary Cary: "Frequently Martha"
+- **Bowen, Marjorie, 1888-1952**: PG#42521 God and the King; PG#48200 The Rake's Progress; PG#48767 The Quest of Glory; PG#48963 The Viper of Milan: A Romance of Lombardy
+- **Bower, B. M., 1871-1940**: PG#538 Jean of the Lazy A; PG#938 Good Indian; PG#1014 The Lure of the Dim Trails; PG#1204 Cabin Fever
+- **Boyesen, Hjalmar Hjorth, 1848-1895**: PG#299 Tales from Two Hemispheres; PG#784 Boyhood in Norway: Stories of Boy-Life in the Land of the Midnight Sun; PG#53070 The Modern Vikings: Stories of Life and Sport in the Norseland
+- **Braddon, M. E. (Mary Elizabeth), 1835-1915**: PG#8954 Lady Audley's Secret; PG#9052 The Golden Calf; PG#9102 Run to Earth: A Novel; PG#9189 Henry Dunbar: A Novel
+- **Brady, Cyrus Townsend, 1861-1920**: PG#20515 The Eagle of the Empire: A Story of Waterloo; PG#20791 For Love of Country: A Story of Land and Sea in the Days of the Revolution; PG#52540 The Grip of Honor: A Story of Paul Jones and the American Revolution
+- **Bramah, Ernest, 1868-1942**: PG#1076 The Wallet of Kai Lung; PG#1077 The Mirror of Kong Ho; PG#12932 Four Max Carrados Detective Stories; PG#34522 The Secret of the League: The Story of a Social War
+- **Brame, Charlotte M., 1836-1884**: PG#2374 Dora Thorne; PG#11970 Wife in Name Only; PG#12886 The Coquette's Victim Everyday Life Library No. 1; PG#13162 Coralie Everyday Life Library No. 2
+- **Brand, Max, 1892-1944**: PG#1897 The Seventh Man; PG#10066 Gunman's Reckoning; PG#11195 Alcatraz; PG#11880 Ronicky Doone
+- **Brandeis, Madeline, 1897-1937**: PG#36333 Little Erik of Sweden; PG#40592 The Little Spanish Dancer; PG#40608 Mitz and Fritz of Germany
+- **Brazil, Angela, 1869-1947**: PG#7820 Monitress Merle; PG#18019 The Luckiest Girl in the School; PG#20163 The Jolliest School of All; PG#20730 For the Sake of the School
+- **Brebner, Percy James, 1864-1922**: PG#6374 Princess Maritza; PG#9849 The Brown Mask; PG#13312 The Light That Lures; PG#34468 Christopher Quarles: College Professor and Master Detective
+- **Brontë, Charlotte, 1816-1855**: PG#1028 The Professor; PG#9182 Villette; PG#30486 Shirley
+- **Broster, D. K. (Dorothy Kathleen), 1877-1950**: PG#59937 The Yellow Poppy; PG#65039 Sir Isumbras at the Ford; PG#66166 The Wounded Name; PG#72918 The flight of the heron
+- **Broughton, Rhoda, 1840-1920**: PG#12304 Nancy: A Novel; PG#34428 Alas! A Novel; PG#35548 Doctor Cupid: A Novel; PG#45178 Red as a Rose is She: A Novel
+- **Brown, Abbie Farwell, 1871-1927**: PG#13905 John of the Woods; PG#32226 The Flower Princess
+- **Brown, Alice, 1857-1948**: PG#9367 Meadow Grass: Tales of New England Life; PG#9370 Tiverton Tales; PG#24540 Country Neighbors; PG#29366 The Prisoner
+- **Brown, Charles Brockden, 1771-1810**: PG#792 Wieland; Or, The Transformation: An American Tale; PG#8223 Edgar Huntly; or, Memoirs of a Sleep-Walker; PG#8404 Jane Talbot
+- **Brown, William Wells, 1814?-1884**: PG#241 Clotelle; Or, The Colored Heroine, a tale of the Southern States; Or, The President's Daughter; PG#2046 Clotel; Or, The President's Daughter; PG#2095 Clotelle: A Tale of the Southern States
+- **Browne, George Waldo, 1851-1930**: PG#34792 Where Duty Called; or, In Honor Bound; PG#54930 Little Snap the Postboy; Or, Working for Uncle Sam; PG#67404 Cavalry Curt; Or, The Wizard Scout of the Army; PG#68532 Little Hickory; or, Ragged Rob's young republic
+- **Bryden, H. A. (Henry Anderson), 1854-1937**: PG#32914 Tales of South Africa; PG#38168 From Veldt Camp Fires; PG#43114 The Gold Kloof
+- **Buchan, John, 1875-1940**: PG#558 The Thirty-Nine Steps; PG#559 Greenmantle; PG#560 Mr. Standfast; PG#611 Prester John
+- **Buchanan, Robert Williams, 1841-1901**: PG#55325 Matt: A Story of A Caravan; PG#55337 Lady Kilpatrick
+- **Bullen, Frank Thomas, 1857-1915**: PG#1356 The Cruise of the "Cachalot" Round the World After Sperm Whales; PG#65476 A Bounty Boy Being Some Adventures of a Christian Barbarian on an Unpremeditated Trip Round the World
+- **Burnett, Frances Hodgson, 1849-1924**: PG#113 The Secret Garden; PG#137 Sara Crewe; Or, What Happened at Miss Minchin's Boarding School; PG#146 A Little Princess Being the whole story of Sara Crewe now told for the first time; PG#384 The Lost Prince
+- **Burnham, Clara Louise, 1854-1927**: PG#2778 Jewel: A Chapter in Her Life; PG#16448 Jewel's Story Book; PG#52110 The Key Note: A Novel; PG#53049 Instead of the Thorn: A Novel
+- **Burroughs, Edgar Rice, 1875-1950**: PG#62 A princess of Mars; PG#64 The gods of Mars; PG#68 The warlord of Mars; PG#72 Thuvia, maid of Mars
+- **Butler, Ellis Parker, 1869-1937**: PG#1285 The Water Goats, and Other Troubles; PG#3427 Kilo : being the love story of Eliph' Hewlitt, book agent; PG#44151 Perkins of Portland: Perkins The Great
+- **Butler, Samuel, 1835-1902**: PG#1906 Erewhon; Or, Over the Range; PG#1971 Erewhon Revisited Twenty Years Later, Both by the Original Discoverer of the Country and by His Son; PG#2084 The Way of All Flesh
+- **Butterworth, Hezekiah, 1839-1905**: PG#14881 The Log School-House on the Columbia; PG#17616 Little Sky-High; Or, The Surprising Doings of Washee-Washee-Wang; PG#25672 In The Boyhood of Lincoln A Tale of the Tunker Schoolmaster and the Times of Black Hawk; PG#28915 Zigzag Journeys in Northern Lands; The Rhine to the Arctic; A Summer Trip of the Zigzag Club Through Holland, Germany, Denmark, Norway, and Sweden
+- **Cable, George Washington, 1844-1925**: PG#9838 Strong Hearts; PG#9839 The Cavalier; PG#10234 Old Creole Days: A Story of Creole Life; PG#12280 The Grandissimes
+- **Cahan, Abraham, 1860-1951**: PG#2803 The Rise of David Levinsky; PG#36715 Yekl: A Tale of the New York Ghetto; PG#39166 The White Terror and The Red: A Novel of Revolutionary Russia; PG#43028 The Imported Bridegroom, and Other Stories of the New York Ghetto
+- **Caine, Hall, Sir, 1853-1931**: PG#1303 The Scapegoat; PG#8407 The Christian: A Story; PG#14262 The Shadow of a Crime: A Cumbrian Romance; PG#14597 The Woman Thou Gavest Me; Being the Story of Mary O'Neill
+- **Cambridge, Ada, 1844-1926**: PG#4218 Sisters; PG#40659 Materfamilias; PG#50476 The Three Miss Kings: An Australian Story
+- **Cannan, Gilbert, 1884-1955**: PG#29500 Mummery: A Tale of Three Idealists; PG#43423 Old Mole Being the Surprising Adventures in England of Herbert Jocelyn Beenham, M.A., Sometime Sixth-Form Master at Thrigsby Grammar School in the County of Lancaster; PG#48487 Young Earnest: The Romance of a Bad Start in Life; PG#52729 Round the Corner Being the Life and Death of Francis Christopher Folyat, Bachelor of Divinity, and Father of a Large Family
+- **Capes, Bernard, 1854-1918**: PG#14045 At a Winter's Fire; PG#66415 The Lake of Wine; PG#66489 Our Lady of Darkness
+- **Carey, Rosa Nouchette, 1840-1909**: PG#4005 Herb of Grace; PG#6850 Esther : a book for girls; PG#16080 Uncle Max; PG#22883 Doctor Luttrell's First Patient
+- **Carroll, Lewis, 1832-1898**: PG#11 Alice's Adventures in Wonderland; PG#12 Through the Looking-Glass; PG#620 Sylvie and Bruno; PG#19002 Alice's Adventures Under Ground Being a facsimile of the original Ms. book afterwards developed into "Alice's Adventures in Wonderland"
+- **Carryl, Guy Wetmore, 1873-1904**: PG#30448 The Lieutenant-Governor: A Novel; PG#38020 The Transgression of Andrew Vane: A Novel; PG#43216 Zut, and Other Parisians
+- **Castlemon, Harry, 1842-1915**: PG#6958 Frank on the Lower Mississippi; PG#12405 Frank, the Young Naturalist; PG#12808 Frank on a Gun-Boat; PG#17349 Frank among the Rancheros
+- **Cather, Willa, 1873-1947**: PG#24 O Pioneers!; PG#44 The Song of the Lark; PG#94 Alexander's Bridge; PG#242 My Ántonia
+- **Catherwood, Mary Hartwell, 1847-1902**: PG#6909 Old Caravan Days; PG#12199 The Chase of Saint-Castin and Other Stories of the French in the New World; PG#18423 Old Kaskaskia; PG#18631 The Lady of Fort St. John
+- **Chambers, Robert W. (Robert William), 1865-1933**: PG#4984 The Hidden Children; PG#5748 In Secret; PG#6893 In the Quarter; PG#7492 The Fighting Chance
+- **Chappell, George S. (George Shepard), 1877-1946**: PG#66605 Sarah of the Sahara: A Romance of Nomads Land; PG#67913 My Northern Exposure: The Kawa at the Pole
+- **Charles, Elizabeth Rundle, 1828-1896**: PG#35346 The Ravens and the Angels, with Other Stories and Parables; PG#36433 Chronicles of the Schonberg-Cotta Family; PG#61247 Attila and His Conquerors: A Story of the Days of St. Patrick and St. Leo the Great; PG#75740 The Draytons and the Davenants
+- **Chase, Josephine, -1931**: PG#4940 Grace Harlowe's Senior Year at High School; PG#5404 Grace Harlowe's Overland Riders on the Great American Desert; PG#6858 Grace Harlowe's Second Year at Overton College; PG#9901 Grace Harlowe's Return to Overton Campus
+- **Chesnutt, Charles W. (Charles Waddell), 1858-1932**: PG#472 The House Behind the Cedars; PG#11057 The Wife of his Youth and Other Stories of the Color Line, and Selected Essays; PG#11228 The Marrow of Tradition; PG#11666 The Conjure Woman
+- **Chesterton, G. K. (Gilbert Keith), 1874-1936**: PG#204 The innocence of Father Brown; PG#223 The wisdom of Father Brown; PG#1695 The Man Who Was Thursday: A Nightmare; PG#1696 The Club of Queer Trades
+- **Cheyney, Edward G. (Edward Gheen), 1878-1950**: PG#57147 Scott Burton and the Timber Thieves; PG#57194 Scott Burton on the Range; PG#61908 Scott Burton in the Blue Ridge
+- **Child, Lydia Maria, 1802-1880**: PG#9982 Philothea: A Grecian Romance; PG#10549 A Romance of the Republic; PG#67832 Autumnal leaves: tales and sketches in prose and rhyme
+- **Cholmondeley, Mary, 1859-1925**: PG#14885 Red Pottage; PG#18834 Prisoners: Fast Bound In Misery And Iron; PG#37781 Notwithstanding; PG#40408 A Devotee: An Episode in the Life of a Butterfly
+- **Chopin, Kate, 1850-1904**: PG#160 The Awakening, and Selected Short Stories; PG#23810 At Fault; PG#46650 Bayou Folk
+- **Church, Alfred John, 1829-1912**: PG#41471 Callias: A Tale of the Fall of Athens; PG#42197 With the King at Oxford: A Tale of the Great Rebellion; PG#60182 A Young Macedonian in the Army of Alexander the Great
+- **Clay, Bertha M., 1865-1922**: PG#71769 A tragedy of love and hate; PG#74270 A woman's trust; or, Lady Elaine's martyrdom; PG#74340 In love's hands; PG#74670 Loved and lost
+- **Clouston, J. Storer (Joseph Storer), 1870-1944**: PG#1613 Count Bunker Being a Bald Yet Veracious Chronicle Containing Some Further Particulars of Two Gentlemen Whose Previous Careers Were Touched Upon in a Tome Entitled "The Lunatic at Large"; PG#5120 Vandrad the Viking; Or, The Feud and the Spell; PG#9852 The Man from the Clouds; PG#20485 The Lunatic at Large
+- **Cobb, Irvin S. (Irvin Shrewsbury), 1876-1944**: PG#22530 From Place to Place; PG#24799 The Escape of Mr. Trimm His Plight and other Plights; PG#24936 The Thunders of Silence; PG#27439 Sundry Accounts
+- **Cobb, Thomas, 1854-1932**: PG#18280 Enter Bridget; PG#30446 The Bountiful Lady Or, How Mary was changed from a very Miserable Little Girl to a very Happy One; PG#31371 The Little Clown
+- **Cody, H. A. (Hiram Alfred), 1872-1948**: PG#8198 The Fourth Watch; PG#15382 Jess of the Rebel Trail; PG#16698 The King's Arrow: A Tale of the United Empire Loyalists; PG#16699 Glen of the High North
+- **Coleridge, Christabel R. (Christabel Rose), 1843-1921**: PG#43121 Amethyst: The Story of a Beauty; PG#43148 An English Squire; PG#43149 Waynflete; PG#43150 The Constant Prince
+- **Collingwood, Harry, 1851-1922**: PG#21068 Under the Meteor Flag: Log of a Midshipman during the French Revolutionary War; PG#27906 The Voyage of the Aurora; PG#35528 The Secret of the Sands; Or, The "Water Lily" and her Crew
+- **Collins, E. Burke, Mrs., 1848-1902**: PG#46363 Her Dark Inheritance; PG#70139 A bitter reckoning;; PG#76634 Lillian's vow
+- **Collins, Wilkie, 1824-1889**: PG#155 The Moonstone; PG#170 The Haunted Hotel: A Mystery of Modern Venice; PG#583 The Woman in White; PG#1438 No Name
+- **Colton, Arthur, 1868-1943**: PG#6862 The Belted Seas; PG#41963 "The Debatable Land": A Novel; PG#50270 The Delectable Mountains; PG#50272 The Cruise of The Violetta
+- **Comfort, Will Levington, 1878-1932**: PG#6351 Red Fleece; PG#11655 Fate Knocks at the Door: A Novel; PG#46152 The Last Ditch; PG#68390 Down among men
+- **Comstock, Harriet T. (Harriet Theresa), 1860-1943**: PG#14858 The Man Thou Gavest; PG#20424 A Son of the Hills; PG#22998 Janet of the Dunes; PG#31366 A Little Dusky Hero
+- **Conklin, Nathaniel, Mrs., 1841-1900**: PG#10322 Miss Prudence: A Story of Two Girls' Lives.; PG#37003 Tessa Wadsworth's Discipline: A Story of the Development of a Young Girl's Life; PG#42408 Growing Up: A Story of the Girlhood of Judith Mackenzie
+- **Connington, J. J., 1880-1947**: PG#64567 Nordenholt's Million; PG#71351 Murder in the maze; PG#72816 The case with nine solutions; PG#73126 Mystery at Lynden Sands
+- **Connor, Ralph, 1860-1937**: PG#3241 Corporal Cameron of the North West Mounted Police: A Tale of the Macleod Trail; PG#3242 The Doctor : A Tale of the Rockies; PG#3243 Glengarry School Days: A Story of Early Days in Glengarry; PG#3244 To Him That Hath: A Tale of the West of Today
+- **Conquest, Joan, 1883-1941**: PG#15242 Desert Love; PG#15721 The Hawk of Egypt; PG#15841 Leonie of the Jungle; PG#61014 Zarah the Cruel
+- **Conrad, Joseph, 1857-1924**: PG#219 Heart of Darkness; PG#220 The Secret Sharer; PG#451 The Shadow Line: A Confession; PG#493 Falk: A Reminiscence
+- **Cooke, John Esten, 1830-1886**: PG#8424 Mohun; Or, the Last Days of Lee and His Paladins. Final Memoirs of a Staff Officer Serving in Virginia. from the Mss. of Colonel Surry, of Eagle's Nest.; PG#10560 The Last of the Foresters Or, Humors on the Border; A story of the Old Virginia Frontier; PG#23283 The Youth of Jefferson Or, a Chronicle of College Scrapes at Williamsburg, in Virginia, A.D. 1764
+- **Coolidge, Susan, 1835-1905**: PG#5141 What Katy Did at School; PG#8994 What Katy Did; PG#8995 What Katy Did Next; PG#15798 Clover
+- **Cooper, James Fenimore, 1789-1851**: PG#940 The Last of the Mohicans; A narrative of 1757; PG#1880 The Pathfinder; Or, The Inland Sea; PG#2275 The Pioneers; Or, The Sources of the Susquehanna; PG#2282 Tales for Fifteen; Or, Imagination and Heart
+- **Corbett, George, Mrs., 1846-1930**: PG#56876 New Amazonia: A Foretaste of the Future; PG#58082 The Adventures of an Ugly Girl; PG#62824 When the Sea Gives Up Its Dead: A Thrilling Detective Story; PG#70924 The adventures of Dora Bell, detective
+- **Corelli, Marie, 1855-1924**: PG#3823 Thelma; PG#3831 The Secret Power; PG#4251 The Life Everlasting: A Reality of Romance; PG#4285 The Master-Christian
+- **Craddock, Charles Egbert, 1850-1922**: PG#5306 Down the Ravine; PG#13724 The Frontiersmen
+- **Craik, Dinah Maria Mulock, 1826-1887**: PG#496 The Little Lame Prince; PG#2351 John Halifax, Gentleman; PG#13461 Mistress and Maid: A Household Story; PG#14373 A Noble Life
+- **Crake, A. D. (Augustine David), 1836-1890**: PG#13215 Edwy the Fair or the First Chronicle of Aescendune A Tale of the Days of Saint Dunstan; PG#13305 Alfgar the Dane or the Second Chronicle of Aescendune A Tale of the Days of Edmund Ironside; PG#13375 The Rival Heirs; being the Third and Last Chronicle of Aescendune; PG#17012 The House of Walderne A Tale of the Cloister and the Forest in the Days of the Barons' Wars
+- **Crane, Stephen, 1871-1900**: PG#73 The Red Badge of Courage: An Episode of the American Civil War; PG#447 Maggie: A Girl of the Streets; PG#2364 Active Service; PG#6979 The Little Regiment, and Other Episodes of the American Civil War
+- **Crawford, F. Marion (Francis Marion), 1854-1909**: PG#3816 The Witch of Prague: A Fantastic Tale; PG#5227 Sant' Ilario; PG#5847 The Heart of Rome: A Tale of the "Lost Water"; PG#6350 Via Crucis: A Romance of the Second Crusade
+- **Crockett, S. R. (Samuel Rutherford), 1860-1914**: PG#4918 The Lilac Sunbonnet: A Love Story; PG#12191 The Red Axe; PG#13667 Bog-Myrtle and Peat Tales Chiefly of Galloway Gathered from the Years 1889 to 1895; PG#21893 Patsy
+- **Croker, B. M. (Bithia Mary), 1849?-1920**: PG#18239 The Road to Mandalay: A Tale of Burma; PG#64660 The Serpent's Tooth; PG#64892 The Real Lady Hilda: A Sketch; PG#65195 Quicksands
+- **Cross, Victoria, 1868-1952**: PG#3609 To-morrow?; PG#13017 Five Nights: A Novel; PG#13238 Six Women; PG#23732 A Girl of the Klondike
+- **Cullum, Ridgwell, 1867-1943**: PG#14482 The Story of the Foss River Ranch: A Tale of the Northwest; PG#14756 The Man in the Twilight; PG#19064 The Triumph of John Kars: A Story of the Yukon; PG#19371 The Forfeit
+- **Cupples, George, Mrs., 1839-1898**: PG#20896 Carry's Rose; or, the Magic of Kindness. A Tale for the Young; PG#21636 Bluff Crag; or, A Good Word Costs Nothing; PG#21685 The Cockatoo's Story
+- **Curtis, George William, 1824-1892**: PG#6453 The Potiphar Papers; PG#8645 Prue and I; PG#15498 Trumps
+- **Curwood, James Oliver, 1878-1927**: PG#4515 The Golden Snare; PG#4539 Back to God's Country and Other Stories; PG#4585 God's Country—And the Woman; PG#4633 Philip Steele of the Royal Northwest Mounted Police
+- **Daviess, Maria Thompson, 1872-1924**: PG#3745 The Road to Providence; PG#12931 The Daredevil; PG#13679 Andrew the Glad; PG#14863 The Tinder-Box
+- **Davis, J. Frank (James Francis), 1870-1942**: PG#73567 Back home; PG#73618 Splashes of red
+- **Davis, Rebecca Harding, 1831-1910**: PG#335 Frances Waldeaux: A Novel; PG#515 Margret Howth: A Story of To-day
+- **Davis, Richard Harding, 1864-1916**: PG#327 The Princess Aline; PG#334 Episodes in Van Bibber's Life; PG#358 The Scarlet Car; PG#403 Soldiers of Fortune
+- **Davis, William Stearns, 1877-1930**: PG#15694 A Friend of Cæsar: A Tale of the Fall of the Roman Republic. Time, 50-47 B.C.; PG#27587 A Victor of Salamis; PG#77944 The friar of Wittenberg
+- **Day, Holman, 1865-1935**: PG#4712 The Landloper: The Romance of a Man on Foot; PG#4733 When Egypt Went Broke: A Novel; PG#7931 All-Wool Morrison Time -- Today, Place -- the United States, Period of Action -- Twenty-four Hours; PG#15278 The Ramrodders: A Novel
+- **De Forest, John William, 1826-1906**: PG#12335 Overland: A Novel; PG#23182 The Brigade Commander; PG#41355 Miss Ravenel's conversion from secession to loyalty
+- **De Mille, James, 1833-1880**: PG#4506 Lost in the Fog; PG#6709 A Strange Manuscript Found in a Copper Cylinder; PG#8572 Cord and Creese; PG#8711 The Living Link: A Novel
+- **De Morgan, William, 1839-1917**: PG#28345 Somehow Good; PG#30896 When Ghost Meets Ghost; PG#44773 A Likely Story; PG#46228 It Never Can Happen Again
+- **Deeping, Warwick, 1877-1950**: PG#48115 The King Behind the King; PG#50176 The Pride of Eve; PG#52715 A Woman's War: A Novel; PG#56707 Bertrand of Brittany
+- **Defoe, Daniel, 1661?-1731**: PG#370 The Fortunes and Misfortunes of the Famous Moll Flanders; PG#376 A Journal of the Plague Year Being Observations or Memorials of the Most Remarkable Occurrences, as Well Public as Private, Which Happened in London During the Last Great Visitation in 1665. Written by a Citizen Who Continued All the While in London; PG#521 The Life and Adventures of Robinson Crusoe; PG#561 The Further Adventures of Robinson Crusoe
+- **Dehan, Richard, 1863-1932**: PG#27966 The Dop Doctor; PG#51428 That Which Hath Wings: A Novel of the Day; PG#60452 Off Sandy Hook, and other stories; PG#69202 The cost of wings, and other stories
+- **Delafield, E. M., 1890-1943**: PG#34935 Consequences; PG#37181 The War-Workers; PG#68524 The optimist; PG#69669 Messalina of the suburbs
+- **Deland, Margaret Wade Campbell, 1857-1945**: PG#2387 The Voice; PG#2685 The Way to Peace; PG#6315 The Awakening of Helena Richie; PG#6474 The Iron Woman
+- **Dell, Ethel M. (Ethel May), 1881-1939**: PG#11520 The Obstacle Race; PG#12360 The Top of the World; PG#12484 The Knave of Diamonds; PG#12516 The Way of an Eagle
+- **Dickens, Charles, 1812-1870**: PG#98 A Tale of Two Cities; PG#564 The Mystery of Edwin Drood; PG#580 The Pickwick Papers; PG#588 Master Humphrey's Clock
+- **Disraeli, Benjamin, Earl of Beaconsfield, 1804-1881**: PG#3760 Sybil, Or, The Two Nations; PG#7412 Coningsby; Or, The New Generation; PG#7816 The Voyage of Captain Popanilla; PG#7835 Lothair
+- **Diver, Maud, 1867-1945**: PG#15704 Far to seek; PG#20238 The great amulet; PG#27629 Captain Desmond, V.C.; PG#78836 Awakening
+- **Dixon, Thomas, Jr., 1864-1946**: PG#1634 The Foolish Virgin; PG#6037 The One Woman: A Story of Modern Utopia; PG#8462 The Man in Gray: A Romance of North and South; PG#24093 The Root of Evil
+- **Dodge, Mary Mapes, 1830-1905**: PG#764 Hans Brinker; Or, The Silver Skates; PG#28856 Donald and Dorothy
+- **Donnell, Annie Hamilton, 1862-1943**: PG#3419 Rebecca Mary; PG#8865 Miss Theodosia's Heartstrings; PG#9398 Gloria and Treeless Street; PG#9505 Four Girls and a Compact
+- **Doudney, Sarah, 1843-1926**: PG#28237 A Vanished Hand; PG#54596 Nelly Channell
+- **Dougall, L. (Lily), 1858-1923**: PG#16398 What Necessity Knows; PG#17279 The Mormon Prophet; PG#18054 The Zeit-Geist; PG#18086 A Dozen Ways Of Love
+- **Doughty, Francis Worcester, 1850-1917**: PG#16919 The Bradys and the Girl Smuggler; Or, Working for the Custom House; PG#26925 The Bradys Beyond Their Depth; Or, The Great Swamp Mystery; PG#37092 The Bradys' Chinese Clew; Or, The Secret Dens of Pell Street; PG#37314 The Bradys After a Chinese Princess; Or, The Yellow Fiends of 'Frisco
+- **Douglas, Amanda M., 1831-1916**: PG#20721 A Little Girl in Old Detroit; PG#20722 A Little Girl in Old Salem; PG#23779 A Little Girl in Old Quebec; PG#23780 A Little Girl in Old New York
+- **Douglas, O., 1877-1948**: PG#10899 Olivia in India; PG#12768 Penny Plain; PG#35218 The Setons; PG#53522 Ann and Her Mother
+- **Dowling, Richard, 1846-1898**: PG#42599 The Duke's Sweetheart: A Romance; PG#42600 Under St Paul's: A Romance; PG#42756 An Isle of Surrey: A Novel
+- **Doyle, Arthur Conan, 1859-1930**: PG#108 The Return of Sherlock Holmes; PG#126 The Poison Belt; PG#139 The Lost World; PG#244 A Study in Scarlet
+- **Dreiser, Theodore, 1871-1945**: PG#233 Sister Carrie: A Novel; PG#1840 The Financier: A Novel; PG#3629 The Titan; PG#5267 Sister Carrie
+- **Du Maurier, George, 1834-1896**: PG#9817 Peter Ibbetson; PG#27400 The Martian: A Novel; PG#39858 Trilby
+- **Duchess, 1855?-1897**: PG#16053 The Haunted Chamber: A Novel; PG#16137 The Hoyden; PG#16186 A Little Rebel; PG#19175 A Little Rebel: A Novel
+- **Dunbar, Paul Laurence, 1872-1906**: PG#17854 The Sport of the Gods; PG#24716 The heart of Happy Hollow; PG#25171 The uncalled
+- **Duncan, Norman, 1871-1916**: PG#19981 Doctor Luke of the Labrador; PG#24520 Harbor Tales Down North With an Appreciation by Wilfred T. Grenfell, M.D.; PG#29130 Billy Topsail & Company: A Story for Boys; PG#29696 The Cruise of the Shining Light
+- **Duncan, Sara Jeannette, 1861-1922**: PG#1168 The Pool in the Desert; PG#4547 The Story of Sonny Sahib; PG#5102 The Path of a Star; PG#5301 The Imperialist
+- **Dyson, Edward, 1865-1931**: PG#16903 The gold-stealers; PG#17045 In the Roaring Fifties; PG#17129 The Missing Link
+- **Edgeworth, Maria, 1768-1849**: PG#1473 The Absentee; PG#11121 The bracelets
+- **Edwards, Amelia B., 1831-1892**: PG#8383 Monsieur Maurice; PG#12442 In the Days of My Youth: A Novel; PG#37707 A Night on the Borders of the Black Forest
+- **Eggleston, Edward, 1837-1902**: PG#14051 The End of the World: A Love Story; PG#19896 Queer Stories for Boys and Girls; PG#23771 The Hoosier School-boy; PG#27168 The Faith Doctor: A Story of New York
+- **Eggleston, George Cary, 1839-1911**: PG#18622 Captain Sam: The Boy Scouts of 1814; PG#20849 The Big Brother: A Story of Indian War; PG#30263 A Captain in the Ranks: A Romance of Affairs; PG#37563 A Man of Honor
+- **Eliot, George, 1819-1880**: PG#145 Middlemarch; PG#507 Adam Bede; PG#550 Silas Marner
+- **Ellis, Edward Sylvester, 1840-1916**: PG#5828 In the Pecos Country; PG#6906 The Lost Trail; PG#7493 The Daughter of the Chieftain : the Story of an Indian Girl; PG#7506 The Huge Hunter; Or, The Steam Man of the Prairies
+- **Emerson, Willis George, 1856-1918**: PG#52449 Buell Hampton; PG#52458 My "Pardner" and I (Gray Rocks): A Story of the Middle-West; PG#52461 The Treasure of Hidden Valley
+- **England, George Allan, 1877-1936**: PG#7463 Darkness and Dawn; PG#12265 The Flying Legion; PG#12826 The Air Trust
+- **Evans, Augusta J. (Augusta Jane), 1835-1909**: PG#4209 At the Mercy of Tiberius; PG#4246 Beulah; PG#4553 St. Elmo; PG#15470 Inez: A Tale of the Alamo
+- **Everett-Green, Evelyn, 1856-1932**: PG#13183 In the Days of Chivalry: A Tale of the Times of the Black Prince; PG#13227 The Lord of Dynevor: A Tale of the Times of Edward the First; PG#13404 Tom Tufton's Travels; PG#13500 A Heroine of France: The Story of Joan of Arc
+- **Ewing, Juliana Horatia, 1841-1885**: PG#5601 Jan of the Windmill: A Story of the Plains; PG#16052 The Brownies and Other Tales; PG#16121 Brothers of Pity and Other Tales of Beasts and Men; PG#16540 Melchior's Dream and Other Tales
+- **Eyster, William R. (William Reynolds), 1841-1918**: PG#53422 Free Trapper's Pass; or, the Gold-seeker's Daughter!; PG#65587 Wild Nat, the Trooper; or, The Cedar Swamp Brigade; PG#68371 The luckless trapper; or, The haunted hunter
+- **Falkner, John Meade, 1858-1932**: PG#10743 Moonfleet; PG#14107 The Lost Stradivarius; PG#22943 The Nebuly Coat
+- **Fanny, Aunt, 1822-1894**: PG#28802 The Fairy Nightcaps; PG#29812 The Little Nightcap Letters; PG#29813 The Big Nightcap Letters Being the Fifth Book of the Series; PG#31483 The First Little Pet Book with Ten Short Stories in Words of Three and Four Letters
+- **Farjeon, B. L. (Benjamin Leopold), 1833-1903**: PG#42905 Great Porter Square: A Mystery. v. 1; PG#42972 Aaron the Jew: A Novel; PG#42973 The House of the White Shadows; PG#42974 Toilers of Babylon: A Novel
+- **Farnol, Jeffery, 1878-1952**: PG#2025 My Lady Caprice; PG#2424 Black Bartlemy's Treasure; PG#5257 The Broad Highway; PG#7059 Peregrine's Progress
+- **Farrar, F. W. (Frederic William), 1831-1903**: PG#12083 Eric; Or, Little by Little; PG#23127 Julian Home; PG#47825 Darkness and Dawn; Or, Scenes in the Days of Nero. An Historic Tale
+- **Fenn, George Manville, 1831-1909**: PG#20544 The Little Skipper: A Son of a Sailor; PG#21292 Brave and True Short stories for children by G. M. Fenn and Others; PG#21293 Brownsmith's Boy: A Romance in a Garden; PG#21306 Dick o' the Fens: A Tale of the Great East Swamp
+- **Fern, Fanny, 1811-1872**: PG#20561 Little Ferns For Fanny's Little Friends; PG#40814 Ruth Hall: A Domestic Tale of the Present Time; PG#41542 Rose Clark; PG#66655 A New Story Book for Children
+- **Fielding, Henry, 1707-1754**: PG#1147 A Journey from This World to the Next; PG#5256 The History of the Life of the Late Mr. Jonathan Wild the Great; PG#6593 History of Tom Jones, a Foundling
+- **Finley, Martha, 1828-1909**: PG#6440 Elsie Dinsmore; PG#9963 Elsie's Girlhood A Sequel to "Elsie Dinsmore" and "Elsie's Holidays at Roselands"; PG#13379 The Two Elsies A Sequel to Elsie at Nantucket; PG#14280 Holidays at Roselands A Sequel to Elsie Dinsmore
+- **Fitzgerald, F. Scott (Francis Scott), 1896-1940**: PG#805 This Side of Paradise; PG#4368 Flappers and Philosophers; PG#6695 Tales of the Jazz Age; PG#9830 The Beautiful and Damned
+- **Fitzhugh, Percy Keese, 1876-1950**: PG#6655 Tom Slade : Boy Scout of the Moving Pictures; PG#10316 Roy Blakeley's Adventures in Camp; PG#19522 Tom Slade at Temple Camp; PG#44172 Roy Blakeley's Motor Caravan
+- **Fleming, May Agnes, 1840-1880**: PG#2950 The Midnight Queen; PG#7063 A Terrible Secret: A Novel; PG#15317 The Baronet's Bride; Or, A Woman's Vengeance; PG#15875 The Unseen Bridegroom; Or, Wedded For a Week
+- **Fletcher, J. S. (Joseph Smith), 1863-1935**: PG#9297 The Orange-Yellow Diamond; PG#9807 Scarhaven Keep; PG#29304 In the Days of  Drake; PG#40603 The Root of All Evil
+- **Flint, Homer Eon, 1888-1924**: PG#5699 The Emancipatrix; PG#5703 The Lord of Death and the Queen of Life; PG#5965 The Devolutionist and the Emancipatrix
+- **Foote, Mary Hallock, 1847-1938**: PG#8219 The Desert and the Sown; PG#8506 In Exile, and Other Stories; PG#8538 A Touch of Sun, and Other Stories; PG#36625 The Cup of Trembling, and Other Stories
+- **Footner, Hulbert, 1879-1944**: PG#16289 The Fur Bringers: A Story of the Canadian Northwest; PG#25875 The Woman from Outside [On Swan River]; PG#26283 The Huntress; PG#57088 The Owl Taxi
+- **Ford, Ford Madox, 1873-1939**: PG#2775 The Good Soldier; PG#26698 Privy Seal: His Last Venture; PG#27432 The Fifth Queen Crowned; PG#30188 The Fifth Queen: And How She Came to Court
+- **Ford, Paul Leicester, 1865-1902**: PG#5719 Janice Meredith: A Story of the American Revolution; PG#14532 The Honorable Peter Stirling and What People Thought of Him; PG#25333 The Great K. & A. Robbery; PG#36439 The Story of an Untold Love
+- **Ford, Sewell, 1868-1946**: PG#17333 Wilt Thou Torchy; PG#19824 Horses nine; PG#20628 Torchy and Vee; PG#20629 Torchy as a pa
+- **Forrester, Izola L. (Izola Louise), 1878-1944**: PG#15029 Kit of Greenacre Farm; PG#47854 Greenacre Girls; PG#56834 The Polly Page Yacht Club; PG#60526 Jean of Greenacres
+- **Foster, W. Bert (Walter Bertram), 1869-1929**: PG#23674 Swept Out to Sea; Or, Clint Webb Among the Whalers; PG#67495 From Sea to Sea; Or, Clint Webb's Cruise on the Windjammer; PG#68182 The quest of the Silver Swan: A land and sea tale for boys
+- **Fothergill, Jessie, 1851-1891**: PG#29219 The first violin: A novel; PG#75051 Borderland; PG#76077 Probation
+- **Fowler, Ellen Thorneycroft, 1860-1929**: PG#19798 The Farringdons; PG#57464 Ten Degrees Backward; PG#74380 Concerning Isabel Carnaby
+- **Fox, John, Jr., 1862-1919**: PG#324 A Knight of the Cumberland; PG#2059 The Little Shepherd of Kingdom Come; PG#3022 A Cumberland Vendetta
+- **Francis, M. E., 1859-1930**: PG#66622 Fiander's Widow: A Novel; PG#66833 Stepping Westward; PG#75281 Dorset dear
+- **Fraser, William Alexander, 1859-1933**: PG#9088 Thoroughbreds; PG#16752 Caste; PG#45926 Bulldog Carney
+- **Frederic, Harold, 1856-1898**: PG#133 The Damnation of Theron Ware; PG#298 The Market-Place; PG#9787 In the Valley; PG#46124 The Copperhead
+- **Freeman, Mary Eleanor Wilkins, 1852-1930**: PG#978 The Yates Pride: A Romance; PG#1617 The Wind in the Rose-Bush, and Other Stories of the Supernatural; PG#1716 The Copy-Cat, and Other Stories; PG#4528 The Heart's Highway: A Romance of Virginia in the Seventeenth Century
+- **Freeman, R. Austin (Richard Austin), 1862-1943**: PG#10476 The Vanishing Man: A Detective Romance; PG#11128 The Red Thumb Mark; PG#12028 The Uttermost Farthing: A Savant's Vendetta; PG#12187 The Mystery of 31 New Inn
+- **Fuller, Henry Blake, 1857-1929**: PG#8101 Bertram Cope's Year; PG#8196 Under the Skylights; PG#8891 With the Procession; PG#21613 On the Stairs
+- **Futrelle, Jacques, 1875-1912**: PG#14896 The Diamond Master; PG#57669 The problem of Cell 13
+- **Gale, Zona, 1874-1938**: PG#10429 Miss Lulu Bett; PG#26644 Friendship Village; PG#52089 Neighborhood Stories; PG#52410 Peace in Friendship Village
+- **Gallon, Tom, 1866-1914**: PG#41137 Dead Man's Love; PG#41754 Jimmy Quixote: A Novel; PG#47211 The Idol of the Blind: A Novel; PG#47271 The Second Dandy Chater
+- **Galsworthy, John, 1867-1933**: PG#2192 The Dark Flower; PG#2309 The Freelands; PG#2453 Beyond; PG#2639 Villa Rubein, and Other Stories
+- **Galt, John, 1779-1839**: PG#1296 The Provost; PG#1310 The Annals of the Parish Or, the Chronicle of Dalmailing During the Ministry of the Rev. Micah Balwhidder; PG#1384 The Ayrshire Legatees; Or, The Pringle Family; PG#30749 Ringan Gilhaize, or, The Covenanters
+- **Garis, Lilian, 1873-1954**: PG#5263 The Girl Scout Pioneers; Or, Winning the First B. C.; PG#25626 The Girl Scouts at Bellaire; Or, Maid Mary's Awakening; PG#28855 The Girl Scouts at Sea Crest; Or, the Wig Wag Rescue; PG#38030 The Girl Scouts at Camp Comalong; Or, Peg of Tamarack Hills
+- **Garland, Hamlin, 1860-1940**: PG#2809 Main-Travelled Roads; PG#20247 Wayside Courtships; PG#20695 The Spirit of Sweetwater; PG#20697 Prairie Folks
+- **Garvice, Charles, 1850-1920**: PG#10379 At love's cost; PG#16682 Adrien Leroy; PG#19411 The woman's way; PG#22961 Nell, of Shorne Mills
+- **Gaskell, Elizabeth Cleghorn, 1810-1865**: PG#2153 Mary Barton; PG#2521 Lizzie Leigh; PG#2522 A Dark Night's Work; PG#2524 My Lady Ludlow
+- **Gates, Eleanor, 1875-1951**: PG#15714 The Poor Little Rich Girl; PG#22804 Apron-Strings; PG#24663 The Rich Little Poor Boy; PG#28989 The Biography of a Prairie Girl
+- **Gibbon, Perceval, 1879-1926**: PG#17932 The Second Class Passenger: Fifteen Stories; PG#20355 Vrouw Grobelaar and Her Leading Cases: Seventeen Short Stories; PG#23993 Those Who Smiled, and Eleven Other Stories; PG#44195 Flower o' the Peach
+- **Gibbs, George, 1870-1942**: PG#11584 Madcap; PG#15570 Paradise Garden: The Satirical Narrative of a Great Experiment; PG#25689 The Secret Witness; PG#29617 The Vagrant Duke
+- **Giberne, Agnes, 1845-1939**: PG#70292 Least said, soonest mended; PG#70740 The Dalrymples; PG#70861 The doings of Doris; PG#70919 Miles Murchison
+- **Giesy, J. U. (John Ulrich), 1877-1947**: PG#35614 Palos of the Dog Star Pack; PG#67542 The Mouthpiece of Zitu; PG#67655 Jason, Son of Jason
+- **Gilman, Charlotte Perkins, 1860-1935**: PG#32 Herland; PG#3016 What Diantha Did; PG#38551 The Crux: A Novel
+- **Gissing, George, 1857-1903**: PG#1709 New Grub Street; PG#4297 Eve's Ransom; PG#4298 The Paying Guest
+- **Gladstone, George, Mrs., 1829-1890**: PG#76233 Waiting for sailing orders; PG#77023 Stick to the raft; PG#77762 Tom Gillies
+- **Glasgow, Ellen Anderson Gholson, 1873-1945**: PG#2384 The Deliverance: A Romance of the Virginia Tobacco Fields; PG#6872 The Battle Ground; PG#14571 Life and Gabriella: The Story of a Woman's Courage; PG#14696 The Wheel of Life
+- **Glaspell, Susan, 1882?-1948**: PG#7368 Lifted Masks; stories; PG#8664 The Glory of the Conquered: The Story of a Great Love; PG#11217 The Visioning: A Novel; PG#32432 Fidelity: A Novel
+- **Glass, Montague, 1877-1934**: PG#18164 Potash & Perlmutter: Their Copartnership Ventures and Adventures; PG#19948 Potash and Perlmutter Settle Things; PG#27423 Elkan Lubliner, American; PG#32960 The Competitive Nephew
+- **Glyn, Elinor, 1864-1943**: PG#5310 The Point of View; PG#8899 Three Weeks; PG#9809 The Price of Things
+- **Godwin, William, 1756-1836**: PG#9152 Imogen: A Pastoral Romance; PG#10318 Damon and Delia: A Tale; PG#11323 Caleb Williams; Or, Things as They Are
+- **Goldfrap, John Henry, 1879-1917**: PG#6149 The Boy Aviators' Treasure Quest; Or, The Golden Galleon; PG#6905 The Boy Aviators in Africa; Or, an Aerial Ivory Trail; PG#6973 The Boy Aviators' Polar Dash; or, Facing Death in the Antarctic; PG#12112 The Boy Scouts of the Eagle Patrol
+- **Gould, Nat, 1857-1919**: PG#24804 The Rider in Khaki: A Novel; PG#35496 Settling Day; PG#35618 Fast as the Wind: A Novel; PG#35782 The Second String
+- **Grahame, Kenneth, 1859-1932**: PG#270 Dream Days; PG#289 The Wind in the Willows; PG#291 The Golden Age
+- **Grand, Sarah, 1854-1943**: PG#6855 Ideala; PG#8676 The Heavenly Twins; PG#28088 The Beth Book Being a Study of the Life of Elizabeth Caldwell Maclure, a Woman of Genius
+- **Grant, James, 1822-1887**: PG#52078 The Captain of the Guard; PG#53874 Under the Red Dragon: A Novel; PG#54921 The Romance of War; or, The Highlanders in France and Belgium, A Sequel to the Highlanders in Spain; PG#55179 One of the Six Hundred: A Novel
+- **Grant, Robert, 1852-1940**: PG#7763 The Law-Breakers and Other Stories; PG#14645 Unleavened Bread; PG#19509 The Opinions of a Philosopher; PG#28236 A Romantic Young Lady
+- **Gratacap, L. P. (Louis Pope), 1851-1917**: PG#65463 The End: How the Great War Was Stopped. A Novelistic Vagary; PG#65588 The Evacuation of England: The Twist in the Gulf Stream
+- **Graydon, William Murray, 1864-1946**: PG#15965 In Friendship's Guise; PG#21888 Canoe Boys and Campfires; Or, Adventures on Winding Waters; PG#24297 The River of Darkness; Or, Under Africa; PG#24299 The Cryptogram: A Story of Northwest Canada
+- **Green, Anna Katharine, 1846-1935**: PG#1167 A Strange Disappearance; PG#1851 The Woman in the Alcove; PG#1857 Initials Only; PG#4047 The Leavenworth Case
+- **Greene, Homer, 1853-1940**: PG#10449 Burnham Breaker; PG#25188 The Flag; PG#45232 The Blind Brother: A Story of the Pennsylvania Coal Mines; PG#45405 Pickett's Gap
+- **Gregory, Jackson, 1882-1943**: PG#10213 The Everlasting Whisper; PG#17981 Under Handicap A Novel; PG#18916 Daughter of the Sun: A Tale of Adventure; PG#61329 Timber-Wolf
+- **Grey, Zane, 1872-1939**: PG#385 The Redheaded Outfield, and Other Baseball Stories; PG#502 Desert Gold; PG#1027 The Lone Star Ranger: A Romance of the Border; PG#1095 The Light of the Western Stars
+- **Grier, Sydney C., 1868-1933**: PG#24535 The Path to Honour; PG#65895 The Advanced-Guard; PG#66115 His Excellency's English Governess; PG#66280 An Uncrowned King: A Romance of High Politics
+- **Griffith, George Chetwynd, 1857-1906**: PG#19231 The mummy and Miss Nitocris : a phantasy of the fourth dimension; PG#19476 A Honeymoon in Space; PG#24764 The World Peril of 1910; PG#29743 The Missionary
+- **Griggs, Sutton E. (Sutton Elbert), 1872-1933**: PG#15454 Imperium in Imperio: A Study of the Negro Race Problem. A Novel; PG#36033 Overshadowed: A Novel; PG#38830 Unfettered: A Novel
+- **Gruelle, Johnny, 1880-1938**: PG#11315 Friendly Fairies; PG#17371 Raggedy Andy stories; PG#18190 Raggedy Ann stories; PG#62440 The Magical Land of Noom
+- **Guernsey, Lucy Ellen, 1826-1899**: PG#71244 Nelly; PG#71698 Christmas at Cedar Hill; PG#71876 The Fairchilds; PG#71950 The red plant
+- **Guild, C. S. (Caroline Snowden), 1827-1898**: PG#35773 Violet: A Fairy Story; PG#36759 Daisy; or, The Fairy Spectacles; PG#36760 Minnie; or, The Little Woman: A Fairy Story
+- **Habberton, John, 1842-1921**: PG#4281 Helen's Babies; PG#13832 Romance of California Life Illustrated by Pacific Slope Stories, Thrilling, Pathetic and Humorous; PG#14895 All He Knew: A Story; PG#43994 Caleb Wright: A Story of the West
+- **Haggard, H. Rider (Henry Rider), 1856-1925**: PG#711 Allan Quatermain; PG#1207 Nada the Lily; PG#1368 When the World Shook Being an Account of the Great Adventure of Bastin, Bickley and Arbuthnot; PG#1690 Marie: An Episode in the Life of the Late Allan Quatermain
+- **Hains, T. Jenkins (Thornton Jenkins), 1866-1953**: PG#13073 Mr. Trunnell, Mate of the Ship "Pirate"; PG#55274 The Wind-Jammers; PG#55723 The Chief Mate's Yarns: Twelve Tales of the Sea; PG#55832 Richard Judkins' Wooing: A Tale of Virginia in the Revolution
+- **Hale, Edward Everett, 1822-1909**: PG#1633 The Brick Moon, and Other Stories; PG#15868 The Man Without a Country, and Other Tales; PG#28379 If, Yes and Perhaps Four Possibilities and Six Exaggerations with Some Bits of Fact; PG#49442 Crusoe in New York, and other tales
+- **Haliburton, Thomas Chandler, 1796-1865**: PG#6112 Nature and Human Nature; PG#9196 The Clockmaker; Or, the Sayings and Doings of Samuel Slick, of Slickville
+- **Hall, S. C., Mrs., 1800-1881**: PG#15961 Turns of Fortune, and Other Tales; PG#28074 The Buccaneer: A Tale
+- **Hamilton, Cosmo, 1872?-1942**: PG#3641 Who Cares? A Story of Adolescence; PG#35079 The Rustle of Silk; PG#37664 The Sins of the Children: A Novel
+- **Hancock, H. Irving (Harrie Irving), 1868-1922**: PG#6426 Dick Prescott's First Year at West Point; Or, Two Chums in the Cadet Gray; PG#8153 The Young Engineers in Arizona; or, Laying Tracks on the Man-killer Quicksand; PG#10045 Dave Darrin's Second Year at Annapolis Or, Two Midshipmen as Naval Academy "Youngsters"; PG#10319 Dave Darrin's Third Year at Annapolis; Or, Leaders of the Second Class Midshipmen
+- **Hankins, Arthur Preston, 1880-1932**: PG#19129 The She Boss: A Western Story; PG#34507 The Heritage of the Hills; PG#69880 The valley of Arcana; PG#70785 Falcon, of Squawtooth
+- **Hanshew, Thomas W., 1857-1914**: PG#14332 Cleek: the Man of the Forty Faces; PG#32198 Cleek of Scotland Yard: Detective Stories; PG#33271 The Riddle of the Night
+- **Harbaugh, T. C. (Thomas Chalmers), 1849-1924**: PG#52788 Midnight Jack, or The road-agent; PG#65528 The Island Trapper; or, The Young White-Buffalo Hunters; PG#65667 The Wolf Queen; or, The Giant Hermit of the Scioto; PG#66231 Wolf-Cap; or, The Night-Hawks of the Fire-Lands: A Tale of the Bloody Fort
+- **Harben, Will N. (Will Nathaniel), 1858-1919**: PG#3046 The Land of the Changing Sun; PG#6056 The Desired Woman; PG#17178 Westerfelt; PG#19818 Dixie Hart
+- **Hardy, Thomas, 1840-1928**: PG#27 Far from the Madding Crowd; PG#110 Tess of the d'Urbervilles: A Pure Woman; PG#122 The Return of the Native; PG#143 The Mayor of Casterbridge
+- **Harker, L. Allen (Lizzie Allen), 1863-1933**: PG#22999 The Ffolliots of Redmarley; PG#29945 Jan and Her Job; PG#46548 Children of the Dear Cotswolds; PG#54418 Mr. Wycherly's Wards
+- **Harland, Henry, 1861-1905**: PG#5610 The Cardinal's snuff-box; PG#14682 My Friend Prospero; PG#15733 Grey Roses; PG#19861 The Lady Paramount
+- **Harland, Marion, 1830-1922**: PG#5622 At Last: A Novel; PG#25118 When Grandmamma Was New: The Story of a Virginia Childhood; PG#36414 Jessamine: A Novel; PG#46505 Alone
+- **Harraden, Beatrice, 1864-1936**: PG#12476 Ships that pass in the night; PG#42812 Katharine Frensham: A Novel; PG#44322 A Bird of Passage, and Other Stories
+- **Harris, Frank, 1856-1931**: PG#7153 Elder Conklin and Other Stories; PG#23009 A Modern Idyll; PG#23010 Gulmore, the Boss
+- **Harris, Joel Chandler, 1848-1908**: PG#19648 Mingo, and Other Sketches in Black and White; PG#22282 Uncle Remus and Brer Rabbit; PG#26429 Nights With Uncle Remus: Myths and Legends of the Old Plantation; PG#31160 Free Joe and Other Georgian Sketches
+- **Harris, Miriam Coles, 1834-1925**: PG#12348 Richard Vandermarck: A Novel; PG#40129 Missy: A Novel; PG#40385 Rutledge
+- **Harte, Bret, 1836-1902**: PG#1312 Selected Stories of Bret Harte; PG#2177 Thankful Blossom; PG#2178 By Shore and Sedge; PG#2179 Drift from Two Shores
+- **Hartley, John, 1839-1915**: PG#18175 Yorksher Puddin' A Collection of the Most Popular Dialect Stories from the Pen of John Hartley; PG#18176 Yorkshire Tales. Third Series Amusing sketches of Yorkshire Life in the Yorkshire Dialect; PG#45927 Seets i' Paris Sammywell Grimes's trip with his old chum Billy Baccus, his opinion o' th' French, and th' French opinion o' th' exhibition he made ov hissen
+- **Hawthorne, Julian, 1846-1934**: PG#1614 The Golden Fleece: A Romance; PG#7057 David Poindexter's Disappearance, and Other Tales; PG#7344 Archibald Malmaison; PG#15596 Bressant: A Novel
+- **Hawthorne, Nathaniel, 1804-1864**: PG#33 The Scarlet Letter; PG#77 The House of the Seven Gables; PG#508 Twice-Told Tales; PG#512 Mosses from an old manse
+- **Hay, Ian, 1876-1952**: PG#20904 The Right Stuff: Some Episodes in the Career of a North Briton; PG#34136 Pip : A Romance of Youth; PG#38368 A Knight on Wheels
+- **Hayens, Herbert, 1861-1944**: PG#22595 At the Point of the Sword; PG#27325 My Sword's My Fortune: A Story of Old France; PG#40137 The Red, White, and Green; PG#46020 The Gayton Scholarship: A School Story
+- **Haywood, Eliza Fowler, 1693?-1756**: PG#10804 The Fortunate Foundlings Being the Genuine History of Colonel M——Rs, and His Sister, Madam Du P——Y, the Issue of the Hon. Ch——Es M——Rs, Son of the Late Duke of R—— L——D. Containing Many Wonderful Accidents That Befel Them in Their Travels, and Interspersed with the Characters and Adventures of Several Persons of Condition, In the Most Polite Courts of Europe. the Whole Calculated for the Entertainment and Improvement of the Youth of Both Sexes.; PG#15455 Life's Progress Through the Passions; Or, The Adventures of Natura; PG#46346 The History of Miss Betsy Thoughtless
+- **Hearn, Lafcadio, 1850-1904**: PG#1210 Kwaidan: Stories and Studies of Strange Things; PG#16261 Some Chinese Ghosts
+- **Hemyng, Bracebridge, 1841-1901**: PG#7335 Jack Harkaway and His Son's Escape from the Brigands of Greece; PG#20320 Jack Harkaway's Boy Tinker Among The Turks Book Number Fifteen in the Jack Harkaway Series; PG#46588 Jack Harkaway in New York; or, The Adventures of the Travelers' Club; PG#46653 The Slave of the Mine; or, Jack Harkaway in 'Frisco
+- **Henry, O., 1862-1910**: PG#1444 The Voice of the City: Further Stories of the Four Million; PG#1583 Options; PG#1595 Whirligigs; PG#1646 Roads of Destiny
+- **Henty, G. A. (George Alfred), 1832-1902**: PG#2805 With Lee in Virginia: A Story of the American Civil War; PG#3429 St. George for England; PG#3674 The Dragon and the Raven; Or, The Days of King Alfred; PG#3785 In the Reign of Terror: The Adventures of a Westminster Boy
+- **Hentz, Caroline Lee, 1800-1856**: PG#20462 Ernest Linwood; or, The Inner Life of the Author; PG#23106 Helen and Arthur; or, Miss Thusa's Spinning Wheel; PG#43019 Love After Marriage; and Other Stories of the Heart
+- **Hergesheimer, Joseph, 1880-1954**: PG#6847 Cytherea; PG#7171 Linda Condon; PG#7843 The Happy End; PG#9865 Java Head
+- **Herrick, Robert, 1868-1938**: PG#7828 The Web of Life; PG#8113 Literary Love-Letters and Other Stories; PG#8134 Together; PG#19656 One Woman's Life
+- **Hewlett, Maurice, 1861-1923**: PG#5755 The Fool Errant Being the Memoirs of Francis-Anthony Strelley, Esq., Citizen of Lucca; PG#8464 Rest Harrow: A Comedy of Resolution; PG#8934 The Forest Lovers; PG#14813 The Life and Death of Richard Yea-and-Nay
+- **Hichens, Robert, 1864-1950**: PG#2463 The Prophet of Berkeley Square; PG#2994 A Spirit in Prison; PG#3637 The Garden of Allah; PG#4603 In the Wilderness
+- **Hill, Grace Livingston, 1865-1947**: PG#7008 The City of Fire; PG#9816 Lo, Michael!; PG#14632 The Mystery of Mary; PG#15274 The Girl from Montana
+- **Hilton, James, 1900-1954**: PG#68676 The passionate year; PG#70587 Terry; PG#71786 Catherine herself
+- **Hobart, George V. (George Vere), 1867-1926**: PG#12607 You Can Search Me; PG#12609 Back to the Woods: The Story of a Fall from Grace
+- **Hocking, Joseph, 1860-1937**: PG#13158 The Weapons of Mystery; PG#24986 Tommy; PG#25136 The Pomp of Yesterday; PG#25152 All for a Scrap of Paper: A Romance of the Present War
+- **Holley, Marietta, 1836-1926**: PG#3425 Samantha at Saratoga; PG#7251 Sweet Cicely — or Josiah Allen as a Politician; PG#7833 Samantha on the Woman Question; PG#12386 Samantha at the St. Louis Exposition
+- **Holme, Constance, 1880-1955**: PG#40545 The Splendid Fairing; PG#70324 The lonely plough; PG#70485 The things which belong—; PG#70599 The trumpet in the dust
+- **Holmes, Mary Jane, 1825-1907**: PG#3619 Cousin Maude; PG#4721 Darkness and Daylight: A Novel; PG#5990 Rosamond, or, the Youthful Error: A Tale of Riverside; And Other Stories; PG#6352 Dora Deane; Or, The East India Uncle
+- **Holmes, Oliver Wendell, 1809-1894**: PG#751 The Autocrat of the Breakfast-Table; PG#2666 The Poet at the Breakfast-Table; PG#2696 Elsie Venner
+- **Holt, Emily Sarah, 1836-1893**: PG#21233 "All's Well"; or, Alice's Victory; PG#21234 The Gold that Glitters The Mistakes of Jenny Lavender; PG#22942 Clare Avery: A Story of the Spanish Armada; PG#23120 The King's Daughters
+- **Hope, Anthony, 1863-1933**: PG#95 The prisoner of Zenda; PG#428 Frivolous Cupid; PG#1145 Rupert of Hentzau: From The Memoirs of Fritz Von Tarlenheim Sequel to The Prisoner of Zenda; PG#1203 Dolly Dialogues
+- **Hopkins, William John, 1863-1926**: PG#37118 Concerning Sally; PG#39456 The clammer and the submarine; PG#70399 The clammer
+- **Hornibrook, Isabel, 1859-1952**: PG#13946 Camp and Trail: A Story of the Maine Woods; PG#31748 Pemrose Lorry, Camp Fire Girl; PG#38540 A Scout of To-day
+- **Hornung, E. W. (Ernest William), 1866-1921**: PG#706 The Amateur Cracksman; PG#707 Raffles: Further Adventures of the Amateur Cracksman; PG#1703 Dead Men Tell No Tales; PG#2098 A Thief in the Night: A Book of Raffles' Adventures
+- **Hough, Emerson, 1857-1923**: PG#6431 The Law of the Land Of Miss Lady, Whom It Involved in Mystery, and of John Eddring, Gentleman of the South, Who Read Its Deeper Meaning: A Novel; PG#11593 The Purchase Price; Or, The Cause of Compromise; PG#13384 The Covered Wagon; PG#14362 The Way of a Man
+- **Howard, Robert E. (Robert Ervin), 1906-1936**: PG#32759 Red Nails; PG#42188 Shadows in the Moonlight
+- **Howells, William Dean, 1837-1920**: PG#154 The Rise of Silas Lapham; PG#3051 An Open-Eyed Conspiracy; An Idyl of Saratoga; PG#3362 The Kentons; PG#3363 Fennel and Rue
+- **Hudson, W. H. (William Henry), 1841-1922**: PG#942 Green Mansions: A Romance of the Tropical Forest; PG#7132 The Purple Land Being the Narrative of One Richard Lamb's Adventures in The Banda Orientál, in South America, as Told By Himself; PG#7401 A Crystal Age; PG#7827 Fan : The Story of a Young Girl's Life
+- **Hull, E. M. (Edith Maude), 1880-1947**: PG#7031 The Sheik: A Novel; PG#8143 The shadow of the East; PG#59199 The Desert Healer
+- **Hume, Fergus, 1859-1932**: PG#2868 The Green Mummy; PG#4223 The Mystery of a Hansom Cab; PG#4531 The Secret Passage; PG#4946 Madame Midas
+- **Hunt, Violet, 1862-1942**: PG#41556 The Celebrity at Home; PG#58526 The Human Interest: A Study in Incompatibilities; PG#78605 Tales of the uneasy
+- **Hyne, C. J. Cutcliffe, 1866-1944**: PG#285 The Lost Continent; PG#31083 The Recipe for Diamonds; PG#66637 Honor of Thieves: A Novel; PG#78784 Captain Kettle on the war-path
+- **Ingraham, Prentiss, 1843-1904**: PG#15583 Adventures of Buffalo Bill from boyhood to manhood; PG#29792 Buffalo Bill's spy trailer; PG#43301 Wizard Will, the wonder worker; PG#62057 Buffalo Bill's boy bugler
+- **Irving, Washington, 1783-1859**: PG#2048 The Sketch-Book of Geoffrey Crayon; PG#13514 Tales of a Traveller
+- **Isham, Frederic Stewart, 1866-1922**: PG#10402 A Man and His Money; PG#23675 Under the Rose; PG#43916 Nothing But the Truth
+- **Jackson, Helen Hunt, 1830-1885**: PG#2802 Ramona; PG#9311 Hetty's Strange History; PG#10519 Mercy Philbrick's Choice; PG#10756 Between Whiles
+- **Jacob, Violet, 1863-1946**: PG#55361 Flemington; PG#57427 The Sheep-Stealers; PG#57503 Irresolute Catherine; PG#65800 The Interloper
+- **Jacobs, W. W. (William Wymark), 1863-1943**: PG#5758 Many cargoes; PG#21336 The skipper's wooing, and The brown man's servant; PG#21929 A master of craft; PG#21931 Sea urchins
+- **James, G. P. R. (George Payne Rainsford), 1801?-1860**: PG#3780 The King's Highway; PG#39376 The Gipsy: A Tale (Vols I & II); PG#39520 The Huguenot: A Tale of the French Protestants. Volumes I-III; PG#39531 The Smuggler: A Tale. Volumes I-III
+- **James, Henry, 1843-1916**: PG#176 Roderick Hudson; PG#177 The American; PG#178 Confidence; PG#179 The Europeans
+- **Janvier, Thomas A. (Thomas Allibone), 1849-1913**: PG#9906 In the Sargasso Sea A Novel; PG#21618 The Aztec Treasure-House
+- **Jefferies, Richard, 1848-1887**: PG#25299 Wood Magic: A Fable; PG#35930 Bevis: The Story of a Boy; PG#37046 Greene Ferne Farm
+- **Jenkins, Herbert George, 1876-1923**: PG#32285 Adventures of Bindle; PG#33261 Bindle: Some Chapters in the Life of Joseph Bindle; PG#33277 John Dene of Toronto: A Comedy of Whitehall; PG#33353 Patricia Brent, Spinster
+- **Jewett, Sarah Orne, 1849-1909**: PG#367 The Country of the Pointed Firs; PG#15294 A Country Doctor and Selected Stories and Sketches; PG#15985 Deephaven and Selected Stories & Sketches; PG#24822 The Queen's Twin and Other Stories
+- **Johnson, Owen, 1878-1952**: PG#46358 Max Fargus; PG#46892 The Eternal Boy: Being the Story of the Prodigious Hickey; PG#47910 The Wasted Generation; PG#78687 The coming of the Amazons
+- **Johnston, Annie F. (Annie Fellows), 1863-1931**: PG#7807 Georgina of the Rainbows; PG#9407 The Little Colonel; PG#15741 The Little Colonel's House Party
+- **Johnston, Mary, 1870-1936**: PG#1692 1492; PG#2807 To Have and to Hold; PG#16554 Foes; PG#21886 Prisoners of Hope: A Tale of Colonial Virginia
+- **Kellogg, Elijah, 1813-1901**: PG#48904 Arthur Brown, The Young Captain; PG#49745 The Young Deliverers of Pleasant Cove; PG#50475 The Young Ship-Builders of Elm Island; PG#50993 Lion Ben of Elm Island
+- **King, Basil, 1859-1928**: PG#14393 The Inner Shrine; PG#35463 The High Heart; PG#37412 The Empty Sack; PG#45898 The Thread of Flame
+- **King, Charles, 1844-1933**: PG#16557 The Deserter; PG#16558 From the Ranks; PG#17806 Foes in Ambush; PG#19480 Ray's Daughter: A Story of Manila
+- **Kingsley, Charles, 1819-1875**: PG#1018 The Water-Babies; PG#1860 Westward Ho! Or, The Voyages and Adventures of Sir Amyas Leigh, Knight, of Burrough, in the County of Devon, in the Reign of Her Most Glorious Majesty Queen Elizabeth; PG#6308 Hypatia — or New Foes with an Old Face; PG#7815 Hereward, the Last of the English
+- **Kingsley, Florence Morse, 1859-1937**: PG#41655 Stephen: A Soldier of the Cross; PG#52447 Truthful Jane
+- **Kingston, William Henry Giles, 1814-1880**: PG#19419 In the Rocky Mountains: A Tale of Adventure; PG#21383 Adventures in Australia; PG#21387 In the Eastern Seas; PG#21388 Exiled for the Faith: A Tale of the Huguenot Persecution
+- **Kipling, Rudyard, 1865-1936**: PG#236 The Jungle Book; PG#556 Rewards and Fairies; PG#557 Puck of Pook's Hill; PG#1858 Plain Tales from the Hills
+- **Knapp, Adeline, 1860-1909**: PG#62983 One thousand dollars a day. Studies in practical economics; PG#66498 The Boy and the Baron; PG#68279 The well in the desert
+- **Knowles, Robert E. (Robert Edward), 1868-1946**: PG#22008 St. Cuthbert's; PG#51198 The Web of Time; PG#56675 The Attic Guest: A Novel
+- **Knox, Thomas Wallace, 1835-1896**: PG#23995 The Land of the Kangaroo Adventures of Two Youths in a Journey through the Great Island Continent; PG#45071 The Lost Army; PG#60086 The Boy Travellers in The Russian Empire Adventures of Two Youths in a Journey in European and Asiatic Russia, with Accounts of a Tour across Siberia, Voyages on the Amoor, Volga, and Other Rivers, a Visit to Central Asia, Travels among the Exiles, and a Historical Sketch of the Empire from Its Foundation to the Present Time
+- **Lamb, Ruth, 1829-1916**: PG#70836 Too close fisted, and other stories; PG#71061 A wilful ward; PG#71760 Aunt Milly's diamonds; PG#71907 Arthur Glyn
+- **Lang, Andrew, 1844-1912**: PG#1631 A Monk of Fife Being the Chronicle Written by Norman Leslie of Pitcullo, Concerning Marvellous Deeds That Befell in the Realm of France, in the Years of Our Redemption, MCCCCXXIX-XXXI; PG#13984 In the Wrong Paradise, and Other Stories; PG#17031 The Disentanglers; PG#21821 The Mark of Cain
+- **Laut, Agnes C., 1871-1936**: PG#18116 The Freebooters of the Wilderness; PG#18182 Heralds of Empire Being the Story of One Ramsay Stanhope, Lieutenant to Pierre Radisson in the Northern Fur Trade; PG#20418 Lords of the North; PG#69587 The quenchless light
+- **Lawrence, D. H. (David Herbert), 1885-1930**: PG#217 Sons and Lovers; PG#4240 Women in Love; PG#4520 Aaron's Rod; PG#8914 England, My England
+- **Lawrence, George A. (George Alfred), 1827-1876**: PG#17084 Guy Livingstone; or, 'Thorough'; PG#19121 Sword and Gown: A Novel; PG#34616 Barren Honour: A Novel
+- **Lawson, Henry, 1867-1922**: PG#1036 Joe Wilson and His Mates; PG#1231 On the Track; PG#1313 Over the Sliprails; PG#7065 Children of the Bush
+- **Le Fanu, Joseph Sheridan, 1814-1873**: PG#9502 The Room in the Dragon Volant; PG#9983 Wylder's Hand; PG#10007 Carmilla; PG#10377 The Evil Guest
+- **Le Feuvre, Amy, 1861-1929**: PG#10777 Probable Sons; PG#10880 Teddy's Button; PG#22232 The Carved Cupboard; PG#22243 Dwell Deep; or, Hilda Thorn's Life Story
+- **Le Gallienne, Richard, 1866-1947**: PG#461 The Quest of the Golden Girl: A Romance; PG#10812 The Worshipper of the Image; PG#10826 The Book-Bills of Narcissus An Account Rendered by Richard Le Gallienne; PG#10922 Young Lives
+- **Le Queux, William, 1864-1927**: PG#4694 Mademoiselle of Monte Carlo; PG#9795 The Four Faces: A Mystery; PG#10718 The House of Whispers; PG#22654 The Doctor of Pimlico: Being the Disclosure of a Great Crime
+- **Lee, Jennette, 1860-1951**: PG#4634 Uncle William: The Man Who Was Shif'less; PG#4714 Mr. Achilles; PG#43380 Aunt Jane; PG#51982 Simeon Tetlow's Shadow
+- **Lee, Vernon, 1856-1935**: PG#8180 A Phantom Lover; PG#9956 Hauntings Fantastic Stories; PG#34252 Vanitas: Polite Stories; PG#37180 Penelope Brandling: A Tale of the Welsh coast in the Eighteenth Century
+- **Lefevre, Edwin, 1871-1943**: PG#33314 H. R.; PG#51966 The Last Penny; PG#54130 Wall Street stories
+- **Leighton, Robert, 1859-1934**: PG#9415 Olaf the Glorious: A Story of the Viking Age; PG#12981 The Thirsty Sword: A Story of the Norse Invasion of Scotland (1262-1263); PG#14149 The Pilots of Pomona: A Story of the Orkney Islands; PG#35180 Sergeant Silk, the Prairie Scout
+- **Leonard, Mary Finley, 1862-1948**: PG#15406 The Little Red Chimney: Being the Love Story of a Candy Man; PG#19340 The Story of the Big Front Door; PG#58263 The Candle and the Cat
+- **Leslie, Emma, 1838-1909**: PG#19136 Hayslope Grange: A Tale of the Civil War; PG#20307 Kate's ordeal; PG#61457 Charley's Log: A Story of Schoolboy Life; PG#71012 At the "Sign of the Golden Fleece"
+- **Leslie, Madeline, 1815-1893**: PG#23683 Bertie's Home; or, the Way to be Happy; PG#25201 The Lost Kitty; PG#26497 Bertie and the Gardeners; or, The Way to be Happy; PG#26616 Minnie's Pet Dog
+- **Leverage, Henry, 1885-1931**: PG#34046 Whispering Wires; PG#35518 The Ice Pilot; PG#68847 The hollow lens
+- **Leverson, Ada, 1862-1933**: PG#9786 Love's Shadow; PG#9851 Love at Second Sight; PG#10021 Tenterhooks; PG#27323 Bird of Paradise
+- **Levett Yeats, S. (Sidney), 1858?-1916**: PG#20192 Orrain: A Romance; PG#38250 The Honour of Savelli: A Romance; PG#38284 The Heart of Denise, and Other Tales; PG#38306 A Galahad of the Creeks; The Widow Lamport
+- **Levy, Amy, 1861-1889**: PG#57447 The Romance of a Shop; PG#59990 Miss Meredith; PG#74419 Reuben Sachs
+- **Lewis, Alfred Henry, 1857-1914**: PG#3667 Wolfville Days; PG#3732 Wolfville; PG#13709 Wolfville Nights; PG#18572 The President: A Novel
+- **Lewis, Sinclair, 1885-1951**: PG#543 Main Street; PG#1156 Babbitt; PG#4961 Our Mr. Wrenn: The Romantic Adventures of a Gentle Man; PG#25430 The Innocents: A Story for Lovers
+- **Libbey, Laura Jean, 1862-1924**: PG#13740 Mischievous Maid Faynie; PG#29776 Pretty Madcap Dorothy; Or, How She Won a Lover; PG#30137 Daisy Brooks; Or, A Perilous Love; PG#30980 Kidnapped at the Altar; Or, The Romance of that Saucy Jessie Bain
+- **Liljencrantz, Ottilie A. (Ottilia Adelina), 1876-1910**: PG#3323 The Ward of King Canute: A Romance of the Danish Conquest; PG#4581 The Thrall of Leif the Lucky: A Story of Viking Days; PG#70472 Randvar the songsmith
+- **Lincoln, Joseph Crosby, 1870-1944**: PG#2068 Keziah Coffin; PG#2307 The Depot Master; PG#2372 The Woman-Haters; PG#2452 Shavings: A Novel
+- **Lincoln, Natalie Sumner, 1881-1935**: PG#1747 The Red Seal; PG#9812 I Spy; PG#24204 The Lost Despatch; PG#58597 The Meredith Mystery
+- **Lippmann, Julie M., 1864-1952**: PG#14854 Martha By-the-Day; PG#16348 Dreamland; PG#52668 Making Over Martha
+- **Lloyd, Nelson, 1873-1933**: PG#17156 The Soldier of the Valley; PG#23741 David Malcolm; PG#54572 The Chronic Loafer; PG#55678 Mrs. Radigan: Her Biography, with that of Miss Pearl Veal, and the Memoirs of J. Madison Mudison
+- **Locke, William John, 1863-1930**: PG#3828 Simon the Jester; PG#4287 The Red Planet; PG#4379 The Fortunate Youth; PG#5051 The Morals of Marcus Ordeyne : a Novel
+- **Lofting, Hugh, 1886-1947**: PG#1154 The Voyages of Doctor Dolittle; PG#58947 Doctor Dolittle's Post Office; PG#73411 Doctor Dolittle in the Moon
+- **London, Jack, 1876-1916**: PG#746 Burning Daylight; PG#788 The Red One
+- **Lorimer, George Horace, 1869-1937**: PG#12106 Old Gorgon Graham More Letters from a Self-Made Merchant to His Son; PG#17020 The False Gods; PG#21959 Letters from a Self-Made Merchant to His Son Being the Letters written by John Graham, Head of the House of Graham & Company, Pork-Packers in Chicago, familiarly known on 'Change as "Old Gorgon Graham," to his Son, Pierrepont, facetiously known to his intimates as "Piggy."
+- **Lowndes, Marie Belloc, 1868-1947**: PG#2014 The Lodger; PG#11581 From out the Vasty Deep; PG#16677 The Chink in the Armour; PG#17381 What Timmy Did
+- **Lucas, E. V. (Edward Verrall), 1868-1938**: PG#2086 The Slowcoach; PG#57995 Rose and Rose; PG#63536 Advisory Ben: A Story
+- **Ludlow, James M. (James Meeker), 1841-1932**: PG#40519 The Captain of the Janizaries A story of the times of Scanderberg and the fall of Constantinople; PG#44290 A King of Tyre: A Tale of the Times of Ezra and Nehemiah; PG#53851 Deborah: A tale of the times of Judas Maccabaeus; PG#59724 The Baritone's Parish; or, "All Things to All Men"
+- **Lyall, Edna, 1857-1903**: PG#1273 The Autobiography of a Slander; PG#1665 Derrick Vaughan, Novelist; PG#2007 We Two: A Novel; PG#54100 Wayfaring Men: A Novel
+- **Lynch, Hannah, 1859-1904**: PG#57072 Autobiography of a Child; PG#65098 Daughters of Men; PG#69361 Dr. Vermont's fantasy, and other stories
+- **Lynde, Francis, 1856-1930**: PG#8073 A Fool for Love; PG#11418 The Grafters; PG#16573 The Honorable Senator Sage-Brush; PG#19462 The Price
+- **Lyster, Annette, 1831-1908**: PG#71484 Heedless Hetty; PG#71699 Ralph Trulock's Christmas Roses; PG#73812 The boy who never lost a chance; PG#74427 Clarice Egerton's life story
+- **Lytton, Edward Bulwer Lytton, Baron, 1803-1873**: PG#1396 Rienzi, the Last of the Roman Tribunes; PG#1565 The Last Days of Pompeii; PG#1951 The Coming Race
+- **MacDonald, George, 1824-1905**: PG#325 Phantastes: A Faerie Romance for Men and Women; PG#708 The Princess and the Goblin; PG#1640 Lilith: A Romance
+- **MacGrath, Harold, 1871-1932**: PG#1913 The Drums of Jeopardy; PG#3239 The Puppet Crown; PG#4790 Half a Rogue; PG#6578 The Man on the Box
+- **Machen, Arthur, 1863-1947**: PG#389 The Great God Pan; PG#13969 The Hill of Dreams; PG#25016 The House of Souls
+- **Maclaren, Ian, 1850-1907**: PG#7179 Beside the Bonnie Brier Bush; PG#20399 Kate Carnegie and Those Ministers; PG#30089 Young Barbarians; PG#43192 Afterwards, and Other Stories
+- **Macleod, Norman, 1812-1872**: PG#26039 The Gold Thread: A Story for the Young; PG#41989 The Starling: A Scottish Story; PG#63572 The Gold Thread; and, Wee Davie: Two Stories for the Young
+- **Magruder, Julia, 1854-1907**: PG#25989 A Beautiful Alien; PG#30464 A Manifest Destiny; PG#63250 Across the Chasm; PG#74718 Miss Ayr of Virginia, & other stories
+- **Major, Charles, 1856-1913**: PG#14242 The Touchstone of Fortune Being the Memoir of Baron Clyde, Who Lived, Thrived, and Fell in the Doleful Reign of the So-called Merry Monarch, Charles II; PG#14671 Dorothy Vernon of Haddon Hall; PG#17498 When Knighthood Was in Flower or, the Love Story of Charles Brandon and Mary Tudor the King's Sister, and Happening in the Reign of His August Majesty King Henry the Eighth; PG#29486 A Forest Hearth: A Romance of Indiana in the Thirties
+- **Malet, Lucas, 1852-1931**: PG#8569 The Far Horizon; PG#12520 Deadham Hard: A Romance; PG#23784 The History of Sir Richard Calmady: A Romance; PG#34619 The Gateless Barrier
+- **Manning, Anne, 1807-1879**: PG#13896 Jacques Bonneval; Or, The Days of the Dragonnades; PG#21431 Mary Powell & Deborah's Diary; PG#42296 The Duchess of Trajetto; PG#49290 The Year Nine: A Tale of the Tyrol
+- **Mansfield, Katherine, 1888-1923**: PG#1429 The Garden Party, and Other Stories; PG#1472 In a German Pension; PG#44385 Bliss, and other stories
+- **Marchmont, Arthur W., 1852-1923**: PG#35516 The Man Without a Memory; PG#63320 When I Was Czar; PG#67731 A Courier of Fortune
+- **Marquis, Don, 1878-1937**: PG#587 Danny's Own Story; PG#716 The Cruise of the Jasper B.; PG#776 Hermione and Her Little Group of Serious Thinkers; PG#51913 Carter, and Other People
+- **Marryat, Florence, 1833-1899**: PG#68277 The blood of the vampire; PG#76579 The strange transfiguration of Hannah Stubbs; PG#76950 The ghost of Charlotte Cray, and other stories
+- **Marryat, Frederick, 1792-1848**: PG#1412 Masterman Ready; PG#6471 The Children of the New Forest; PG#6629 Mr. Midshipman Easy; PG#6897 The Little Savage
+- **Marsh, Richard, 1857-1915**: PG#5164 The Beetle: A Mystery; PG#37963 Miss Arnott's Marriage; PG#37966 Between the Dark and the Daylight; PG#38054 A Duel
+- **Marshall, Archibald, 1866-1934**: PG#31381 The Squire's Daughter: Being the First Book in the Chronicles of the Clintons; PG#35106 Abington Abbey: A Novel; PG#38646 The Eldest Son; PG#38647 The Honour of the Clintons
+- **Marshall, Emma, 1830-1899**: PG#25026 Bristol Bells: A Story of the Eighteenth Century; PG#28616 Penshurst Castle in the Time of Sir Philip Sidney; PG#33055 Her Season in Bath: A Story of Bygone Days; PG#33257 Under the Mendips: A Tale
+- **Martin, George Madden, 1866-1946**: PG#23517 The Angel of the Tenement; PG#31806 The House of Fulfilment
+- **Martineau, Harriet, 1802-1876**: PG#22410 The Crofton Boys; PG#23131 Principle and Practice: The Orphan Family; PG#23277 Feats on the Fiord The third book in "The Playfellow"; PG#24120 The Hour and the Man, An Historical Romance
+- **Mason, A. E. W. (Alfred Edward Woodley), 1865-1948**: PG#4745 At the Villa Rose; PG#10755 The Broken Road; PG#12535 Witness for the Defence; PG#12859 Ensign Knightley, and Other Stories
+- **Mathews, Joanna H. (Joanna Hooe), 1849-1901**: PG#6569 Bessie Bradford's Prize; PG#21666 Uncle Rutherford's Nieces: A Story for Girls; PG#44445 Bessie among the Mountains; PG#44770 Daisy's Work: The Third Commandment
+- **Maxwell, W. B. (William Babington), 1866-1938**: PG#14605 The Devil's Garden; PG#39515 Mrs. Thompson: A Novel; PG#48685 Spinster of This Parish
+- **May, Sophie, 1833-1906**: PG#10320 Dotty Dimple at Play; PG#11257 Little Folks Astray; PG#14202 Little Prudy's Sister Susy; PG#14608 Jimmy, Lucy, and All
+- **McCarthy, Justin H. (Justin Huntly), 1860-1936**: PG#5351 If I Were King; PG#24672 The God of Love; PG#25785 The Proud Prince; PG#26057 Marjorie
+- **McClung, Nellie L., 1873-1951**: PG#4376 Sowing Seeds in Danny; PG#10164 The Black Creek Stopping-House, and Other Stories; PG#10221 Purple Springs; PG#22076 The Second Chance
+- **McCutcheon, George Barr, 1866-1928**: PG#4709 Brewster's Millions; PG#5142 Graustark; PG#5349 Castle Craneycrow; PG#5759 The Day of the Dog
+- **McElroy, John, 1846-1929**: PG#2766 The Red Acorn; PG#31769 Uncle Daniel's Story Of "Tom" Anderson, and Twenty Great Battles; PG#31771 Si Klegg, Book 1 His Transformation from a Raw Recruit to a Veteran; PG#31772 Si Klegg, Book 2 Thru the Stone River Campaign and in Winter Quarters at Murfreesboro
+- **McNeile, H. C. (Herman Cyril), 1888-1937**: PG#23874 No Man's Land; PG#24945 Mufti; PG#36211 Men, Women and Guns; PG#49590 The Man in Ratcatcher, and Other Stories
+- **Meade, L. T., 1854-1914**: PG#4989 A Sweet Girl Graduate; PG#6142 A Girl of the People; PG#6899 The Children's Pilgrimage; PG#7231 Light O' the Morning: The Story of an Irish Girl
+- **Melville, Herman, 1819-1891**: PG#15 Moby-Dick; or, The Whale; PG#2489 Moby Dick; Or, The Whale; PG#4045 Omoo: Adventures in the South Seas
+- **Meredith, George, 1828-1909**: PG#1684 The Egoist: A Comedy in Narrative; PG#4492 Farina; PG#4493 The Case of General Ople and Lady Camper; PG#4494 The Tale of Chloe: An Episode in the History of Beau Beamish
+- **Merrick, Leonard, 1864-1939**: PG#9928 A Chair on the Boulevard; PG#43742 To Tell You the Truth; PG#56226 Conrad in Quest of His Youth: An Extravagance of Temperament
+- **Merriman, Henry Seton, 1862-1903**: PG#3805 The Vultures; PG#5987 In Kedar's Tents; PG#6517 The Grey Lady; PG#6974 Tomaso's Fortune and Other Stories
+- **Merwin, Samuel, 1874-1936**: PG#28958 The Road to Frontenac; PG#51948 Henry Is Twenty: A Further Episodic History of Henry Calverly, 3rd; PG#54102 The Whip Hand: A Tale of the Pine Country
+- **Mighels, Philip Verrill, 1869-1911**: PG#16608 Bruvver Jim's Baby; PG#22554 As It Was in the Beginning; PG#68249 When a witch is young: a historical novel
+- **Miller, Alex. McVeigh, Mrs., 1850-1937**: PG#31257 Dainty's Cruel Rivals; Or, The Fatal Birthday; PG#42100 The Bride of the Tomb, and Queenie's Terrible Secret; PG#43037 Guy Kenmore's Wife, and The Rose and the Lily; PG#43471 They Looked and Loved; Or, Won by Faith
+- **Miller, Alice Duer, 1874-1942**: PG#11325 The happiest time of their lives; PG#12789 Ladies Must Live; PG#13146 The Beauty and the Bolshevist; PG#64192 The Priceless Pearl
+- **Miller, Joaquin, 1837-1913**: PG#21340 The Little Gold Miners of the Sierras and Other Stories; PG#24006 Shadows of Shasta; PG#33220 First Fam'lies of the Sierras
+- **Mitchell, Ruth Comfort, 1882-1954**: PG#20230 Jane Journeys On; PG#21625 Play the Game!; PG#70289 Corduroy; PG#71301 The Wishing Carpet
+- **Mitchell, S. Weir (Silas Weir), 1829-1914**: PG#693 The Autobiography of a Quack, and The Case of George Dedlow; PG#6485 Hugh Wynne, Free Quaker Sometime Brevet Lieutenant-Colonel on the Staff of his Excellency General Washington; PG#14153 Westways: A Village Chronicle; PG#30585 A Diplomatic Adventure
+- **Mitford, Bertram, 1855-1914**: PG#27476 The Sign of the Spider; PG#32565 Aletta: A Tale of the Boer Invasion; PG#32566 The Triumph of Hilary Blachland; PG#32567 Forging the Blades: A Tale of the Zulu Rebellion
+- **Molesworth, Mrs., 1839-1921**: PG#6676 Rosy; PG#29295 Great Uncle Hoot-Toot; PG#35641 Uncanny Tales; PG#36861 The Green Casket, and other stories
+- **Montgomery, L. M. (Lucy Maud), 1874-1942**: PG#45 Anne of Green Gables; PG#47 Anne of Avonlea; PG#51 Anne of the Island; PG#316 The Golden Road
+- **Moodie, Susanna, 1803-1885**: PG#6454 George Leatrim; PG#16836 Mark Hurdlestone; Or, The Two Brothers; PG#23918 The Little Quaker; or, the Triumph of Virtue. A Tale for the Instruction of Youth
+- **Moore, Frank Frankfort, 1855-1931**: PG#2155 Phyllis of Philistia; PG#51922 Fanny's First Novel; PG#51923 The Impudent Comedian, & Others; PG#51940 A Garden of Peace: A Medley in Quietude
+- **Moore, George, 1852-1933**: PG#4034 The Untilled Field; PG#6005 Celibates; PG#6029 Spring Days; PG#7508 A Mummer's Wife
+- **Morris, Gouverneur, 1876-1953**: PG#5172 Aladdin O'Brien; PG#9888 The Spread Eagle and Other Stories; PG#27934 It, and Other Stories
+- **Morris, William, 1834-1896**: PG#169 The Well at the World's End: A Tale; PG#234 Child Christopher and Goldilind the Fair; PG#357 A Dream of John Ball; and, A King's Lesson; PG#2565 The Story of the Glittering Plain Which Has Been Also Called the Land of Living Men or the Acre of the Undying
+- **Morrison, Arthur, 1863-1945**: PG#11252 Martin Hewitt, Investigator; PG#28071 The Red Triangle: Being Some Further Chronicles of Martin Hewitt, Investigator; PG#34538 The Hole in the Wall; PG#36958 A Child of the Jago
+- **Morrow, Honoré, 1880-1940**: PG#14331 Judith of the Godless Valley; PG#16803 Lydia of the Pines; PG#16889 The Enchanted Canyon; PG#22284 The Forbidden Trail
+- **Mundy, Talbot, 1879-1940**: PG#4400 Hira Singh : when India came to fight in Flanders; PG#5153 Rung Ho! A Novel; PG#5194 The Ivory Trail; PG#5241 The Eye of Zeitoon
+- **Munro, Neil, 1864-1930**: PG#21333 Doom Castle; PG#22211 Gilian The Dreamer: His Fancy, His Love and Adventure; PG#22321 John Splendid: The Tale of a Poor Gentleman, and the Little Wars of Lorn; PG#43729 The Lost Pibroch, and other Sheiling Stories
+- **Munroe, Kirk, 1850-1930**: PG#4393 Wakulla: a story of adventure in Florida; PG#15746 The Flamingo Feather; PG#16231 "Forward, March": A Tale of the Spanish-American War; PG#19303 Raftmates: A Story of the Great River
+- **Murray, David Christie, 1847-1907**: PG#22202 Aunt Rachel A Rustic Sentimental Comedy; PG#22205 In Direst Peril
+- **Murray, W. H. H. (William Henry Harrison), 1840-1904**: PG#16308 How Deacon Tubman and Parson Whitney Kept New Year's And Other Stories; PG#28098 Holiday Tales: Christmas in the Adirondacks; PG#28502 The Busted Ex-Texan, and Other Stories; PG#38279 How John Norton the Trapper Kept His Christmas
+- **Nesbit, E. (Edith), 1858-1924**: PG#770 The Story of the Treasure Seekers Being the Adventures of the Bastable Children in Search of a Fortune; PG#778 Five Children and It; PG#794 The Wouldbegoods: Being the Further Adventures of the Treasure Seekers; PG#836 The Phoenix and the Carpet
+- **Newberry, Fannie E. (Fannie Ellsworth), 1848-1942**: PG#6334 Sara, a Princess: The Story of a Noble Girl; PG#19001 All Aboard: A Story for Girls; PG#21857 Joyce's Investments: A Story for Girls
+- **Nicholson, Meredith, 1866-1947**: PG#13913 The Port of Missing Men; PG#15044 A Reversible Santa Claus; PG#19204 Lady Larkspur; PG#21887 Blacksheep! Blacksheep!
+- **Norris, Frank, 1870-1902**: PG#165 McTeague: A Story of San Francisco; PG#268 The Octopus : A Story of California; PG#321 Moran of the Lady Letty; PG#401 Blix
+- **Norton, Roy, 1869-1942**: PG#29657 Mixed Faces; PG#70360 "A Cathcart or a Riggs?"
+- **O'Brien, Charlotte Grace, 1845-1909**: PG#74651 Frank Hardy's choice, and what came of it; PG#78045 The happiness of Hazelbrook; PG#78291 Ben Holt's good name; PG#78433 Northcliffe boys
+- **Oemler, Marie Conway, 1879-1932**: PG#12596 The Purple Heights; PG#15591 A Woman Named Smith; PG#15843 Slippy McGee, Sometimes Known as the Butterfly Man
+- **Old Sleuth, 1839?-1898**: PG#5248 The "Dock Rats" of New York; Or, The Smuggler Band's Last Stand; PG#10690 A Desperate Chance; Or, The Wizard Tramp's Revelation, a Thrilling Narrative; PG#43765 The Twin Ventriloquists; or, Nimble Ike and Jack the Juggler A Tale of Strategy and Jugglery; PG#67179 Nimble Ike, the Trick Ventriloquist: A Rousing Tale of Fun and Frolic
+- **Oliphant, Mrs. (Margaret), 1828-1897**: PG#10049 Old Lady Mary: A Story of the Seen and the Unseen; PG#10050 A Little Pilgrim: Stories of the Seen and the Unseen; PG#10051 The Little Pilgrim: Further Experiences. Stories of the Seen and the Unseen.; PG#10052 The Open Door, and the Portrait. Stories of the Seen and the Unseen.
+- **Ollivant, Alfred, 1874-1927**: PG#2795 Bob, Son of Battle; PG#8396 The Gentleman: A Romance of the Sea; PG#17965 Boy Woodburn: A Story of the Sussex Downs; PG#57640 Two Men: A Romance of Sussex
+- **Opie, Amelia, 1769-1853**: PG#35294 A Wife's Duty: A Tale; PG#37908 Adeline Mowbray; or, The Mother and Daughter; PG#40180 A Woman's Love
+- **Oppenheim, E. Phillips (Edward Phillips), 1866-1946**: PG#1314 The Malefactor; PG#1442 The Kingdom of the Blind; PG#1447 The Illustrious Prince; PG#1699 The Vanished Messenger
+- **Optic, Oliver, 1822-1897**: PG#484 Poor and Proud; Or, The Fortunes of Katy Redburn: A Story for Young Folks; PG#6572 Haste and Waste; Or, the Young Pilot of Lake Champlain. A Story for Young People; PG#14595 The Soldier Boy; or, Tom Somers in the Army: A Story of the Great Rebellion; PG#14731 Hatchie, the Guardian Slave; or, The Heiress of Bellevue A Tale of the Mississippi and the South-west
+- **Orczy, Emmuska Orczy, Baroness, 1865-1947**: PG#60 The Scarlet Pimpernel; PG#1752 El Dorado: An Adventure of the Scarlet Pimpernel; PG#2785 The Elusive Pimpernel; PG#5090 I will repay
+- **Osbourne, Lloyd, 1868-1947**: PG#4948 Love, the Fiddler; PG#5626 The Motormaniacs; PG#29621 Wild Justice: Stories of the South Seas; PG#62875 The Queen Versus Billy, and Other Stories
+- **Ostrander, Isabel, 1883-1924**: PG#72948 Annihilation; PG#73155 Ashes to ashes; PG#75240 Suspense; PG#77423 The twenty-six clues
+- **Otis, James, 1848-1912**: PG#4293 Neal, the Miller: A Son of Liberty; PG#5882 A District Messenger Boy, and A Necktie Party; PG#7478 Toby Tyler; Or, Ten Weeks with a Circus
+- **Ottolengui, Rodrigues, 1861-1937**: PG#31915 An Artist in Crime; PG#32985 A Modern Wizard; PG#35902 Final Proof; Or, The Value of Evidence
+- **Ouida, 1839-1908**: PG#3465 Under Two Flags; PG#13459 The Waters of Edera
+- **Oxenham, John, 1852-1941**: PG#15259 Pearl of Pearl Island; PG#16666 Carette of Sark; PG#37954 Maid of the Mist; PG#53819 The Coil of Carne
+- **Oxley, J. Macdonald (James Macdonald), 1855-1907**: PG#9968 The Young Woodsman; Or, Life in the Forests of Canada; PG#33714 The Wreckers of Sable Island
+- **Oyen, Henry, 1883-1921**: PG#19401 The Plunderer; PG#36121 The Snow-Burner; PG#66215 Hidden Country
+- **Packard, Frank L. (Frank Lucius), 1877-1942**: PG#1218 The Adventures of Jimmie Dale; PG#1741 The White Moll; PG#15578 The Miracle Man; PG#33634 The Night Operator
+- **Page, Gertrude, 1872-1922**: PG#5636 Winding Paths; PG#27950 The Rhodesian; PG#38237 Paddy-The-Next-Best-Thing
+- **Page, Thomas Nelson, 1853-1922**: PG#332 The Burial of the Guns; PG#14068 Gordon Keith; PG#23013 "George Washington's" Last Duel 1891
+- **Pain, Barry, 1864-1928**: PG#33542 The New Gulliver, and Other Stories; PG#35148 Here and Hereafter; PG#44718 The Exiles of Faloo; PG#71322 Wilhelmina in London
+- **Paine, Albert Bigelow, 1861-1937**: PG#33814 The Mystery of Evelin Delorme: A Hypnotic Story; PG#34023 The Bread Line: A Story of a Paper; PG#38833 The Lucky Piece: A Tale of the North Woods
+- **Pansy, 1841-1930**: PG#9091 Ester Ried Yet Speaking; PG#9648 Tip Lewis and His Lamp; PG#12662 Four Girls at Chautauqua; PG#13234 Ester Ried
+- **Parker, Gilbert, 1862-1932**: PG#3746 The Judgment House; PG#6218 At the Sign of the Eagle; PG#6223 The March of the White Guard; PG#6242 Parables of a Province
+- **Parrish, Randall, 1858-1923**: PG#6846 My Lady of the North; PG#7510 Keith of the Border: A Tale of the Plains; PG#10210 Wolves of the Sea Being a Tale of the Colonies from the Manuscript of One Geoffry Carlyle, Seaman, Narrating Certain Strange Adventures Which Befell Him Aboard the Pirate Craft "Namur"; PG#12357 The Case and the Girl
+- **Patchin, Frank Gee, 1861-1925**: PG#4991 The Pony Rider Boys in New Mexico; Or, The End of the Silver Trail; PG#6067 The Pony Rider Boys in the Rockies; Or, The Secret of the Lost Claim; PG#6068 The Pony Rider Boys in Montana; Or, The Mystery of the Old Custer Trail; PG#12980 The Pony Rider Boys with the Texas Rangers; Or, On the Trail of the Border Bandits
+- **Peacock, Thomas Love, 1785-1866**: PG#966 Maid Marian; PG#2075 Crotchet Castle; PG#9909 Nightmare Abbey; PG#12803 Headlong Hall
+- **Peard, Frances Mary, 1835-1923**: PG#43151 Cartouche; PG#43152 The Career of Claudia; PG#43153 Donna Teresa; PG#43154 An Interloper
+- **Pearson, C. H. (Charles Henry), 1824-1906**: PG#28870 The cabin on the prairie; PG#77147 On the frontier; PG#78432 The young pioneers of the North-west
+- **Peattie, Elia Wilkinson, 1862-1935**: PG#1876 The Shape of Fear; PG#1877 A Mountain Woman; PG#12177 The Precipice: A Novel
+- **Peck, George W. (George Wilbur), 1840-1916**: PG#6141 Peck's Bad Boy with the Cowboys; PG#10212 Peck's Bad Boy with the Circus; PG#25488 The Grocery Man And Peck's Bad Boy Peck's Bad Boy and His Pa, No. 2 - 1883; PG#25490 Peck's Uncle Ike and The Red Headed Boy 1899
+- **Pedler, Margaret, -1948**: PG#3159 The Hermit of Far End; PG#3824 The Lamp of Fate; PG#7855 The Vision of Desire; PG#16427 The Splendid Folly
+- **Pemberton, Max, 1863-1950**: PG#26514 The Iron Pirate: A Plain Tale of Strange Happenings on the Sea; PG#28326 Aladdin of London; Or, Lodestar; PG#28595 The Man Who Drove the Car; PG#29462 The House Under the Sea: A Romance
+- **Perkins, Lucy Fitch, 1865-1937**: PG#3496 The Japanese Twins; PG#3497 The Swiss Twins; PG#3642 The Belgian Twins; PG#3774 The Eskimo Twins
+- **Phelps, Elizabeth Stuart, 1844-1911**: PG#10744 Men, Women, and Ghosts; PG#18582 Gypsy Breynton; PG#18646 Gypsy's Cousin Joy; PG#30540 The Gates Between
+- **Phillips, David Graham, 1867-1911**: PG#431 The Fortune Hunter; PG#433 The Conflict; PG#450 Susan Lenox: Her Fall and Rise; PG#457 The Price She Paid
+- **Pickthall, Marmaduke William, 1875-1936**: PG#24744 The Valley of the Kings; PG#57297 Veiled Women; PG#63654 The House of Islâm; PG#77078 Saïd the fisherman
+- **Pidgin, Charles Felton, 1844-1923**: PG#7497 Further Adventures of Quincy Adams Sawyer and Mason Corner Folks; PG#16414 Quincy Adams Sawyer and Mason's Corner Folks A Picture of New England Home Life; PG#67412 The Corsican Lovers
+- **Pocock, Roger, 1865-1941**: PG#41447 Curly: A Tale of the Arizona Desert; PG#69946 The wolf trail; PG#70120 The Blackguard; PG#70224 The chariot of the sun
+- **Poole, Ernest, 1880-1950**: PG#14396 His Family; PG#17259 His Second Wife; PG#29932 The Harbor
+- **Porter, Eleanor H. (Eleanor Hodgman), 1868-1920**: PG#361 Miss Billy — Married; PG#362 Miss Billy's Decision; PG#440 Just David; PG#1450 Pollyanna
+- **Post, Melville Davisson, 1869-1930**: PG#2861 The Sleuth of St. James's Square; PG#29851 Dwellers in the Hills; PG#51955 The Man of Last Resort; Or, The Clients of Randolph Mason; PG#51956 The Strange Schemes of Randolph Mason
+- **Potter, Beatrix, 1866-1943**: PG#572 The Great Big Treasury of Beatrix Potter; PG#582 A Collection of Beatrix Potter Stories
+- **Potter, Margaret Horton, 1881-1911**: PG#22004 The Genius; PG#38710 Istar of Babylon: A Phantasy; PG#69721 The flame-gatherers
+- **Prentiss, E. (Elizabeth), 1818-1878**: PG#2515 Stepping Heavenward; PG#37219 Little Susy's Little Servants; PG#47850 The Home at Greylock
+- **Prime-Stevenson, Edward, 1858-1942**: PG#57203 Left to Themselves: Being the Ordeal of Philip and Gerald; PG#66390 Imre: A Memorandum; PG#67658 White Cockades: An Incident of the "Forty-Five"
+- **Pyle, Howard, 1853-1911**: PG#973 Howard Pyle's Book of Pirates Fiction, Fact & Fancy Concerning the Buccaneers & Marooners of the Spanish Main; PG#1557 Men of Iron; PG#2865 Otto of the Silver Hand; PG#3687 The Ruby of Kishmoor
+- **Pyle, Katharine, 1863-1938**: PG#3230 The Counterpane Fairy; PG#48420 Three Little Kittens; PG#48593 As the Goose Flies
+- **Quick, Herbert, 1861-1925**: PG#12179 Vandemark's Folly; PG#23745 Aladdin & Co.: A Romance of Yankee Magic; PG#26987 The Brown Mouse; PG#40587 Yellowstone Nights
+- **Quiller-Couch, Arthur, 1863-1944**: PG#6437 The Splendid Spur Being Memoirs of the Adventures of Mr. John Marvel, a Servant of His Late Majesty King Charles I, in the Years 1642-3; PG#10548 The Westcotes; PG#12277 The Delectable Duchy; PG#12316 True Tilda
+- **Quiller-Couch, Mabel, 1865-1924**: PG#13992 Kitty Trenire; PG#16268 The Story of Jessie; PG#16969 Dick and Brownie; PG#26087 Paul the Courageous
+- **Radcliffe, Ann Ward, 1764-1823**: PG#3268 The Mysteries of Udolpho; PG#7371 A Sicilian Romance
+- **Rae, Janet Milne, 1844-1933**: PG#12765 Geordie's Tryst: A Tale of Scottish Life; PG#40517 A Bottle in the Smoke: A Tale of Anglo-Indian Life; PG#42093 Morag: A Tale of the Highlands of Scotland
+- **Raine, Allen, 1836-1908**: PG#18758 By Berwen Banks; PG#18778 Garthowen: A Story of a Welsh Homestead; PG#63502 Torn Sails: A Tale of a Welsh Village
+- **Raine, William MacLeod, 1871-1954**: PG#1803 Wyoming: A Story of the Outdoor West; PG#1809 Bucky O'Connor: A Tale of the Unfenced Border; PG#1846 The Vision Splendid; PG#2285 Ridgway of Montana: A story of to-day, in which the hero is also the villain
+- **Ralphson, G. Harvey (George Harvey), 1879-1940**: PG#2191 Boy Scouts in Mexico; Or, On Guard with Uncle Sam; PG#6108 Boy Scouts in a Submarine; Or, Searching an Ocean Floor; PG#6338 Boy Scouts in the Coal Caverns; Or, The Light in Tunnel Six; PG#6904 Boy Scouts in an Airship; Or, The Warning from the Sky
+- **Rathborne, St. George, 1854-1938**: PG#4941 The House Boat Boys; Or, Drifting Down to the Sunny South; PG#15979 Miss Caprice; PG#19489 Canoe Mates in Canada; Or, Three Boys Afloat on the Saskatchewan; PG#21507 Chums in Dixie; or, The Strange Cruise of a Motorboat
+- **Ray, Anna Chapin, 1865-1945**: PG#6360 Half a Dozen Girls; PG#12584 Phebe, Her Profession A Sequel to Teddy: Her Book; PG#24014 In Blue Creek Cañon; PG#59005 The Cadets of Flemming Hall
+- **Raymond, Evelyn, 1843-1910**: PG#28757 Divided Skates; PG#30074 Jessica, the Heiress; PG#30968 A Sunny Little Lass; PG#32556 Dorothy's Tour
+- **Read, Opie Percival, 1852-1939**: PG#15073 The Colossus: A Novel; PG#18984 The Starbucks; PG#19107 An Arkansas Planter; PG#23215 Old Ebenezer
+- **Reade, Charles, 1814-1884**: PG#1366 The Cloister and the Hearth; PG#2301 A Simpleton; PG#2472 White Lies; PG#2497 Put Yourself in His Place
+- **Reed, Myrtle, 1874-1911**: PG#1266 Lavender and Old Lace; PG#5401 Old Rose and Silver; PG#12672 A Spinner in the Sun; PG#18057 Flower of the Dusk
+- **Reed, Talbot Baines, 1852-1893**: PG#20992 Tom, Dick and Harry; PG#20993 Sir Ludar A Story of the Days of the Great Queen Bess; PG#21035 The Adventures of a Three-Guinea Watch; PG#21036 My Friend Smith: A Story of School and City Life
+- **Reeve, Arthur B. (Arthur Benjamin), 1880-1936**: PG#1923 The Poisoned Pen; PG#2454 The Silent Bullet; PG#5054 The Dream Doctor; PG#5073 The War Terror
+- **Reid, Forrest, 1875-1947**: PG#57673 The Garden God: A Tale of Two Boys; PG#75675 Following darkness; PG#76205 The Spring Song; PG#78427 The Bracknels
+- **Reid, Mayne, 1818-1883**: PG#21236 The Boy Hunters; PG#21237 The Bush Boys: History and Adventures of a Cape Farmer and his Family; PG#21239 The Cliff Climbers A Sequel to "The Plant Hunters"; PG#21240 The Lone Ranche
+- **Remington, Frederic, 1861-1909**: PG#7857 The Way of an Indian; PG#7867 Crooked Trails; PG#41177 John Ermine of the Yellowstone
+- **Reynolds, Baillie, Mrs., 1861-1939**: PG#35591 The Daughter Pays; PG#39366 The Tree of Knowledge: A Novel; PG#42625 The Lonely Stronghold; PG#72820 The man who won
+- **Rhodes, Eugene Manlove, 1869-1934**: PG#11960 The desire of the moth ;; PG#14545 Copper Streak Trail; PG#32704 Stepsons of Light
+- **Rice, Alice Caldwell Hegan, 1870-1942**: PG#4377 Mrs. Wiggs of the Cabbage Patch; PG#5970 Lovey Mary; PG#6635 A Romance of Billy-Goat Hill; PG#9794 Calvary Alley
+- **Richards, Laura Elizabeth Howe, 1850-1943**: PG#5259 Hildegarde's Neighbors; PG#7790 Captain January; PG#7824 Melody : The Story of a Child; PG#8877 Geoffrey Strong
+- **Richardson, Henry Handel, 1870-1946**: PG#3727 Maurice Guest; PG#3728 The Getting of Wisdom; PG#3832 Australia Felix
+- **Richardson, Major (John), 1796-1852**: PG#5169 Hardscrabble; or, the fall of Chicago: a tale of Indian warfare; PG#31745 Wau-nan-gee; Or, the Massacre at Chicago: A Romance of the American Revolution; PG#39758 Matilda Montgomerie; Or, The Prophecy Fulfilled
+- **Riddell, J. H., Mrs., 1832-1906**: PG#8602 The Uninhabited House; PG#70755 The Earl's promise; PG#71357 Phemie Keller
+- **Ridge, W. Pett (William Pett), 1859-1930**: PG#26135 Love at Paddington; PG#56029 "Erb"; PG#57349 Table d'Hôte; PG#57704 Mixed Grill
+- **Riis, Jacob A. (Jacob August), 1849-1914**: PG#38419 Out of Mulberry Street: Stories of Tenement life in New York City; PG#61300 Christmas Stories
+- **Roberts, Charles G. D., Sir, 1860-1943**: PG#9907 The Raid from Beausejour; and How the Carter Boys Lifted the Mortgage Two Stories of Acadie; PG#28936 In the Morning of Time; PG#28960 The Backwoodsmen; PG#33470 The Forge in the Forest Being the Narrative of the Acadian Ranger, Jean de Mer, Seigneur de Briart; and How He Crossed the Black Abbé; and of His Adventures in a Strange Fellowship
+- **Roberts, Morley, 1857-1942**: PG#68796 The Blue Peter: Sea comedies; PG#68919 The promotion of the admiral, and other sea comedies; PG#68920 Captain Balaam of the 'Cormorant', and other sea comedies; PG#68922 The adventure of the broad arrow: An Australian romance
+- **Roberts, Theodore Goodridge, 1877-1953**: PG#17658 The Harbor Master; PG#61911 The Oxbow Wizard; PG#65555 Green Timber Thoroughbreds; PG#69136 The lure of Piper's Glen
+- **Robertson, Margaret M. (Margaret Murray), 1821-1897**: PG#21227 Shenac's Work at Home; PG#23266 Janet's Love and Service; PG#23323 Stephen Grattan's Faith: A Canadian Story; PG#27983 The Orphans of Glen Elder
+- **Robins, Elizabeth, 1862-1952**: PG#10038 The Magnetic North; PG#26420 The Convert; PG#36220 My Little Sister; PG#37827 The Open Question: A Tale of Two Temperaments
+- **Roe, Edward Payson, 1838-1888**: PG#2271 He Fell in Love with His Wife; PG#2501 A Face Illumined; PG#5269 Driven Back to Eden; PG#5309 "Miss Lou"
+- **Ropes, Mary E. (Mary Emily), 1842-1932**: PG#73708 Margie's venture; PG#74471 Two little Finns; PG#74793 What happened to Tad; PG#76666 On the face of the flood
+- **Roy, Lillian Elizabeth, 1868-1932**: PG#6001 Polly of Pebbly Pit; PG#23693 The Blue Birds' Winter Nest; PG#25778 Polly's Business Venture; PG#26345 Girl Scouts in the Adirondacks
+- **Russell, William Clark, 1844-1911**: PG#22215 The Frozen Pirate; PG#32516 A Marriage at Sea; PG#44546 The Last Entry; PG#44590 A Tale of Two Tunnels: A Romance of the Western Waters
+- **Ryan, Marah Ellis, 1866-1934**: PG#27475 That Girl Montana; PG#29581 The Bondwoman; PG#36246 Told in the Hills: A Novel
+- **Sabatini, Rafael, 1875-1950**: PG#1457 Mistress Wilding; PG#1947 Scaramouche: A Romance of the French Revolution; PG#1965 Captain Blood; PG#2389 Bardelys the Magnificent Being an account of the strange wooing pursued by the Sieur Marcel de Saint-Pol, marquis of Bardelys...
+- **Sabin, Edwin L. (Edwin Legrand), 1870-1952**: PG#37943 The great Pike's Peak rush; PG#73521 Opening the iron trail
+- **Saki, 1870-1916**: PG#269 Beasts and Super-Beasts; PG#555 The Unbearable Bassington; PG#1477 The Toys of Peace, and Other Papers; PG#1870 Reginald in Russia, and Other Sketches
+- **Saltus, Edgar, 1855-1921**: PG#29847 The Paliser case; PG#31510 Mary Magdalen: A Chronicle; PG#31924 Eden: An Episode; PG#33099 The Truth About Tristrem Varick: A Novel
+- **Saunders, Marshall, 1861-1947**: PG#49459 Bonnie Prince Fetlar: The Story of a Pony and His Friends; PG#50394 "Boy" the Wandering Dog: Adventures of a Fox-Terrier
+- **Savage, Richard, 1846-1903**: PG#5972 A Fascinating Traitor: An Anglo-Indian Story; PG#6008 The Midnight Passenger : A Novel; PG#6011 The Little Lady of Lagunitas: A Franco-Californian Romance; PG#71751 In the swim
+- **Schreiner, Olive, 1855-1920**: PG#1431 Trooper Peter Halket of Mashonaland; PG#1439 Dreams; PG#1441 The Story of an African Farm
+- **Scott, Leroy, 1875-1929**: PG#3321 Children of the Whirlwind; PG#41180 To Him That Hath; PG#71337 Mary Regan
+- **Scott, Walter, 1771-1832**: PG#82 Ivanhoe: A Romance; PG#471 The Bride of Lammermoor; PG#1377 The Talisman; PG#1460 The Black Dwarf
+- **Scully, W. C. (William Charles), 1855-1943**: PG#20491 Kafir Stories: Seven Short Stories; PG#36419 The White Hecatomb, and Other Stories; PG#36420 Between Sun and Sand: A Tale of an African Desert; PG#36421 By Veldt and Kopje
+- **Seawell, Molly Elliot, 1860-1916**: PG#36829 Throckmorton: A Novel; PG#61194 Maid Marian, and Other Stories; PG#62483 Quarterdeck and Fok'sle: Stories of the Sea; PG#62927 The Jugglers: A Story
+- **Sedgwick, Anne Douglas, 1873-1935**: PG#8087 A Fountain Sealed; PG#18886 Franklin Kane; PG#28631 Amabel Channice; PG#30115 Tante
+- **Self-made man, 1853-1915**: PG#67380 A Lucky Deal; or The 'Cutest Boy in Wall Street; PG#67448 Born to Good Luck; or The Boy Who Succeeded.; PG#67500 A Copper Harvest; or, The Boys who Worked a Deserted Mine; PG#68605 A corner in corn; or, How a Chicago boy did the trick
+- **Senarens, Luis, 1863-1939**: PG#22670 Jack Wright and His Electric Stage; or, Leagued Against the James Boys; PG#49638 Frank Reade and His Steam Horse; PG#53932 Frank Reade, Jr., and his new steam man; or, the young inventor's trip to the far west; PG#54073 Frank Reade Jr.'s Submarine Boat; or, to the North Pole Under the Ice.
+- **Sergeant, Adeline, 1851-1904**: PG#23797 A True Friend: A Novel; PG#30110 Name and Fame: A Novel; PG#31106 Brooke's Daughter: A Novel; PG#31375 Under False Pretences: A Novel
+- **Serviss, Garrett Putman, 1851-1929**: PG#8199 The Moon Metal; PG#8673 A Columbus of Space; PG#9194 The Second Deluge; PG#19141 Edison's Conquest of Mars
+- **Seton, Ernest Thompson, 1860-1946**: PG#1088 Rolf in the Woods; PG#2284 Animal Heroes
+- **Sharp, William, 1855-1905**: PG#43395 The Washer of the Ford: Legendary moralities and barbaric tales; PG#43485 Pharais; and, The Mountain Lovers; PG#44091 Green Fire: A Romance; PG#53839 Tragic Romances Re-issue of the Shorter Stories of Fiona Macleod; Rearranged, with Additional Tales
+- **Shaw, Bernard, 1856-1950**: PG#1654 An Unsocial Socialist; PG#5872 Cashel Byron's Profession; PG#11354 The Irrational Knot Being the Second Novel of His Nonage
+- **Sheldon, Charles M., 1857-1946**: PG#4540 In His Steps; PG#18171 The Crucifixion of Philip Strong; PG#20983 Robert Hardy's Seven Days: A Dream and Its Consequences; PG#26309 The High Calling
+- **Sheldon, Georgie, Mrs., 1843-1926**: PG#5008 Katherine's Sheaves; PG#11269 Virgie's Inheritance; PG#14425 Mona; Or, The Secret of a Royal Mirror; PG#14427 True Love's Reward A Sequel to Mona
+- **Shelley, Mary Wollstonecraft, 1797-1851**: PG#84 Frankenstein; or, The modern Prometheus; PG#15238 Mathilda; PG#18247 The Last Man; PG#64329 Falkner: A Novel
+- **Sherwood, Margaret Pollock, 1864-1955**: PG#2438 Daphne: An Autumn Pastoral; PG#67432 An Experiment in Altruism
+- **Shiel, M. P. (Matthew Phipps), 1865-1947**: PG#6993 The Lord of the Sea; PG#11229 The Purple Cloud; PG#41794 The Last Miracle
+- **Sidney, Margaret, 1844-1924**: PG#2770 Five Little Peppers and How They Grew; PG#5632 Five Little Peppers Midway; PG#6418 Five Little Peppers and their Friends; PG#6987 Five Little Peppers Abroad
+- **Simms, William Gilmore, 1806-1870**: PG#6012 Charlemont; Or, The Pride of the Village. a Tale of Kentucky; PG#6059 Confession; Or, The Blind Heart. A Domestic Story; PG#16303 Guy Rivers: A Tale of Georgia; PG#44337 The Lily and the Totem; or, The Huguenots in Florida
+- **Sims, George R. (George Robert), 1847-1922**: PG#46443 Rogues and Vagabonds; PG#60899 Mary Jane Married: Tales of a Village Inn; PG#77243 Dorcas Dene, detective
+- **Sinclair, May, 1863-1946**: PG#9298 Life and Death of Harriett Frean; PG#9366 Mary Olivier: a Life; PG#9967 Mr. Waddington of Wyck; PG#10817 Anne Severn and the Fieldings
+- **Smith, Arthur D. Howden (Arthur Douglas Howden), 1887-1945**: PG#63353 The Treasure of the Bucoleon; PG#70077 Beyond the sunset; PG#70683 The doom trail; PG#70872 Spears of destiny
+- **Smith, Francis Hopkinson, 1838-1915**: PG#850 Tom Grogan; PG#3417 The Fortunes of Oliver Horn; PG#4398 The Tides of Barnegat; PG#4516 Peter: A Novel of Which He is Not the Hero
+- **Smith, Harriet L. (Harriet Lummis), 1866-1947**: PG#23157 Other People's Business: The Romantic Career of the Practical Miss Dale; PG#31507 Peggy Raymond's Vacation; Or, Friendly Terrace Transplanted; PG#62516 Agatha's Aunt
+- **Smith, Mabell S. C. (Mabell Shippie Clarke), 1864-1942**: PG#11660 Ethel Morton's Enterprise; PG#15550 Ethel Morton at Rose House; PG#19834 Ethel Morton's Holidays; PG#35364 Ethel Morton at Sweetbrier Lodge
+- **Smollett, T. (Tobias), 1721-1771**: PG#2160 The Expedition of Humphry Clinker; PG#4084 The Adventures of Peregrine Pickle; PG#4085 The Adventures of Roderick Random; PG#6758 The Adventures of Sir Launcelot Greaves
+- **Snaith, J. C. (John Collis), 1876-1936**: PG#34398 Mrs. Fitz; PG#34776 The Wayfarers; PG#63546 The Undefeated; PG#67679 The Council of Seven
+- **Southworth, Emma Dorothy Eliza Nevitte, 1819-1899**: PG#3792 Capitola the madcap; PG#6376 Self-Raised; Or, From the Depths; PG#14382 The Missing Bride; PG#15774 Ishmael; Or, In the Depths
+- **Spearman, Frank H. (Frank Hamilton), 1859-1937**: PG#24696 The Daughter of a Magnate; PG#33947 The Nerve of Foley, and Other Railroad Stories; PG#79812 The marriage verdict
+- **Speight, T. W. (Thomas Wilkinson), 1830-1915**: PG#57311 The Heart of a Mystery; PG#57416 A Minion of the Moon: A Romance of the King's Highway; PG#57613 A Barren Title: A Novel; PG#57616 The Secret of Wyvern Towers
+- **Stables, Gordon, 1840-1910**: PG#25995 As We Sweep Through The Deep; PG#28291 Our Home in the Silver West: A Story of Struggle and Adventure; PG#37325 Harry Milvaine; Or, The Wanderings of a Wayward Boy
+- **Stacpoole, H. De Vere (Henry De Vere), 1863-1951**: PG#393 The Blue Lagoon: A Romance; PG#20084 The Beach of Dreams: A Romance; PG#23988 The Man Who Lost Himself; PG#26889 The Pools of Silence
+- **Standish, Burt L., 1866-1945**: PG#10904 Frank Merriwell's Nobility; Or, The Tragedy of the Ocean Tramp; PG#11115 Frank Merriwell at Yale; Or, Freshman Against Freshman; PG#19402 Frank Merriwell's Reward; PG#19502 Frank Merriwell's Chums
+- **Steel, Flora Annie Webster, 1847-1929**: PG#39794 King-Errant; PG#39795 In the Guardianship of God; PG#39810 A Prince of Dreamers; PG#39813 A Sovereign Remedy
+- **Stephens, Ann S. (Ann Sophia), 1810-1886**: PG#8078 The Old Homestead; PG#29862 The Old Countess; or, The Two Proposals; PG#30111 A Noble Woman; PG#30245 Phemie Frost's Experiences
+- **Stephens, C. A. (Charles Asbury), 1844-1931**: PG#19968 A Busy Year at the Old Squire's; PG#20242 Left on Labrador; or, The cruise of the Schooner-yacht "Curlew" As Recorded by "Wash"; PG#26994 When Life Was Young: At the Old Farm in Maine
+- **Stephens, James, 1882-1950**: PG#1605 The Crock of Gold; PG#20127 Here are Ladies; PG#46558 The Demi-gods; PG#65950 Deirdre
+- **Stephens, Robert Neilson, 1867-1906**: PG#8869 Tales from Bohemia; PG#9185 The Mystery of Murray Davenport: A Story of New York at the Present Day; PG#9965 An Enemy to the King From the Recently Discovered Memoirs of the Sieur de la Tournoire; PG#15506 Philip Winwood A Sketch of the Domestic History of an American Captain in the War of Independence; Embracing Events that Occurred between and during the Years 1763 and 1786, in New York and London: written by His Enemy in War, Herbert Russell, Lieutenant in the Loyalist Forces.
+- **Stevenson, Robert Louis, 1850-1894**: PG#42 The strange case of Dr. Jekyll and Mr. Hyde; PG#322 St. Ives: Being the Adventures of a French Prisoner in England; PG#329 Island Nights' Entertainments; PG#343 Fables
+- **Stilson, Charles B. (Charles Billings), 1880-1932**: PG#35426 Polaris of the Snows; PG#67029 Minos of Sardanes; PG#67121 Polaris and the Goddess Glorian
+- **Stimson, Frederic Jesup, 1855-1943**: PG#20025 Pirate Gold; PG#67164 The Crime of Henry Vane: A Study with a Moral; PG#67592 The Residuary Legatee; Or, The Posthumous Jest of the Late John Austin; PG#68351 In the three zones
+- **Stockley, Cynthia, 1883-1936**: PG#22568 Blue Aloes: Stories of South Africa; PG#36138 Poppy: The Story of a South African Girl; PG#37257 The Claw; PG#37258 Pink Gods and Blue Demons
+- **Stockton, Frank R., 1834-1902**: PG#429 The Magic Egg, and Other Stories; PG#2011 Rudder Grange
+- **Stoddard, William O., 1835-1925**: PG#10340 Dab Kinzer: A Story of a Growing Boy; PG#21846 Crowded Out o' Crofield; or, The Boy who made his Way; PG#21913 The Talking Leaves: An Indian Story; PG#29616 Two Arrows: A Story of Red and White
+- **Stoker, Bram, 1847-1912**: PG#345 Dracula; PG#1188 The Lair of the White Worm; PG#2520 The Man; PG#3095 The Lady of the Shroud
+- **Stowe, Harriet Beecher, 1811-1896**: PG#203 Uncle Tom's Cabin; PG#2486 Queer Little Folks; PG#10723 Betty's Bright Idea; Deacon Pitkin's Farm; and the First Christmas of New England; PG#11171 Uncle Tom's Cabin, Young Folks' Edition
+- **Stratemeyer, Edward, 1862-1930**: PG#4995 True to Himself; Or, Roger Strong's Struggle for Place; PG#5002 The Rover Boys in Business; Or, The Search for the Missing Bonds; PG#5003 The Rover Boys in New York; Or, Saving Their Father's Honor; PG#5770 The Rover Boys in the Jungle; Or, Stirring Adventures in Africa
+- **Stratton-Porter, Gene, 1863-1924**: PG#111 Freckles; PG#125 A Girl of the Limberlost; PG#286 Laddie: A True Blue Story; PG#349 The Harvester
+- **Stredder, Eleanor, 1835-1913**: PG#43595 Alive in the jungle; PG#43620 Doing and daring; PG#43640 Lost in the wilds; PG#75898 Jack and his ostrich
+- **Stretton, Hesba, 1832-1911**: PG#7358 Brought Home; PG#12172 Alone in London; PG#14454 The Doctor's Dilemma; PG#16853 Fern's Hollow
+- **Stringer, Arthur, 1874-1950**: PG#18671 Never-Fail Blake; PG#42184 The Silver Poppy; PG#44336 The Shadow; PG#50203 The Wire Tappers
+- **Sutcliffe, Halliwell, 1870-1932**: PG#43551 The White Horses; PG#47674 Shameless Wayne: A Romance of the last Feud of Wayne and Ratcliffe; PG#62899 The Lone Adventure; PG#63476 A Man of the Moors
+- **Swan, Annie S., 1859-1943**: PG#12998 Thankful Rest; PG#17442 The Guinea Stamp: A Tale of Modern Glasgow; PG#42926 The Last of Their Race; PG#46966 Adam Hepburn's Vow: A Tale of Kirk and Covenant
+- **Sykes, D. F. E., 1856-1920**: PG#53919 Sister Gertrude: A Tale of the West Riding; PG#54121 Tom Pinder, Foundling: A Story of the Holmfirth Flood; PG#54333 Miriam: A Tale of Pole Moor and the Greenfield Hills
+- **Syrett, Netta, 1865-1943**: PG#71317 The day's journey; PG#71360 Nobody's fault; PG#73015 Anne Page
+- **Taggart, Marion Ames, 1866-1945**: PG#39323 A Pilgrim Maid: A Story of Plymouth Colony in 1620; PG#48363 The Little Grey House; PG#48552 The Blissylvania Post-Office; PG#48604 The Daughters of the Little Grey House
+- **Tappan, Eva March, 1854-1930**: PG#35576 In the Days of Queen Victoria; PG#47006 In the Days of Queen Elizabeth
+- **Tarkington, Booth, 1869-1946**: PG#297 The Flirt; PG#402 Penrod; PG#483 The Conquest of Canaan; PG#980 Alice Adams
+- **Taylor, Bayard, 1825-1878**: PG#292 Beauty and the Beast, and Tales of Home; PG#8680 The Story of Kennett; PG#54863 Joseph and His Friend: A Story of Pennsylvania
+- **Taylor, Mary Imlay, 1878-1938**: PG#69180 The cobbler of Nîmes; PG#70156 The house of the wizard; PG#70502 On the red staircase; PG#72814 An imperial lover
+- **Taylor, Meadows, 1808-1876**: PG#44881 Confessions of a Thug; PG#45430 Tara: A Mahratta Tale; PG#51665 Tippoo Sultaun: A tale of the Mysore war
+- **Terhune, Albert Payson, 1872-1942**: PG#2391 Bruce; PG#2392 Further Adventures of Lad; PG#2393 His Dog; PG#4789 Black Caesar's Clan : A Florida Mystery Story
+- **Thackeray, William Makepeace, 1811-1863**: PG#599 Vanity Fair; PG#1933 The History of Samuel Titmarsh and the Great Hoggarty Diamond; PG#1935 The Tremendous Adventures of Major Gahagan; PG#1969 Catherine: A Story
+- **Thompson, Daniel P. (Daniel Pierce), 1795-1868**: PG#6947 The Rangers; or, The Tory's Daughter A Tale Illustrative of the Revolutionary History of Vermont and the Northern Campaign of 1777; PG#7087 Gaut Gurley; Or, the Trappers of Umbagog: A Tale of Border Life; PG#67759 The Demon Trapper of Umbagog: A Thrilling Tale of the Maine Forests
+- **Thorne, Eglanton, 1852-1907**: PG#70935 A tale of three weeks; PG#70936 The wizard's cave; PG#71948 An elder brother; PG#72273 As many as touched Him
+- **Thorne, Guy, 1875-1923**: PG#36721 House of Torment A Tale of the Remarkable Adventures of Mr. John Commendone, Gentleman to King Phillip II of Spain at the English Court; PG#37270 The City in the Clouds; PG#37591 Chance in Chains: A Story of Monte Carlo; PG#39666 When It Was Dark: The Story of a Great Conspiracy
+- **Thurston, E. Temple (Ernest Temple), 1879-1933**: PG#16925 Sally Bishop; PG#41752 The city of beautiful nonsense; PG#41895 The Green Bough; PG#71847 The garden of resurrection
+- **Thurston, Katherine Cecil, 1875-1911**: PG#5422 The Masquerader; PG#21127 The Mystics: A Novel; PG#33490 The Gambler: A Novel
+- **Tomlinson, Everett T. (Everett Titsworth), 1859-1931**: PG#15801 Winning His "W": A Story of Freshman Year at College; PG#34864 The Boys of Old Monmouth: A Story of Washington's Campaign in New Jersey in 1778; PG#39473 The Young Sharpshooter at Antietam; PG#52610 Ward Hill, the Senior
+- **Townsend, George Alfred, 1841-1914**: PG#18126 Tales of the Chesapeake; PG#19146 The Entailed Hat; Or, Patty Cannon's Times; PG#19288 Bohemian Days: Three American Tales
+- **Tracy, Louis, 1863-1928**: PG#8596 The Wheel O' Fortune; PG#10110 The Postmaster's Daughter; PG#14917 The Wings of the Morning; PG#19539 The Stowaway Girl
+- **Traill, Catharine Parr Strickland, 1802-1899**: PG#6479 Lady Mary and Her Nurse; Or, A Peep into the Canadian Forest; PG#6813 Lost in the Backwoods: A Tale of the Canadian Forest; PG#8382 Canadian Crusoes: A Tale of the Rice Lake Plains; PG#8607 In the Forest; Or, Pictures of Life and Scenery in the Woods of Canada: A Tale
+- **Train, Arthur Cheney, 1875-1945**: PG#10440 Tutt and Mr. Tutt; PG#20451 The Confessions of Artemas Quibble Being the Ingenuous and Unvarnished History of Artemas Quibble, Esquire, One-Time Practitioner in the New York Criminal Courts, Together with an Account of the Divers Wiles, Tricks, Sophistries, Technicalities, and Sundry Artifices of Himself and Others of the Fraternity, Commonly Yclept "Shysters" or "Shyster Lawyers"; PG#34597 McAllister and His Double; PG#37346 Mortmain
+- **Trevena, John, 1870-1948**: PG#34543 Furze the Cruel; PG#34576 By Violence; PG#35141 The Plowshare and the Sword: A Tale of Old Quebec; PG#35259 Menotah: A Tale of the Riel Rebellion
+- **Trollope, Anthony, 1815-1882**: PG#619 The Warden; PG#2158 The Prime Minister; PG#2432 Barchester Towers; PG#2860 Framley Parsonage
+- **Trowbridge, J. T. (John Townsend), 1827-1916**: PG#19999 The Drummer Boy; PG#28680 The Young Surveyor; Or, Jack on the Prairies; PG#31406 Cudjo's Cave; PG#33221 Father Brighthopes; Or, An Old Clergyman's Vacation
+- **Tupper, Martin Farquhar, 1810-1889**: PG#16574 The Twins: A Domestic Novel; PG#17062 The Crock of Gold: A Rural Novel; PG#20235 Heart: A Social Novel
+- **Twain, Mark, 1835-1910**: PG#86 A Connecticut Yankee in King Arthur's Court; PG#91 Tom Sawyer Abroad; PG#93 Tom Sawyer, Detective; PG#102 The Tragedy of Pudd'nhead Wilson
+- **Tynan, Katharine, 1861-1931**: PG#17784 The Story of Bawn; PG#27445 Love of Brothers
+- **Upward, Allen, 1863-1926**: PG#30482 The International Spy Being the Secret History of the Russo-Japanese War; PG#30910 The Queen Against Owen; PG#66617 Lord Alistair's Rebellion; PG#67606 The Slaves of Society: A Comedy in Covers
+- **Vachell, Horace Annesley, 1861-1955**: PG#10372 Bunch Grass: A Chronicle of Life on a Cattle Ranch; PG#20280 The Hill: A Romance of Friendship; PG#36428 The Soul of Susan Yellam; PG#47047 Brothers: The True History of a Fight Against Odds
+- **Vaizey, George de Horne, Mrs., 1857-1917**: PG#21098 The Independence of Claire; PG#21099 More About Peggy; PG#21109 Big Game: A Story for Girls; PG#21119 Flaming June
+- **Van Dyke, Henry, 1852-1933**: PG#704 The Mansion; PG#1048 The Ruling Passion: Tales of Nature and Human Nature; PG#1603 The Blue Flower; PG#6009 The Valley of Vision : A Book of Romance and Some Half-Told Tales
+- **Vance, Louis Joseph, 1879-1933**: PG#8741 The Brass Bowl; PG#9378 The Lone Wolf: A Melodrama; PG#9908 The False Faces: Further Adventures from the History of the Lone Wolf; PG#9927 The Bronze Bell
+- **Verrill, A. Hyatt (Alpheus Hyatt), 1871-1954**: PG#39576 The Radio Detectives; PG#42545 The Radio Detectives in the Jungle; PG#42569 The Radio Detectives Under the Sea; PG#60270 Deep Sea Hunters in the Frozen Seas
+- **Victor, Metta Victoria Fuller, 1831-1885**: PG#20754 The Blunders of a Bashful Man; PG#25303 The Bad Boy at Home, and His Experiences in Trying to Become an Editor 1885; PG#46586 Alice Wilde: The Raftsman's Daughter. A Forest Romance; PG#46708 The Dead Letter: An American Romance
+- **Von Arnim, Elizabeth, 1866-1941**: PG#1327 Elizabeth and Her German Garden; PG#5991 The Solitary Summer; PG#12683 Christine; PG#13141 The Princess Priscilla's Fortnight
+- **Walker, Rowland, 1876-1947**: PG#43264 The Phantom Airman; PG#43265 Under Wolfe's Flag; or, The Fight for the Canadas; PG#44348 Dastral of the Flying Corps
+- **Wallace, Dillon, 1863-1939**: PG#14882 Bobby of the Labrador; PG#16048 Troop One of the Labrador; PG#20059 Left on the Labrador: A Tale of Adventure Down North; PG#29374 The Gaunt Gray Wolf: A Tale of Adventure With Ungava Bob
+- **Wallace, Edgar, 1875-1932**: PG#24450 "Bones": Being Further Adventures in Mr. Commissioner Sanders' Country; PG#24933 The Man Who Knew; PG#25803 The Keepers of the King's Peace; PG#27525 Bones in London
+- **Walpole, Hugh, 1884-1941**: PG#3474 Jeremy; PG#3601 The Captives; PG#7887 Fortitude; PG#8135 The Cathedral: A Novel
+- **Walton, Amy, 1848-1899**: PG#21228 White Lilac; or the Queen of the May; PG#21230 Susan A Story for Children; PG#21232 The Hawthorns A Story about Children; PG#23501 A Pair of Clogs
+- **Walton, O. F., Mrs., 1849-1939**: PG#7437 A Peep Behind the Scenes; PG#10728 Christie, the King's Servant A Sequel to "Christie's Old Organ"; PG#10849 Saved at sea; PG#21997 Christie's old organ
+- **Ward, Humphry, Mrs., 1851-1920**: PG#8076 The History of David Grieve; PG#8737 Robert Elsmere; PG#9087 Eleanor; PG#9507 The Coryston Family A Novel
+- **Warden, Florence, 1857-1929**: PG#16092 The Wharf by the Docks: A Novel; PG#38291 A Witch of the Hills, v. 1 [of 2]; PG#65117 The Dazzling Miss Davison; PG#65401 A Perfect Fool: A Novel
+- **Warman, Cy, 1855-1914**: PG#17572 The last spike, and other railroad stories; PG#30447 Snow on the headlight; PG#71261 The White Mail
+- **Warner, Anne, 1869-1913**: PG#15775 The Rejuvenation of Aunt Mary; PG#15899 Susan Clegg and Her Friend Mrs. Lathrop; PG#18987 Susan Clegg and Her Neighbors' Affairs
+- **Warner, Charles Dudley, 1829-1900**: PG#3102 Their Pilgrimage; PG#3103 A Little Journey in the World; PG#3104 The Golden House; PG#3105 That Fortune
+- **Warner, Susan, 1819-1885**: PG#8874 Queechy; PG#16918 Hills of the Shatemuc; PG#18686 Melbourne House; PG#18687 Daisy
+- **Watanna, Onoto, 1875-1954**: PG#58091 The Honorable Miss Moonlight; PG#58699 Sunny-San; PG#59413 The Wooing of Wistaria; PG#66184 His Royal Nibs
+- **Waterloo, Stanley, 1846-1913**: PG#10391 The Wolf's Long Howl; PG#16143 A Man and a Woman; PG#37509 The Cassowary; What Chanced in the Cleft Mountains
+- **Webster, Henry Kitchell, 1875-1932**: PG#11161 Mary Wollaston; PG#75767 The banker and the bear; PG#76546 The Corbin necklace
+- **Webster, Jean, 1876-1916**: PG#20357 Jerry; PG#42768 Much Ado About Peter
+- **Wells, Carolyn, 1862-1942**: PG#2883 The Gold Bag; PG#5264 Patty's Butterfly Days; PG#5271 Marjorie's Vacation; PG#5335 Raspberry Jam
+- **Wells, David Dwight, 1868-1900**: PG#28149 Her Ladyship's Elephant; PG#30873 His Lordship's Leopard: A Truthful Narration of Some Impossible Facts; PG#34925 Parlous Times: A Novel of Modern Diplomacy
+- **Wells, H. G. (Herbert George), 1866-1946**: PG#36 The war of the worlds; PG#159 The island of Doctor Moreau; PG#456 The Door in the Wall, and Other Stories
+- **Weyman, Stanley John, 1855-1928**: PG#1896 Under the red robe; PG#1939 A Gentleman of France: Being the Memoirs of Gaston de Bonne Sieur de Marsac; PG#2041 The House of the Wolf: A Romance; PG#2079 From the Memoirs of a Minister of France
+- **Wharton, Edith, 1862-1937**: PG#166 Summer; PG#267 The Touchstone; PG#283 The Reef; PG#284 The House of Mirth
+- **Wheeler, Edward L. (Edward Lytton), 1855?-1885**: PG#14902 Deadwood Dick, the Prince of the Road; or, The Black Rider of the Black Hills; PG#37149 Fritz to the Front, or, the Ventriloquist Scamp-Hunter; PG#45618 Deadwood Dick Jr. Branded; or, Red Rover at Powder Pocket.
+- **Whishaw, Frederick, 1854-1934**: PG#42967 Moscow: A Story of the French Invasion of 1812; PG#46582 Clutterbuck's Treasure; PG#46813 The Romance of the Woods; PG#56522 Mazeppa
+- **Whistler, Charles W. (Charles Watts), 1856-1913**: PG#12847 Havelok the Dane: A Legend of Old Grimsby and Lincoln; PG#13054 A Thane of Wessex: Being a Story of the Great Viking Raids into Somerset; PG#13315 A Prince of Cornwall A Story of Glastonbury and the West in the Days of Ina of Wessex; PG#13438 A King's Comrade: A Story of Old Hereford
+- **Whitaker, Herman, 1867-1919**: PG#36198 The Mystery of The Barranca; PG#40600 Over the Border: A Novel; PG#43450 The Settler
+- **White, Fred M. (Fred Merrick), 1859-1935**: PG#9832 The Crimson Blind; PG#27395 The Slave of Silence; PG#33512 Hard Pressed; PG#36511 The Weight of the Crown
+- **White, Stewart Edward, 1873-1946**: PG#753 Arizona nights; PG#1099 The Riverman; PG#3413 The Blazed Trail; PG#8398 The Sign at Six
+- **White, William Hale, 1831-1913**: PG#3269 The Autobiography of Mark Rutherford, Edited by his friend Reuben Shapcott; PG#5986 Clara Hopgood; PG#6023 Catharine Furze
+- **Whitney, A. D. T. (Adeline Dutton Train), 1824-1906**: PG#11141 A Summer in Leslie Goldthwaite's Life.; PG#12224 We Girls: a Home Story; PG#13997 Real Folks; PG#16329 The Other Girls
+- **Whyte-Melville, G. J. (George John), 1821-1878**: PG#21759 Kate Coventry: An Autobiography; PG#41418 Contraband; Or, A Losing Hazard; PG#47822 The Gladiators. A Tale of Rome and Judæa; PG#49953 The Queen's Maries: A Romance of Holyrood
+- **Wiggin, Kate Douglas Smith, 1856-1923**: PG#498 Rebecca of Sunnybrook Farm; PG#721 The Birds' Christmas Carol; PG#936 The Village Watch-Tower; PG#1033 Rose o' the River
+- **Wilcox, Ella Wheeler, 1850-1919**: PG#7866 An Ambitious Man; PG#40064 Mal Moulée: A Novel; PG#61902 How Salvator Won, and Other Recitations
+- **Williams, Ben Ames, 1889-1953**: PG#25885 All the Brothers Were Valiant; PG#36881 The Sea Bride; PG#63184 Thrifty Stock, and Other Stories; PG#64002 The Great Accident
+- **Williams, Valentine, 1883-1946**: PG#2417 Okewood of the Secret Service; PG#15302 The Man with the Clubfoot; PG#59898 The Return of Clubfoot; PG#65416 Clubfoot the Avenger Being some further adventures of Desmond Oakwood, of the Secret Service
+- **Wilson, Harry Leon, 1867-1939**: PG#3472 Merton of the Movies; PG#9151 Ruggles of Red Gap; PG#9981 The Spenders: A Tale of the Third Generation; PG#11534 The Lions of the Lord: A Tale of the Old West
+- **Winter, John Strange, 1856-1911**: PG#35414 The Little Vanities of Mrs. Whittaker: A Novel; PG#41906 Princess Sarah, and Other Stories; PG#64603 Mignon; or, Bootles' Baby
+- **Wister, Owen, 1860-1938**: PG#862 Philosophy 4: A Story of Harvard University; PG#1298 The Virginian: A Horseman of the Plains; PG#1385 Lin McLean; PG#1386 Lady Baltimore
+- **Wollstonecraft, Mary, 1759-1797**: PG#134 Maria; Or, The Wrongs of Woman; PG#16357 Mary: A Fiction
+- **Wood, Henry, Mrs., 1814-1887**: PG#3322 East Lynne; PG#9192 The Channings: A Story; PG#16798 Elster's Folly: A Novel; PG#34587 Mrs. Halliburton's Troubles
+- **Wood, Joanna E. (Joanna Ellen), 1867-1927**: PG#58876 Judith Moore; or, Fashioning a Pipe; PG#58987 The Untempered Wind; PG#64510 A Daughter of Witches: A Romance
+- **Woolf, Virginia, 1882-1941**: PG#144 The Voyage Out; PG#1245 Night and Day; PG#5670 Jacob's Room; PG#29220 Monday or Tuesday
+- **Woolson, Constance Fenimore, 1840-1894**: PG#6436 Castle Nowhere; PG#6679 The Old Stone House; PG#33143 East Angels: A Novel; PG#33813 Rodman the Keeper: Southern Sketches
+- **Wren, Percival Christopher, 1885-1941**: PG#10667 Snake and Sword: A Novel; PG#11691 Driftwood Spars The Stories of a Man, a Boy, a Woman, and Certain Other People Who Strangely Met Upon the Sea of Life; PG#37544 Cupid in Africa; PG#41652 The Wages of Virtue
+- **Wright, Harold Bell, 1872-1944**: PG#3265 The Re-Creation of Brian Kent; PG#4735 The Shepherd of the Hills; PG#6384 That Printer of Udell's: A Story of the Middle West
+- **Wright, Mabel Osgood, 1859-1934**: PG#11561 People of the Whirlpool From The Experience Book of a Commuter's Wife; PG#59964 The Open Window: Tales of the Months; PG#64041 Dogtown Being Some Chapters from the Annals of the Waddles Family Set Down in the Language of Housepeople; PG#64110 At the Sign of the Fox: A Romance
+- **Wyckoff, Capwell, 1903-1953**: PG#47613 The Mystery Hunters at the Haunted Lodge; PG#53673 The Mercer Boys on a Treasure Hunt; PG#53774 The Mercer Boys in the Ghost Patrol; PG#55335 The Mercer Boys' Cruise in the Lassie
+- **Yates, Edmund, 1831-1894**: PG#59207 Broken to Harness: A Story of English Domestic Life; PG#59366 Running the Gauntlet: A Novel; PG#59927 Black Sheep: A Novel; PG#60329 Land at Last: A Novel
+- **Yeats, W. B. (William Butler), 1865-1939**: PG#5793 Stories of Red Hanrahan; PG#5795 The Secret Rose
+- **Yerxa, Leroy, 1915-1946**: PG#32411 Queen of the Flaming Diamond; PG#32754 One-Way Ticket to Nowhere
+- **Yonge, Charlotte M. (Charlotte Mary), 1823-1901**: PG#2505 The Heir of Redclyffe; PG#2573 The Caged Lion; PG#2601 Heartsease; Or, The Brother's Wife; PG#2606 The Pigeon Pie
+- **Young, E. H. (Emily Hilda), 1880-1949**: PG#8131 The Misses Mallett (The Bridge Dividing); PG#23990 Moor Fires; PG#42536 Yonder; PG#79210 Miss Mole
+- **Young, Francis Brett, 1884-1954**: PG#25867 The Tragic Bride; PG#48813 The Black Diamond; PG#49331 The Young Physician; PG#58886 The Crescent Moon
+- **Zangwill, Israel, 1864-1926**: PG#12680 Children of the Ghetto: A Study of a Peculiar People; PG#16408 The Grey Wig: Stories and Novelettes; PG#20078 Merely Mary Ann; PG#28982 Ghetto Comedies
+- **Zangwill, Louis, 1869-1938**: PG#29207 Cleo The Magnificent; Or, The Muse of the Real: A Novel; PG#33747 An Engagement of Convenience: A Novel; PG#34404 The Beautiful Miss Brooke

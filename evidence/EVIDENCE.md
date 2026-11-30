@@ -1,0 +1,17 @@
+# Evidence index
+Every result below is AI-made (by Claude) and judged by its author; no person has judged the flags yet. Pass lines were
+written before each run and failures are kept.
+
+| Claim | Measured result | File |
+|---|---|---|
+| Names the right speaker from 1,000 words (7 plays) | 78.9% (SVM 71.7%, mpnet 76.0%) | RESULTS_v0.1.md, line 1 |
+| Same from 250 words | 60.0%, a tie with SVM and mpnet | RESULTS_v0.1.md, line 1 |
+| Catches a block in the wrong voice | score 0.905 (SVM 0.960, no reasons) | RESULTS_v0.1.md |
+| Another character's lines planted (4 held-out plays) | 93.8% caught, 6.3% false alarms | RESULTS_v0.2.md |
+| Same, cast of two | 84.2% caught, 6.1% false alarms | RESULTS_v0.2.md |
+| Out-of-cast drift, one block | 51.5% caught, 2.1% false alarms | RESULTS_v0.2.md |
+| Out-of-cast drift over three blocks | 26.6% flagged: fails the 50% line | RESULTS_v0.2.md |
+| `--gate` on clean held-out plays | see G1 | RESULTS.md |
+| Fixing lines with its help | helps a writer without the lines; loses to one with them | ../docs/FIX_LOOP_PROCEDURE.md |
+
+Pass lines: PASSLINES_v0.1.md, PASSLINES_v0.2.md, PASSLINES.md (v0.2.1).
