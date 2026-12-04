@@ -23,4 +23,35 @@ format ("row 363" in a CSV, "line 364" in a text file).
   `characterguard_accepted.txt` beside the script and no longer stop `--gate` until those lines change.
 - `--strict` flags more, catching more drift at the cost of more false alarms.
 - `--out FILE` writes the report somewhere else (a `NAME.voice.json` copy is written beside it for tools).
+- `--ai-habits` (off unless asked) adds a section listing characters whose lines lean on antithesis, a habit writing AIs
+  overuse ("it's not X, it's Y", "doesn't X, it just Y", "not only X but Y"), with up to three of their sentences. It is a
+  style note: it never changes the voice flags or stops `--gate`. When most of a cast shares the habit, the report says it
+  is probably the writer's (or the writing AI's), not the characters'.
 
+## One text on its own (AI habits)
+`python -m characterguard.habits FILE` (or `-` to paste text) checks a single text, such as a draft post or a page of
+generated lore, for antithesis and for unusually even sentence and paragraph lengths. It exits 1 when one of them passes
+its flag line. For lines generated live, `habits.unlike_own(new_line, the_characters_own_lines)` says whether a new line
+uses antithesis when the character's own lines rarely do. Figures and limits: [evidence/RESULTS_v0.3.md](../evidence/RESULTS_v0.3.md).
+Antithesis alone flags only about 1 in 6 texts from recent chat models (and 1 in 18 human texts), so read the sentences
+it lists rather than trusting the yes/no. Evenness separates better but also flags formal prose (abstracts, essays).
+
+
+## The story-writing kit (v0.4 beta)
+The AI helper follows `AGENT_WRITE.md` and runs these; each prints notes, never a score. Exit 1 means something must be
+fixed, 2 that the command couldn't run.
+
+| Command | When | What it does |
+|---|---|---|
+| `python -m characterguard.kit new STORY_FOLDER` | once | makes the story folder |
+| `... kit grid STORY_FOLDER` | casting | open grid combinations, pairs who share scenes but differ on fewer than three columns, look-alike names |
+| `... kit audition STORY_FOLDER NAME` | casting | Never words, AI habits, tics and closeness (a hint only) for each audition |
+| `... kit brief STORY_FOLDER NNN` | before a scene | the brief against the record, and the record lines worth reading |
+| `... kit check STORY_FOLDER NNN` | after a scene | every check switched on in settings.txt |
+| `... kit critic STORY_FOLDER NNN` | after the critic | the critic's notes are in form (every question, at most five quotes, quotes real, no score, no rewording) and there was one revise round |
+| `... kit ten STORY_FOLDER` | every ten scenes | set-ups due, characters unseen, shared phrases, sound-alike pairs (if on) |
+| `... kit report STORY_FOLDER` | at the end | story_report.md: unpaid set-ups, unused objects, vanished characters, timings, open questions, what wasn't checked |
+| `... kit export STORY_FOLDER FORMAT` | at the end | csv, unreal, yarn, ink or script, into STORY_FOLDER/export/ |
+
+The record format is at the top of `record.txt` in a new story folder. A worked example of a small story with its record,
+briefs and cards is in `tests/fixtures/story_mill/`.

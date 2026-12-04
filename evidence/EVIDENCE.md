@@ -12,6 +12,12 @@ written before each run and failures are kept.
 | Out-of-cast drift, one block | 51.5% caught, 2.1% false alarms | RESULTS_v0.2.md |
 | Out-of-cast drift over three blocks | 26.6% flagged: fails the 50% line | RESULTS_v0.2.md |
 | `--gate` on clean held-out plays | see G1 | RESULTS.md |
+| AI habits: antithesis flag (optional check) | recent chat models 15.6% flagged, people 5.5%: **fails** our 20% line | RESULTS_v0.3.md |
+| AI habits: even sentences / paragraphs | recent 33.4% / 44.4%, people 5.1% / 5.0% | RESULTS_v0.3.md |
 | Fixing lines with its help | helps a writer without the lines; loses to one with them | ../docs/FIX_LOOP_PROCEDURE.md |
+| Story record: 40 planted contradictions in a test story | 40 caught, 0 false | RESULTS_v0.4.md |
+| End of story: 10 pay-offs removed | 10 listed | RESULTS_v0.4.md |
+| Voice check against a 1,250-word bank (6 held-out plays) | FAILED: 32.1% caught at 9.1% false alarms; off by default | RESULTS_v0.4.md |
+| Casting distance on 420-word auditions; sound-alike pairs | FAILED (70.7% of 75%; 41.7% of 50%) | RESULTS_v0.4.md |
 
-Pass lines: PASSLINES_v0.1.md, PASSLINES_v0.2.md, PASSLINES.md (v0.2.1).
+Pass lines: PASSLINES_v0.1.md, PASSLINES_v0.2.md, PASSLINES.md (v0.2.1), PASSLINES_v0.3.md, PASSLINES_v0.4.md.

@@ -8,13 +8,17 @@
                                                 after reviewing the report: accept today's strong flags (meant changes)
                                                 into characterguard_accepted.txt beside the script
   python -m characterguard MY_SCRIPT --strict   flag more (catches more, more false alarms)
+  python -m characterguard MY_SCRIPT --ai-habits
+                                                also list characters who lean on an AI writing habit ("it's not X,
+                                                it's Y"); a style note that never stops --gate. One text on its own:
+                                                python -m characterguard.habits FILE
 
 Scripts: CSV or JSON exports with Speaker and Text columns (Unreal Data Tables, spreadsheets), Yarn Spinner (.yarn),
 Ink (.ink), or any text file with lines like 'ORLA: We cross at dawn.' AI-made (Claude), 2026."""
 import argparse, json, sys
 from pathlib import Path
 from .readers import read_script, ScriptError, reading_notes
-from . import drift
+from . import drift, habits
 
 def report_md(r, src, notes=()):
     out = [f"# CharacterGuard voice report for {src}", "",
@@ -58,6 +62,7 @@ def main(argv=None):
     ap.add_argument('--text', help="name of the line column, if CharacterGuard can't find it")
     ap.add_argument('--out', help='where to write the report (default: voice_report.md next to the script)')
     ap.add_argument('--accept-current', action='store_true', help="accept today's strong flags as reviewed (meant changes)")
+    ap.add_argument('--ai-habits', action='store_true', help='also list characters who lean on an AI writing habit (style note only)')
     ap.add_argument('--accepted', help='the accepted-flags file (default: characterguard_accepted.txt next to the script)')
     a = ap.parse_args(argv)
     try: rows = read_script(a.script, a.speaker, a.text)
@@ -69,7 +74,11 @@ def main(argv=None):
         for f in c['flagged']: f['accepted'] = f['id'] in accepted
     out = Path(a.out) if a.out else src.with_name('voice_report.md')
     notes = reading_notes(rows)
-    out.write_text(report_md(r, src.name, notes), encoding='utf-8')
+    md = report_md(r, src.name, notes)
+    if a.ai_habits:
+        r['ai_habits'] = habits.by_character(rows)
+        md += '\n\n' + habits.report_md(r['ai_habits'])
+    out.write_text(md, encoding='utf-8')
     out.with_name(out.stem + '.voice.json').write_text(json.dumps(r, indent=1), encoding='utf-8')
     n = sum(len(c['flagged']) for c in r.get('characters', {}).values())
     print(f"CharacterGuard: {'cannot check yet: ' + r['problem'] if 'problem' in r else str(n) + ' place(s) to look at'}. Report: {out}")

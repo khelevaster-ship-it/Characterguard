@@ -1,0 +1,112 @@
+# Story record. One entry per line. The writer adds this scene's lines after each scene; the kit's record check reads it.
+# Lines starting with # are notes. NAMES and OBJECTS in capitals. Facts are F1, F2... and set-ups S1, S2..., numbered in
+# the order they are made, so a set-up planted in scene 030 can be S12 even if S13 was planned in the outline.
+# Times are "day N HH:MM" so the check can compare journeys with the travel table in the bible.
+#
+# The start block: how things stand before scene 001.
+# start
+# here: ANNA, BEN @ farmhouse                       who is where at the start
+# has: ANNA holds KEY                                who holds what at the start
+# fact F1: ben.age = 12                              a fact; key = value. Keyed facts (age, name, kin) must not change
+# knows: ANNA F1                                     who knows what at the start
+#
+# A scene block (the kinds of line, in any order after the scene line):
+# scene 012 | day 3 18:00 | farmhouse                starts a scene: number | when | where
+# here: ANNA, BEN                                    who is present (everyone who speaks must be here or arrive)
+# arrives: COLE                                      someone comes in during the scene
+# leaves: BEN -> mill                                someone leaves, and for where
+# fact F31: anna.job = ferry clerk                   a new fact. A changed fact repeats its key with "(changed: why)"
+# knows: BEN F9 -- saw the letter                    who learned which fact, and how
+# knows-part: BEN F9 -- only that a letter came      learned part of it; the line says which part
+# unaware: COLE F9                                   someone who must NOT know it yet (the check flags any slip)
+# shows: ANNA F22                                    someone acts on a fact (they must already know it)
+# has: ANNA takes KEY from BEN                       objects changing hands; also "has: BEN drops KEY", "has: COLE finds KEY"
+# claims: BEN F40 (false) -- says he burned the letter   something said that may be untrue: (true), (false) or (unknown)
+# dies: OLD TAM                                      someone dies
+# setup S7: the letter is hidden in the mill | due 040
+# payoff S7: Anna finds the letter
+
+start
+here: ANNA, BEN @ farmhouse
+here: COLE @ harbour
+here: TAM @ mill
+has: ANNA holds KEY
+has: COLE holds LETTER
+fact F1: ben.age = 12
+fact F2: anna.job = ferry clerk
+fact F3: cole.kin = anna's uncle
+knows: ANNA F1
+knows: ANNA F2
+knows: ANNA F3
+knows: BEN F1
+knows: BEN F2
+knows: COLE F2
+knows: COLE F3
+
+scene 001 | day 1 08:00 | farmhouse
+here: ANNA, BEN
+fact F4: letter.sender = the miller
+setup S1: the key opens the mill loft | due 008
+setup S2: Ben wants a ride on a boat | due 010
+
+scene 002 | day 1 12:00 | harbour
+here: ANNA, COLE
+has: COLE gives LETTER to ANNA
+knows: ANNA F4 -- reads the letter
+setup S3: Cole owes the ferry fare | due 009
+setup S4: the tide is wrong on Friday | due 011
+
+scene 003 | day 1 15:00 | mill
+here: ANNA, TAM
+shows: ANNA F4
+knows: TAM F4 -- Anna shows him the letter
+setup S5: Tam hides a sack of flour | due 010
+setup S6: the loft is locked | due 008
+
+scene 004 | day 2 09:00 | farmhouse
+here: ANNA, BEN
+unaware: BEN F4
+setup S7: Ben's cough | due 012
+setup S8: the dog is missing | due 011
+
+scene 005 | day 2 13:00 | harbour
+here: COLE, BEN
+fact F5: cole.boat = the Wren
+knows: BEN F5 -- Cole tells him
+setup S9: Cole will sell the Wren | due 012
+setup S10: Ben counts gulls for money | due 012
+
+scene 006 | day 2 18:00 | mill
+here: ANNA, TAM
+has: ANNA gives KEY to TAM
+payoff S1: Tam opens the loft with the key
+payoff S6: the loft is open
+
+scene 007 | day 3 08:00 | harbour
+here: COLE, ANNA
+payoff S3: Cole pays the fare
+
+scene 008 | day 3 12:00 | farmhouse
+here: BEN, ANNA
+payoff S8: the dog comes home
+
+scene 009 | day 3 16:00 | mill
+here: TAM, BEN
+payoff S5: Ben finds the flour
+knows: BEN F4 -- Tam tells him who wrote it
+
+scene 010 | day 4 09:00 | harbour
+here: COLE, BEN
+payoff S2: Cole takes Ben out on the Wren
+payoff S9: Cole sells the Wren after the ride
+shows: BEN F5
+
+scene 011 | day 4 14:00 | harbour
+here: ANNA, COLE
+has: ANNA gives LETTER to COLE
+payoff S4: the ferry waits for the tide
+
+scene 012 | day 5 10:00 | farmhouse
+here: ANNA, BEN
+payoff S7: Ben's cough is better
+payoff S10: Ben pays Anna in gull money
