@@ -57,3 +57,11 @@ and that "sounds human" is judged by people only.
   shape; added as critic question 12.
 - Procedure (owner, 17:02 UTC): any detector reading is taken on the text without its disclosure line (a line saying an
   AI helped is itself flagged); every published copy carries the disclosure. Applies to the planned X1 line too.
+- 17:13 UTC (owner's screenshots): the last-test draft (Claude-written from the owner's edit, all lowercase, habits check
+  clean but for a quotation of the pattern) was read as "80-85% human" by an AI reader, 0% AI by QuillBot, and 100% AI by
+  Copyleaks (every line, 6 flagged "AI phrases"). Three readers, opposite answers. The style-led ones (QuillBot, the AI
+  reader) were fooled; the ones that read deeper (Copyleaks, Pangram earlier) were not. Lessons taken: casing, punctuation
+  and slang count for nothing as evidence; the evenness flags were measured on default model text, not on model text told
+  to sound casual, so their catch rates may be high for that case; the post's overall shape survived the casual rewrite.
+  Planned: a styled-AI test set, a phrase flag built from counts with a cushion against small numbers, and a fix so a
+  quoted example of the pattern is not counted.
