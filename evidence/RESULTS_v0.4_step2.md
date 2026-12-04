@@ -55,3 +55,5 @@ and that "sounds human" is judged by people only.
   disagreeing on the same text is why the plan lets AI readers screen but never settle "reads human". Gemini's one
   criticism (the arc is too tidy: set-up, test, tool, vision) matches StoryScope's finding that AI stories cluster in
   shape; added as critic question 12.
+- Procedure (owner, 17:02 UTC): any detector reading is taken on the text without its disclosure line (a line saying an
+  AI helped is itself flagged); every published copy carries the disclosure. Applies to the planned X1 line too.
