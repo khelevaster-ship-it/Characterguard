@@ -2,7 +2,7 @@
 
 <p align="center">A voice checker for game writers and the AI helpers they write with.<br>Point it at your script and it shows where a character's lines drift into someone else's voice, and why.</p>
 
-<p align="center"><img src="https://img.shields.io/badge/version-0.2.1%20beta-b392f0" alt="Version 0.2.1, beta"> <img src="https://img.shields.io/badge/tests-24%20passing-b392f0" alt="24 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
+<p align="center"><img src="https://img.shields.io/badge/version-0.3.0%20beta-b392f0" alt="Version 0.3.0, beta"> <img src="https://img.shields.io/badge/tests-33%20passing-b392f0" alt="33 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
 
 <p align="center"><a href="#start-in-one-line">Start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#proof">Proof</a> · <a href="#limits">Limits</a> · <a href="docs/GUIDE.md">Guide</a></p>
 
@@ -27,6 +27,9 @@ flags two kinds of place:
 
 For each flag it names the closest voice in the cast, shows which habits differ (as plain counts), and quotes a few of
 the character's most typical lines to re-read before you fix it.
+
+**Optional, AI habits** (`--ai-habits`): also lists characters who lean on "it's not X, it's Y" and similar
+constructions that writing AIs overuse. A style note only; see [docs/GUIDE.md](docs/GUIDE.md).
 
 **It reads** spreadsheets and CSV, Unreal Engine Data Tables, Yarn Spinner, Ink, and plain `NAME: line` scripts.
 Details: [docs/GUIDE.md](docs/GUIDE.md).
@@ -61,6 +64,8 @@ its file are listed in [evidence/EVIDENCE.md](evidence/EVIDENCE.md).
 | Same, in a cast of only two | **84.2%** caught, 6.1% false alarms |
 | Lines from a different play planted, one block | **51.5%** caught, 2.1% false alarms |
 | That drift running for three blocks in a row | **26.6%** flagged: **fails** our 50% line |
+| AI habits: antithesis flag, recent chat-model texts (10,775 texts) | **15.6%** flagged, people 5.5%: **fails** our 20% line |
+| AI habits: even sentence lengths, same texts | **33.4%** flagged, people 5.1% |
 
 **Fixing lines with its help** (AI readers only): rewriting to please the score made lines worse. Its notes helped a
 writer who did not have the character's lines, but lost to a writer who simply had them. So give your writer, human or
@@ -71,7 +76,8 @@ AI, the character's own lines first; the report quotes some. More: [docs/FIX_LOO
 - Not a judge of personality or plot. It measures word and punctuation habits, so a character can say something out
   of character in a perfectly matching style and it won't notice.
 - Not a score to write to. Don't edit lines to match the counts.
-- Not an AI-text detector, and not for identifying real people's writing.
+- Not an AI-text detector, and not for identifying real people's writing. The optional AI habits check included:
+  people use those habits too, and it is not tested against any detector.
 
 ## Limits
 

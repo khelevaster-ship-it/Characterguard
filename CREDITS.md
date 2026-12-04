@@ -6,6 +6,8 @@ CharacterGuard is AI-made (Claude, Anthropic). MIT licence.
   One block is deliberately moved under another character's name for the tests.
 - Test plays (Project Gutenberg): 1097, 1515, 1519, 1523, 1526, 3618, 383, 1929, 3543, 8121, 854.
 - Method: Cosine Delta, Smith and Aldridge (2011), "Improving Authorship Attribution: Optimizing Burrows' Delta Method", JQL 18(1).
+- AI habits check (v0.3) flag lines: set on acmc/multi_domain_ai_human_text (Hugging Face, CC BY 4.0,
+  https://huggingface.co/datasets/acmc/multi_domain_ai_human_text). Only three numbers ship, no text.
 - Thanks to Project Gutenberg's volunteers.
 
 ## Texts
