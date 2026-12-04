@@ -45,3 +45,8 @@ A 254-word social post written entirely by Claude, revised to clear `charactergu
 was a quotation of the pattern itself; sentence spread 0.64 and paragraph spread 0.57, both in the human range), was rated
 "100% AI" by Pangram 4.1. One text, so not a measurement; it matches the plan's rule that the kit makes no detector claim
 and that "sounds human" is judged by people only.
+- 16:53 UTC: a second Claude-written post in the owner's register (told in order, concrete details, uneven lengths, a
+  disclosure line; habits check clean but for a quotation of the pattern) was rated "100% AI GPT" by another online
+  checker (owner's screenshot). Two texts, two detectors, both 100%: style-level changes did not move either.
+  Owner's read: parentheses and over-explaining. Added to the craft card as a writing-quality rule (item 10), not as a
+  detector fix.

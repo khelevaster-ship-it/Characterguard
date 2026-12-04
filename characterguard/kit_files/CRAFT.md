@@ -15,4 +15,6 @@ Write to these. They are not a score; a scene can follow all of them and still b
    size. Even lengths are the strongest AI tell we measured.
 8. **Say it plainly.** Avoid "it's not X, it's Y" unless the character really argues that way (their card says so).
 9. **Start late, stop early.** No warm-up small talk. No last line that sums up the lesson or states the theme.
-10. **Let some things stay unsaid** between scenes too: not every thread resolves, not every question is answered at once.
+10. **Don't over-explain.** Trust the reader. No asides in brackets that explain the joke, the reason or the term; if it
+    matters, a character can ask. (Owner's note, 4 Dec 2026.)
+11. **Let some things stay unsaid** between scenes too: not every thread resolves, not every question is answered at once.
