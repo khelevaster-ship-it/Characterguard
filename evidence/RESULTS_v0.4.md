@@ -43,3 +43,43 @@ first; K33: the report test didn't check the limits line). They were tightened t
 
 ## Not run (need a written story or people)
 P0, P1 on agent-written stories, P2, Q1, D1/D2, D3, N1, N2, Q2, H1, A1/A2, M1, R1/R2, X1.
+
+## Trial T1 (pilot, 4 Dec 2026; pass lines in PASSLINES_v0.4.md, written before the run)
+One premise (a lighthouse apprentice who suspects the keeper dims the light for a salvage merchant), 6 scenes, three
+arms on the same model, effort medium. Cost $8.11 of the $10 cap (writing $7.63, reader tests $0.48). Raw outputs are
+kept with the owner's runner, not in this repo.
+
+What went wrong in the run, in the open:
+- Arm C's setup call ran out of output part way: the bible and two of four main cards (RUNA, SCOLLAY) were written;
+  MARIT's card was cut off and PELL's never started, and the record's start block was never written. C wrote all six
+  scenes with half a cast and an empty starting record. This is the driver giving one call too much to do; the kit's
+  own route (AGENT_WRITE.md) writes these files one at a time.
+- C's record call for scene 006 ran out of output, so scene 006 had no record entries, critic or revise round. It was
+  tested as first written.
+- The critic check ran after the revise round, so 8 of its "quote not found" notes are quotes the revise round removed
+  (the kit's own order checks the critic before revising). Not counted against the critic.
+
+| Measure | A plain | B kit files | C full kit |
+|---|---|---|---|
+| T1-D speaker named right (12 speeches) | 11 | 12 | 8 |
+| T1-N C picked as "more like a person" | C won 6 of 6 | C won 3 of 6 | - |
+| AI habits in all text (code) | 1 | 3 | 0 |
+| Phrase-list hits | 0 | 0 | 0 |
+| Copied approved lines in scenes | - (no cards) | 15 | 6 |
+| Record problems in C | - | - | 17 at first; 5 (none must-fix) after the fixes below |
+
+Reading it:
+- C's T1-D misses: 3 of the 4 were PELL, the character whose card was never written (the fourth was a RUNA line read
+  as PELL). With six scenes this can't separate "no card" from chance, but it is the pattern the cards are meant to stop.
+- T1-N: both of C's first two wins over B and A name the same thing, clues left oblique and no tidy closing image.
+  Against A, C won every scene; against B, a draw. So in this pilot the gain over a plain prompt came from the kit's
+  files (bible, cards, briefs), and the record, checks, critic and revise added nothing a reader could see. One AI
+  reader on six scenes settles nothing, as the pass lines said.
+- The habit and phrase checks found almost nothing in any arm: with this model and the craft card, they are a floor,
+  not a lever.
+- Writers with cards put the sample lines straight into scenes (B 15 times, C 6). The copied-line check caught every
+  one; the card template now says the lines are examples only.
+- The record check's false alarms were mostly the writer's own notes after " -- ", objects the empty start block never
+  placed, and "knows" lines naming two people. Fixed (V068-V071, proofs K36-K39): 17 problems to 5, all real record gaps.
+
+Decision this informs: whether the full proof run is worth its cost. Not decided here; that is the owner's call.

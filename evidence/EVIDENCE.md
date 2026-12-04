@@ -19,5 +19,6 @@ written before each run and failures are kept.
 | End of story: 10 pay-offs removed | 10 listed | RESULTS_v0.4.md |
 | Voice check against a 1,250-word bank (6 held-out plays) | FAILED: 32.1% caught at 9.1% false alarms; off by default | RESULTS_v0.4.md |
 | Casting distance on 420-word auditions; sound-alike pairs | FAILED (70.7% of 75%; 41.7% of 50%) | RESULTS_v0.4.md |
+| Trial T1 pilot: 6 scenes, three arms, AI readers | full kit beat a plain prompt 6/6, tied kit files 3/6; speaker naming 11, 12, 8 of 12 (C ran with half its cards) | RESULTS_v0.4.md |
 
 Pass lines: PASSLINES_v0.1.md, PASSLINES_v0.2.md, PASSLINES.md (v0.2.1), PASSLINES_v0.3.md, PASSLINES_v0.4.md.
