@@ -39,3 +39,9 @@ files only: guide, craft card, templates, cast grid, fixed audition scenes, reco
 
 ## Trial (not a proof)
 A fresh AI session with only the repository and a one-paragraph premise follows AGENT_WRITE.md. Its report: TRIAL_step2.md.
+
+## Observation (4 Dec 2026 16:46 UTC, owner's screenshot): surface checks don't change a detector's answer
+A 254-word social post written entirely by Claude, revised to clear `characterguard.habits` (one antithesis hit, which
+was a quotation of the pattern itself; sentence spread 0.64 and paragraph spread 0.57, both in the human range), was rated
+"100% AI" by Pangram 4.1. One text, so not a measurement; it matches the plan's rule that the kit makes no detector claim
+and that "sounds human" is judged by people only.
