@@ -43,3 +43,16 @@ with A's first-sample bank and B's first-sample bank on that scale; V1's score b
 nearest other's. S1 is not re-run: a two-person story has no cast to scale against, so S1 keeps attempt 1's result. Same
 pass lines. This
 is the last attempt: a check that fails it ships off by default as a note-only tool, and says so.
+
+## Trial T1 (owner's yes 4 Dec 18:04 UTC, cap $10): a pilot, reported only
+One premise, 6 scenes, three arms, all on the same model through the owner's API runner, each arm in fresh calls:
+A plain agent with a fair prompt (distinct voices asked for); B the kit's files only (bible, cards, briefs, craft card,
+one-line story so far; no code checks, no critic); C the full kit (B plus the record, the brief check, the scene check,
+a separate critic call and one revise round). Auditions are skipped in all arms (no person to pick). Measured:
+- T1-D: blind speaker naming by a fresh AI reader: 12 unnamed speeches per arm (main characters, 8+ words, seeded pick),
+  with 2 other known lines per character from the same story. Share named right, per arm.
+- T1-N: a fresh AI reader picks "which scene reads more like a person wrote it" for each scene, C against A and C against
+  B, order randomised. Count of C's wins out of 6 each.
+- T1-H: AI habits, phrase-list hits and narration evenness per arm (code); record-check problems in C (code).
+Six scenes and AI readers can show only a large gap and settle nothing; this decides whether the full run is worth its
+cost. Nothing is tuned after seeing it.
