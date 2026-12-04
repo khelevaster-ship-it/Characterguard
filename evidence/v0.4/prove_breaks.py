@@ -34,6 +34,7 @@ BREAKS = [  # (proof id, test, file, old text, new text)
     ('K37', 'RecordAsWritersWriteIt.test_first_appearance_is_a_record_gap_not_a_conflict', C + 'record.py', "if first and cur is None and verb in ('takes', 'gives', 'drops', 'loses'):", "if False:"),
     ('K38', 'RecordAsWritersWriteIt.test_knows_line_with_several_names', C + 'record.py', "for q in _names(p):                  # \"knows: RUNA, PELL F12\"", "for q in [p]:                  # \"knows: RUNA, PELL F12\""),
     ('K39', 'RecordAsWritersWriteIt.test_a_claim_can_be_heard', C + 'record.py', "if f and f not in st.fact_text: st.fact_text[f] = ('claim', rest)", "pass"),
+    ('K40', 'NoCard.test_speaker_without_a_card_is_named', C + 'storykit.py', "for who in sorted({w for w, _, _ in rows if w != 'NARRATION'} - set(story.cards)):", "for who in []:"),
 ]
 
 def run(test):

@@ -19,6 +19,10 @@ def check_scene(story, sc):
         for p in probs:
             if p['scene'] == sc: (out['must'] if p['must'] else out['may']).append(f"Record: {p['text']}.")
     if story.on('card_rules'):
+        for who in sorted({w for w, _, _ in rows if w != 'NARRATION'} - set(story.cards)):
+            # trial T1: a cut-off setup left two speakers with no card and nothing said so
+            out['may'].append(f"{who} speaks here but has no card in cast/. Write one (the minor template will do) so the "
+                              f"checks and the critic know how {who} talks.")
         for h in cards.never_words(story, sc):
             out['must'].append(f"Row {h['row']}: {h['who']} says \"{h['word']}\", which is on their Never list: \"{h['line']}\"")
         for h in cards.copied_lines(story, sc):

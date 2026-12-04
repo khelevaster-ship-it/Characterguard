@@ -106,6 +106,13 @@ class RecordAsWritersWriteIt(Copy):
         self.rec_add('005', 'knows: COLE F77 -- heard Ben say it')
         self.assertNotIn('unknown fact', [x['kind'] for x in self.probs()])
 
+class NoCard(Copy):
+    def test_speaker_without_a_card_is_named(self):                # V072: trial T1, half a cast went unnoticed
+        self.assertFalse(any('has no card' in x for x in storykit.check_scene(Story(self.f), '001')['may']))
+        os.remove(os.path.join(self.f, 'cast', 'BEN.md'))
+        r = storykit.check_scene(Story(self.f), '001')
+        self.assertTrue(any(x.startswith('BEN speaks here but has no card') for x in r['may']), r['may'])
+
 class EndPass(Copy):
     def test_unpaid_unused_vanished(self):                         # V053
         p = os.path.join(self.f, 'record.txt'); t = open(p, encoding='utf-8').read()

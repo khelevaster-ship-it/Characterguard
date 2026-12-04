@@ -83,3 +83,9 @@ Reading it:
   placed, and "knows" lines naming two people. Fixed (V068-V071, proofs K36-K39): 17 problems to 5, all real record gaps.
 
 Decision this informs: whether the full proof run is worth its cost. Not decided here; that is the owner's call.
+
+After T1 (owner's "do 1", 4 Dec 19:52 UTC): the scene check now names any speaker with no card (V072, proof K40); on
+the trial's arm C it names MARIT, PELL and GIBBIE in every scene they speak. The trial driver (kept with the owner's
+runner) now writes the bible and cast list first, then one call per card, then C's record start block, and stops
+before any scene if a main card is missing; record calls get 10,000 output tokens. Dry-run with a stand-in reader: 59
+calls, every card written. Not yet run for real.
