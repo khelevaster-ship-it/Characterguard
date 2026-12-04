@@ -22,5 +22,6 @@ Write to these. They are not a score; a scene can follow all of them and still b
     the character whose side we are on notice things, remember, misjudge, and want, in her own words. A reader who
     only sees "she did this, he did that" calls it robotic (owner's reader, 4 Dec 2026). Cut beats that only move people
     around; the scene check counts sentences that open with a name or he/she and notes a scene well above novels.
+    Don't dodge the count by turning sentences round ("Up the hill went Tobb"): that is a new habit, not a fix.
 13. **Don't explain the reason for a gesture.** "which was his way", "because it was going to fall", "it was something
     to do with them": if the act is clear, the reason is the reader's to find.
