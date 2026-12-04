@@ -65,3 +65,7 @@ and that "sounds human" is judged by people only.
   to sound casual, so their catch rates may be high for that case; the post's overall shape survived the casual rewrite.
   Planned: a styled-AI test set, a phrase flag built from counts with a cushion against small numbers, and a fix so a
   quoted example of the pattern is not counted.
+
+## Fix (4 Dec 17:25 UTC): a quoted mention of the pattern is not a use
+Both post drafts' only antithesis hit was the phrase "its not X, its Y" quoted while talking about it. A quoted span holding
+both stand-ins X and Y is now skipped; quoted dialogue is still checked. Test V043; proof B10: the skip undone, V043 fails.

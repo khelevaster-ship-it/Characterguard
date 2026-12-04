@@ -59,13 +59,17 @@ def sentences(text):
 def words(text):
     return len(WORD.findall(text))
 
+# a quoted mention of the pattern itself ("its not X, its Y"), with X and Y as stand-ins, is not a use of it
+MENTION = re.compile(r"[\"“'‘][^\"”\n]{0,60}?\bX\b[^\"”\n]{0,60}?\bY\b[^\"”\n]{0,40}?[\"”'’]")
+
 def find(text):
     """Every antithesis in the text: a list of {'kind', 'sentence'}. One hit per sentence at most."""
     out, ss = [], sentences(text)
     for i, s in enumerate(ss):
-        kind = next((k for k, p in PATTERNS if p.search(s) and not (k == 'not X, it is Y' and HEDGE.search(s))), None)
-        if not kind and i + 1 < len(ss) and words(s) <= 25 and NEXT_CORRECT.search(ss[i + 1]) and \
-                (COPULA_RE.search(s) or NOT_START.search(s)):
+        m = MENTION.sub(' it ', s)
+        kind = next((k for k, p in PATTERNS if p.search(m) and not (k == 'not X, it is Y' and HEDGE.search(m))), None)
+        if not kind and i + 1 < len(ss) and words(m) <= 25 and NEXT_CORRECT.search(ss[i + 1]) and \
+                (COPULA_RE.search(m) or NOT_START.search(m)):
             kind, s = "isn't X. It's Y.", s + ' ' + ss[i + 1]
         if kind: out.append({'kind': kind, 'sentence': s})
     return out

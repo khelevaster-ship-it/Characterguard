@@ -82,4 +82,12 @@ class Alone(unittest.TestCase):
             self.assertEqual(code, want, f.getvalue())
         with redirect_stdout(io.StringIO()): self.assertEqual(habits.main(['no_such_file.txt']), 2)
 
+class Mention(unittest.TestCase):
+    def test_quoted_pattern_is_not_a_use(self):                   # V043: writing ABOUT "its not X, its Y" is not using it
+        for t in ('the "its not X, its Y" thing everyone jokes about? is real.',
+                  "People mock the “it’s not X, it’s Y” line.", "the 'not X but Y' habit"):
+            self.assertEqual(habits.find(t), [], t)
+        said = '"It isn\'t the money," she said. "It\'s the trust."'   # quoted dialogue still counts
+        self.assertEqual(len(habits.find(said)), 1)
+
 if __name__ == '__main__': unittest.main()
