@@ -40,6 +40,6 @@ RESULTS_v0.4.md. Attempt 2 changes only the distance, to the one the drift check
 tests: in each of the engine's two spaces, the distances from a sample to every bank in the cast are put on the cast's
 own scale (minus their mean, divided by their spread) before the two spaces are averaged. C1 compares A's second sample
 with A's first-sample bank and B's first-sample bank on that scale; V1's score becomes own scaled distance minus the
-nearest other's; S1 scales each pair's recent distance against all pairs in the same play... no: S1 has no cast to scale
-against in a two-person story, so S1 keeps the raw distance and changes nothing; it is not re-run. Same pass lines. This
+nearest other's. S1 is not re-run: a two-person story has no cast to scale against, so S1 keeps attempt 1's result. Same
+pass lines. This
 is the last attempt: a check that fails it ships off by default as a note-only tool, and says so.

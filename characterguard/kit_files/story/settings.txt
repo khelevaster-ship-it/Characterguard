@@ -1,6 +1,10 @@
 # CharacterGuard kit settings. Each check has its own line: on or off.
 # Only checks that have passed their tests are on by default (see evidence/).
-ai_habits = on
-record_checks = off      # planned (step 4); for now the agent reads the record itself
-critic = on              # a reading against CRITIC.md; notes only, never a score
-voice_check = off        # planned (step 7): new lines against the approved bank
+ai_habits = on        # antithesis and even lengths, per speaker
+card_rules = on       # "Never" words, copied approved lines, brief points named
+record_checks = on    # who is where, who knows what, who holds what, set-ups
+phrase_list = on      # over-used AI phrases (rule groups that passed their false-alarm line)
+echo_check = on       # phrases several characters share (every ten scenes)
+voice_check = on      # new lines against each main character's kept lines (needs about 1,250 words banked)
+sound_alike = on      # two characters drifting toward each other (every ten scenes)
+critic = on           # a reading against CRITIC.md; notes only, never a score

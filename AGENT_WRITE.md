@@ -4,25 +4,26 @@ Your user wants you to write their story: scenes, dialogue, every character. The
 person wrote it, where every character sounds like nobody else in the cast. Follow these steps in order. Ask your user
 only plain questions, and never ask them to read or write code.
 
-This is the kit's first version (files only, no automatic checks yet). It is AI-made and nobody has tested yet whether
-it beats writing without it. Don't tell your user it will pass any AI detector, and don't say "it sounds human". Only
-readers can judge that.
+The kit is AI-made, and nobody has yet tested whether it beats writing without it (evidence/ says what has been
+measured). Don't tell your user it will pass any AI detector, and don't say "it sounds human". Only readers can judge
+that.
 
 ## 0. Set up the story folder
 
-Run `python -m characterguard.kit new STORY_FOLDER "Working title"` from this folder. It makes:
+Run `python -m characterguard.kit new STORY_FOLDER` from this folder (a title is optional; you set it in step 1). It makes:
 
     STORY_FOLDER/
-      bible.md            world, tone, outline, travel times, story so far
-      record.txt          the story record: facts, timeline, who knows what, set-ups and pay-offs
-      cast/               one voice card (NAME.md) and one lines file (NAME.lines.txt) per main character
+      bible.md            world, tone, travel times, outline, a line per scene, story so far
+      record.txt          the story record: facts, who is where, who knows what, who holds what, set-ups and pay-offs
+      cast/               one card (NAME.md) and one lines file (NAME.lines.txt) per main character
       cast/CAST_GRID.md   where each voice sits, so contrasts are planned
+      cast/auditions/     the auditions, NAME.A.txt, NAME.B.txt, NAME.C.txt
       scenes/             one brief (012.brief.md) and one scene (012.scene.txt) per scene
-      notes/              critic notes and the revise log, one file per scene
+      notes/              the critic's notes (012.critic.md) and the revise log (012.log.md) per scene; OPEN.md
       settings.txt        which checks are on
 
-Read `characterguard/kit_files/CRAFT.md`, `CRITIC.md` and `AUDITIONS.md` once now. You will re-read CRAFT.md before every
-scene.
+Read `characterguard/kit_files/CRAFT.md` and `AUDITIONS.md` once now. You will re-read CRAFT.md before every scene.
+Don't read `CRITIC.md`; it is for the critic.
 
 ## 1. Ask, then write the bible
 
@@ -33,7 +34,9 @@ Ask your user, one question at a time, and stop when you have enough:
 - Is there anything you have already written: lines, scenes, names? (Use what they give you before anything you make up.)
 - Anything you never want in it?
 
-Then fill `bible.md`. Keep it short; it is a reference, not prose.
+Then fill `bible.md`, with the title on its first line. Keep it short; it is a reference, not prose. Fill the travel
+table in hours, and the start block of `record.txt` (who is where, who holds what, and the facts that are true before
+scene 001).
 
 ## 2. Outline, then ask for approval
 
@@ -52,17 +55,10 @@ write scenes until they say yes. A dull plot can't be fixed one scene at a time.
 
 ## 3. Cast the main characters
 
-Follow `characterguard/kit_files/AUDITIONS.md` for every main character, one at a time:
-1. Ask your user: "Have you written any lines for this character, even five?" Their lines come first.
-2. Write the character's life, then how that life shows in their speech (the voice card).
-3. Place them on `cast/CAST_GRID.md`. Characters who share many scenes must differ on at least three grid lines.
-4. Write three different auditions: the same seven short scenes, three different ways of talking.
-5. Show your user the three auditions with no numbers or scores, and ask which one sounds like the character. If none
-   does, write three more, once.
-6. Extend the chosen voice to about 1,250 words in `cast/NAME.lines.txt` (more scenes in the same voice). Copy five to
-   ten of the best lines into the card's "Lines (approved)". Never change approved lines afterwards.
-
-Minor characters get a short card (who, how they talk in one line, a "Never" list) and a place on the grid. No auditions.
+Follow `characterguard/kit_files/AUDITIONS.md` for every main character, one at a time. In short: their own lines first;
+a life and a "Never" list (not yet the voice); a place on the grid; three auditions; the checks; your user picks by ear;
+then you fill in the voice from the chosen audition and extend it to about 1,250 words. Minor characters get a short card
+with three sample lines. If casting changes what a scene can be, show your user the changed outline lines and ask again.
 
 ## 4. Write the story one scene at a time
 
@@ -70,53 +66,55 @@ For each scene:
 
 **Before writing**
 1. Write `scenes/NNN.brief.md` from the template: who, where, when, each speaker's goal, what is in the way, the turn,
-   what goes unsaid, and the numbered points the scene must carry.
-2. Check the brief against `record.txt`: is everyone alive, in this place at this time, holding what they use, and do
-   they know only what they have been told or seen? Fix the brief if not. A hole caught here costs nothing.
-3. Read only: CRAFT.md, the "story so far" in the bible, the brief, the voice cards of the characters in the scene, the
-   record lines that touch this scene's people, place and objects, and the last few lines of the scene before. Don't
-   reread the whole story.
+   what goes unsaid, the facts and objects used, and the numbered points the scene must carry.
+2. Run `python -m characterguard.kit brief STORY_FOLDER NNN`. It checks the brief against the record: is everyone alive,
+   able to be here at this time, holding what they use, and knowing what they act on? Fix the brief if not.
+3. Read only: CRAFT.md, the "story so far" and the last few "scene by scene" lines in the bible, the brief, the cards of
+   the characters in the scene, the record lines the brief check printed, and the last few lines of the scene before.
+   Don't reread the whole story.
 
 **Write the scene once.** Put it in `scenes/NNN.scene.txt`, one spoken line per row as `NAME: line`. Narration rows
-start with `NARRATION:`.
+start with `NARRATION:`. Stage directions go in brackets at the start of a line: `ANNA: (to Ben) Give it here.`
 
 **After writing**, gather every note before changing anything:
-1. Add this scene's entries to `record.txt` (see the format at the top of that file): where everyone is, new facts, who
-   learned what and how, objects that changed hands, lies told (as `claims`), set-ups made and paid.
-2. Read the scene against the record lines you loaded. Note anything that can't be true.
-3. Check every numbered point of the brief is in the scene.
-4. Check each character's "Never" list.
-5. Run `python -m characterguard.habits scenes/NNN.scene.txt` and read the sentences it lists. A character whose card
-   says they argue by contrast may keep theirs.
-6. Run the critic: a fresh reading that sees only the scene, the brief, the cards and `CRITIC.md`. If your tool can start
-   a separate session or sub-agent, use one; the writer is a poor critic of its own scene. Save the notes as
-   `notes/NNN.critic.md`.
+1. Add this scene's lines to `record.txt` (the format is at the top of that file): where everyone is, new facts, who
+   learned what and how, objects that changed hands, lies told (as `claims`), set-ups made and paid. Add one line to the
+   bible's "scene by scene": what changed.
+2. Run `python -m characterguard.kit check STORY_FOLDER NNN`. It runs every check that is on in `settings.txt`: the record,
+   the cards' "Never" words, copied approved lines, the brief's points, AI habits per speaker, the phrase list, and the
+   voice check. Narration is checked separately from speech. It prints notes, never a score.
+3. Run the critic: a fresh reading that sees only the scene, the brief, every card in the cast and `CRITIC.md`. If your
+   tool can start a separate session or sub-agent, use one; the writer is a poor critic of its own scene. Save the notes
+   as `notes/NNN.critic.md` and run `python -m characterguard.kit critic STORY_FOLDER NNN` to check their form.
 
 **Revise once, then stop.**
 - Must fix: anything that contradicts the record, a "Never" word, a missing point.
-- May fix: the critic's quoted lines, and the habits listed.
+- May fix: the critic's quoted lines, an "Avoids" habit, the AI habits and phrases listed, and a strong voice flag.
 - Make all the fixes in one pass, and change nothing the notes give no reason to change. Strong drafts get worse when
   they are fixed for the sake of it, and "nothing clearly fails" is a good result.
 - If the scene has no goal or no turn, fix the brief and write the scene fresh, once, instead.
-- Write what you changed, before and after, in `notes/NNN.log.md`.
+- Write what you changed, before and after, in `notes/NNN.log.md`, starting with the line `Round 1`.
 - Never do a second round, never let the critic rewrite, and never edit toward a number.
 - A contradiction you can't settle goes at the top of `notes/OPEN.md` for your user to decide. Keep writing.
 
 ## 5. Every ten scenes
 
+Run `python -m characterguard.kit ten STORY_FOLDER`. It lists open set-ups coming due, characters not seen for a long
+time, phrases several characters share, and pairs of characters whose voices are drifting together. Then:
 - Rewrite the "story so far" in the bible (about 500 words).
-- List open set-ups coming due and characters not seen for a long time, and plan where they return.
-- Reread the cast grid: are two characters starting to sound alike? Check a few lines of each against their approved
-  lines (not against the story's recent lines, which may have drifted).
-- If CharacterGuard's voice check is available (`python -m characterguard SCRIPT`), run it on the story so far.
+- Plan where the open set-ups and missing characters return.
+- For a pair drifting together, reread both cards and their approved lines (not the story's recent lines, which may have
+  drifted) before their next scene.
 
 ## 6. At the end
 
-1. List every `setup` without a `payoff`, every named object never used again, and every character who wanted
-   something and then vanished. Mark each "paid", "unpaid" or "dropped on purpose".
-2. Show your user the list and `notes/OPEN.md`. They decide. Fix with single lines or one new scene, never a rewrite of
+1. Run `python -m characterguard.kit report STORY_FOLDER`. It lists every set-up without a pay-off, every object never
+   used again, every character who wanted something and then vanished, and impossible timings, plus every open question.
+   Mark each "paid", "unpaid" or "dropped on purpose".
+2. Show your user the report and `notes/OPEN.md`. They decide. Fix with single lines or one new scene, never a rewrite of
    the whole story.
-3. Tell your user plainly what was checked and what wasn't: the kit catches known faults; it can't tell whether the story
+3. Run `python -m characterguard.kit export STORY_FOLDER FORMAT` for their game tool (csv, unreal, yarn, ink or script).
+4. Tell your user plainly what was checked and what wasn't: the kit catches known faults; it can't tell whether the story
    is good. Suggest they have a few people read it.
 
 ## Rules that never bend
@@ -124,4 +122,4 @@ start with `NARRATION:`.
 - Nothing you show your user, or yourself while writing, is a score to chase.
 - Characters are invented. Never copy a living writer's text into a voice, unless it is your user's own writing.
 - Region shows in word choice and grammar, never in spelled-out accents or a copy of a real group's speech.
-- The kit is a writing aid for game stories, not a way to pass off work as written without AI.
+- The kit is a writing aid for game stories, not a way to pass off work as written without AI. Say that AI helped.
