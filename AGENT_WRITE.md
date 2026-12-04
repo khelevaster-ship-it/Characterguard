@@ -94,7 +94,7 @@ start with `NARRATION:`. Stage directions go in brackets at the start of a line:
 - Make all the fixes in one pass, and change nothing the notes give no reason to change. Strong drafts get worse when
   they are fixed for the sake of it, and "nothing clearly fails" is a good result.
 - If the scene has no goal or no turn, fix the brief and write the scene fresh, once, instead.
-- Write what you changed, before and after, in `notes/NNN.log.md`, starting with the line `Round 1`.
+- Write what you changed in `notes/NNN.log.md`, starting with the line `Round 1`: quote each changed line as it was ("Before: ...") and as it is ("After: ..."). The critic check accepts a quoted line that is gone from the scene only when the log quotes it.
 - Never do a second round, never let the critic rewrite, and never edit toward a number.
 - A contradiction you can't settle goes at the top of `notes/OPEN.md` for your user to decide. Keep writing.
 

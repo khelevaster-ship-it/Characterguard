@@ -106,6 +106,21 @@ class RecordAsWritersWriteIt(Copy):
         self.rec_add('005', 'knows: COLE F77 -- heard Ben say it')
         self.assertNotIn('unknown fact', [x['kind'] for x in self.probs()])
 
+class BriefNone(Copy):
+    def test_none_means_no_objects(self):                           # V074: Hesk story, 4 Dec
+        from characterguard.story import read_brief
+        self.assertEqual(read_brief("Uses objects: none\nUses facts:\n")['objects'], [])
+        self.assertEqual(read_brief("Uses objects: KEY, none\n")['objects'], ['KEY'])
+
+class ActionBeats(Copy):
+    def test_beat_heavy_narration_is_noted(self):                   # V075: owner's reader, 4 Dec
+        beats = ' '.join(f"NARRATION: Anna walks to the door. She opens it. He sits down. Ben looks at the fire." for _ in range(4))
+        calm = ' '.join("NARRATION: The kettle was old. Rain came in under the door. Anna thought of the mill, and of the letter, and of whether it was still in the drawer." for _ in range(4))
+        for text, want in ((beats, True), (calm, False)):
+            self.write('scenes/001.scene.txt', text.replace(' NARRATION:', '\nNARRATION:') + "\nANNA: Up.\nBEN: No.\n")
+            notes = storykit.check_scene(Story(self.f), '001')['may']
+            self.assertEqual(any(x.startswith('Narration: ') and 'start with a character' in x for x in notes), want, notes)
+
 class NoCard(Copy):
     def test_speaker_without_a_card_is_named(self):                # V072: trial T1, half a cast went unnoticed
         self.assertFalse(any('has no card' in x for x in storykit.check_scene(Story(self.f), '001')['may']))
@@ -172,6 +187,12 @@ class Critic(Copy):
                     self.GOOD.replace('none', '1, 2, 3, 4, 5, 6'), self.GOOD.replace('9. fine\n', '')):
             self.write('notes/004.critic.md', bad)
             self.assertTrue(storykit.check_critic(Story(self.f), '004'), bad[-80:])
+    def test_revised_away_quote_needs_the_log(self):               # V073: Hesk story, 4 Dec
+        self.write('notes/004.critic.md', self.GOOD.replace('3. fine', '3. "The ship is sinking." -- says the plot'))
+        self.write('notes/004.log.md', "Round 1\n- 3: cut.\n")
+        self.assertTrue(storykit.check_critic(Story(self.f), '004'))          # the log doesn't quote it: still a fake
+        self.write('notes/004.log.md', "Round 1\n- 3: Before: \"The ship is sinking.\" After: cut.\n")
+        self.assertEqual(storykit.check_critic(Story(self.f), '004'), [])
     def test_one_round_only(self):                                 # V064
         self.write('notes/004.log.md', "Round 1\n- changed x\n")
         self.assertEqual(storykit.check_log(Story(self.f), '004'), [])

@@ -36,6 +36,11 @@ def check_scene(story, sc):
             for h in hits:
                 out['may'].append(f"Row {h['row']}: {who} uses \"{h['kind']}\" (an AI habit; say the second half plainly unless they argue this way): \"{h['sentence']}\"")
         nar = ' '.join(l for _, l, _ in narration(rows))
+        b = action_beats(nar, story.cards)
+        if b and b[2]:
+            out['may'].append(f"Narration: {b[0]} of {b[1]} sentences start with a character's name or he/she ({b[0] / b[1]:.0%}). "
+                              f"In 16 novels it is about 1 in 3, and a scene-sized stretch passes {BEATS_LINE:.0%} under 2% of the "
+                              "time. Let the viewpoint character notice, think and remember; cut beats that only move people.")
         if nar:
             r = habits.check(nar)
             if r['sent_flag']: out['may'].append("Narration sentences are unusually even in length.")
@@ -52,6 +57,19 @@ def check_scene(story, sc):
                        if any(c.minor for c in story.cards.values()) else '')
     out['info'] = [x for x in out['info'] if x]
     return out
+
+# ---------- action beats in narration (owner's reader, 4 Dec: "he does that, she does this") ----------
+BEATS_LINE, BEATS_MIN = 0.57, 12      # the line: the highest 90th-percentile window in 10 novels; held-out 6 novels 1.7%
+
+def action_beats(text, cards):
+    """(beats, sentences, over_line) for narration text: sentences that open with he/she/they/it/I/we/his/her/their
+    or a cast name. None when there are fewer than BEATS_MIN sentences."""
+    names = sorted({n.title() for n in cards} | {n for n in cards}, key=len, reverse=True)
+    starts = re.compile(r"(?:He|She|They|It|I|We|His|Her|Their" + ''.join('|' + re.escape(n) for n in names) + r")\b")
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", ' ', text)) if len(x.split()) >= 3]
+    if len(sents) < BEATS_MIN: return None
+    n = sum(1 for x in sents if starts.match(x.strip()))
+    return n, len(sents), n / len(sents) > BEATS_LINE
 
 # ---------- the critic's notes (form only) ----------
 
@@ -72,9 +90,11 @@ def check_critic(story, sc):
     spots = re.findall(r"\d+", m.group(1)) if m else []
     if len(spots) > 5: out.append(f"{len(spots)} spots listed; at most five.")
     scene_text = ' '.join(l for _, l, _ in story.scenes.get(sc, [])).lower()
+    lp = story.note_path(sc, 'log')     # after the revise round a quoted line may be gone; the log must quote it then
+    log_text = open(lp, encoding='utf-8').read() if os.path.exists(lp) else ''
     norm = lambda s: re.sub(r"[^a-z0-9' ]", '', s.lower().replace('’', "'"))
     for q in re.findall(r"[\"“]([^\"”]{4,})[\"”]", text):
-        if norm(q).strip() and norm(q).strip() not in norm(scene_text):
+        if norm(q).strip() and norm(q).strip() not in norm(scene_text) and norm(q).strip() not in norm(log_text):
             out.append(f"Quoted line not found in the scene: \"{q}\".")
     if SCORE.search(text): out.append("The notes give a score, grade or percentage. The critic never scores.")
     if ADVICE.search(text): out.append("The notes suggest new wording. The critic only quotes and says why.")

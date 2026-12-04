@@ -89,3 +89,18 @@ the trial's arm C it names MARIT, PELL and GIBBIE in every scene they speak. The
 runner) now writes the bible and cast list first, then one call per card, then C's record start block, and stops
 before any scene if a main card is missing; record calls get 10,000 output tokens. Dry-run with a stand-in reader: 59
 calls, every card written. Not yet run for real.
+
+## Action beats in narration (NB1, 4 Dec 2026)
+An outside reader of the Hesk story (written with the kit) said the narration was "he does that, she does this", with
+no thought or feeling. Measured: share of narration sentences that open with he/she/they/it/I/we/his/her/their or a
+character's name. Script: evidence/v0.4/action_beats.py.
+- 10 Gutenberg novels: 0.13 to 0.47 over the whole book (mean 0.33). The line, 0.57, is the highest 90th-percentile
+  60-sentence window among them, chosen before the checks below.
+- Held-out, 6 other novels in 30-sentence windows (about a scene): 26 of 1,498 over the line (1.7%).
+- AI-written scenes: trial T1 arm A 5 of 6 over, B 3 of 6, C 5 of 6; the Hesk story draft 1, 4 of 4 (0.59 to 0.74).
+  The kit's own book-one novel draft (also AI-written, in a different style) is 0.28 over the whole book.
+It ships on, as a may-fix note (craft rules 12 and 13 were added with it). It is a craft note, not an AI detector: it
+says the narration is all action, which readers feel, and it can't tell who wrote it. Test V075, proof K43.
+
+Two small fixes from writing the Hesk story: "Uses objects: none" in a brief now means no objects (V074, K42), and the
+critic check accepts a quote that the revise round removed only when the revise log quotes it (V073, K41).
