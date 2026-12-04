@@ -82,6 +82,30 @@ class Record(Copy):
         self.assertEqual(sorted(x['kind'] for x in probs if x['must']), ['knowledge', 'object'])
         self.assertTrue(slice_)
 
+class RecordAsWritersWriteIt(Copy):
+    """Fixes from trial T1 (4 Dec): the record lines a real writer produced, read as meant."""
+    def probs(self):
+        _, p = record.replay(Story(self.f)); return p
+    def test_note_after_dashes_on_has_line(self):                  # V068
+        self.rec_add('004', 'has: BEN holds SPADE -- leaning by the door')
+        st, p = record.replay(Story(self.f))
+        self.assertNotIn('format', [x['kind'] for x in p]); self.assertEqual(st.holder.get('SPADE'), 'BEN')
+    def test_first_appearance_is_a_record_gap_not_a_conflict(self): # V069
+        self.rec_add('004', 'has: BEN drops PAIL')
+        p = self.probs()
+        self.assertTrue(any('PAIL first appears' in x['text'] and not x['must'] for x in p))
+        self.assertEqual([x for x in p if x['must']], [])
+        self.rec_add('005', 'has: COLE takes PAIL from ANNA')    # after that, a wrong hand-over is still a conflict
+        self.assertIn('object', [x['kind'] for x in self.probs() if x['must']])
+    def test_knows_line_with_several_names(self):                  # V070
+        self.rec_add('004', 'knows: TAM, COLE F4 -- Anna told them')
+        self.rec_add('005', 'shows: COLE F4')
+        self.assertEqual([x for x in self.probs() if x['kind'] == 'knowledge'], [])
+    def test_a_claim_can_be_heard(self):                           # V071
+        self.rec_add('004', 'claims: BEN F77 (unknown) -- says the mill wheel was cracked')
+        self.rec_add('005', 'knows: COLE F77 -- heard Ben say it')
+        self.assertNotIn('unknown fact', [x['kind'] for x in self.probs()])
+
 class EndPass(Copy):
     def test_unpaid_unused_vanished(self):                         # V053
         p = os.path.join(self.f, 'record.txt'); t = open(p, encoding='utf-8').read()

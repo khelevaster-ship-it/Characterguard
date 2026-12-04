@@ -11,7 +11,7 @@ BREAKS = [  # (proof id, test, file, old text, new text)
     ('K14', 'Record.test_each_kind_is_caught', C + 'record.py', "out.append(_p(sc, 'dead', f\"{p} is here but died earlier\", n))", "pass"),
     ('K15', 'Record.test_each_kind_is_caught', C + 'record.py', "elif need is not None and gap < need:", "elif False:"),
     ('K16', 'Record.test_each_kind_is_caught', C + 'record.py', "if key in st.facts and st.facts[key][1] != val and not changed:", "if False:"),
-    ('K17', 'Record.test_a_false_claim_is_not_a_contradiction', C + 'record.py', "elif kind == 'claims':\n                pass", "elif kind == 'claims':\n                out.append(_p(sc, 'claim', data, n))"),
+    ('K17', 'Record.test_a_false_claim_is_not_a_contradiction', C + 'record.py', "elif kind == 'claims':\n                # A claim", "elif kind == 'claims':\n                out.append(_p(sc, 'claim', data, n))\n                # A claim"),
     ('K18', 'Record.test_changed_fact_with_reason_is_fine', C + 'record.py', "and not changed:", ":"),
     ('K19', 'Record.test_brief_against_record', C + 'record.py', "elif h not in b['who']:", "elif False:"),
     ('K20', 'EndPass.test_unpaid_unused_vanished', C + 'record.py', "if s in st.paid: continue", "continue"),
@@ -30,6 +30,10 @@ BREAKS = [  # (proof id, test, file, old text, new text)
     ('K33', 'Report.test_report_lists_and_admits_limits', C + 'storykit.py', "\"- No check measures whether the story is good or reads as human.\"", "\"\""),
     ('K34', 'Commands.test_exit_codes', C + 'kit.py', "return 1 if g['close_pairs'] or g['bad_values'] else 0", "return 0"),
     ('K35', 'Phrases.test_phrase_list_and_habits_by_speaker', C + 'storykit.py', "for who, hits in phrases.habits_by_speaker(rows).items():", "for who, hits in {}.items():"),
+    ('K36', 'RecordAsWritersWriteIt.test_note_after_dashes_on_has_line', C + 'record.py', "data = re.sub(r\"\\s+--\\s.*$\", '', data)", "pass"),
+    ('K37', 'RecordAsWritersWriteIt.test_first_appearance_is_a_record_gap_not_a_conflict', C + 'record.py', "if first and cur is None and verb in ('takes', 'gives', 'drops', 'loses'):", "if False:"),
+    ('K38', 'RecordAsWritersWriteIt.test_knows_line_with_several_names', C + 'record.py', "for q in _names(p):                  # \"knows: RUNA, PELL F12\"", "for q in [p]:                  # \"knows: RUNA, PELL F12\""),
+    ('K39', 'RecordAsWritersWriteIt.test_a_claim_can_be_heard', C + 'record.py', "if f and f not in st.fact_text: st.fact_text[f] = ('claim', rest)", "pass"),
 ]
 
 def run(test):
