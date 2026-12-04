@@ -33,3 +33,13 @@ three-arm story runs (API money beyond the owner's current cap) and human reader
 ## What a pass does and doesn't mean
 A pass here means the code finds what it was built to find in old plays and in a fixture story. It says nothing about
 whether a story written with the kit reads well or reads human. Only readers can say that.
+
+## Attempt 2 for C1, V1 and S1 (added 4 Dec 18:02 UTC, after attempt 1 failed all three; before running attempt 2)
+Attempt 1 (raw Cosine Delta between two texts) failed C1 (65.5%), V1 (false alarms 15.2%) and S1 (flattened 41.7%); kept in
+RESULTS_v0.4.md. Attempt 2 changes only the distance, to the one the drift checker already uses and that passed its own
+tests: in each of the engine's two spaces, the distances from a sample to every bank in the cast are put on the cast's
+own scale (minus their mean, divided by their spread) before the two spaces are averaged. C1 compares A's second sample
+with A's first-sample bank and B's first-sample bank on that scale; V1's score becomes own scaled distance minus the
+nearest other's; S1 scales each pair's recent distance against all pairs in the same play... no: S1 has no cast to scale
+against in a two-person story, so S1 keeps the raw distance and changes nothing; it is not re-run. Same pass lines. This
+is the last attempt: a check that fails it ships off by default as a note-only tool, and says so.
