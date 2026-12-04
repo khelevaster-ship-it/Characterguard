@@ -17,6 +17,8 @@ in all, the clearest first. "Nothing clearly fails" is a good answer, and better
 9. Is there a detail that belongs only here?
 10. Are there runs of same-length lines, or question-and-answer ping-pong?
 11. Does the scene end on a line that sums up the lesson or states the theme?
+12. Is the whole thing a tidy textbook shape (set-up, test, result, lesson, what's next), each part in its place? People's
+    scenes and stories skip steps, wander, and stop early.
 
 Format your notes exactly like this:
 

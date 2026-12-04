@@ -50,3 +50,8 @@ and that "sounds human" is judged by people only.
   checker (owner's screenshot). Two texts, two detectors, both 100%: style-level changes did not move either.
   Owner's read: parentheses and over-explaining. Added to the craft card as a writing-quality rule (item 10), not as a
   detector fix.
+- 17:01 UTC: the owner hand-edited the second draft (reworded, removed the parentheses and the disclosure line). An
+  online checker still rated it AI; Gemini, asked "is this AI or human", gave 96% human. An AI reader and a detector
+  disagreeing on the same text is why the plan lets AI readers screen but never settle "reads human". Gemini's one
+  criticism (the arc is too tidy: set-up, test, tool, vision) matches StoryScope's finding that AI stories cluster in
+  shape; added as critic question 12.
