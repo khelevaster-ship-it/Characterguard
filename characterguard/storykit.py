@@ -4,7 +4,7 @@ import csv, io, json, os, re
 from . import cards, record, phrases, casting, habits
 from .story import Story, speech, narration
 
-CRITIC_QUESTIONS = 15
+CRITIC_QUESTIONS = 16
 
 # ---------- one scene ----------
 
@@ -71,6 +71,29 @@ def action_beats(text, cards):
     n = sum(1 for x in sents if starts.match(x.strip()))
     return n, len(sents), n / len(sents) > BEATS_LINE
 
+# ---------- repeated devices across a story (owner's reader, 4 Dec: "doubled phrases", "and knew") ----------
+DEVICE_LINE, DEVICE_MIN_WORDS = 1.75, 1500   # per 1,000 words; the highest 90th-percentile 2,800-word window in 10
+                                             # novels; 6 held-out novels pass it in 2.0% of windows (RESULTS_v0.4.md)
+REALISE = re.compile(r"\b(?:and|then)\s+(?:she|he|they|i)?\s*(?:knew|understood|realised|realized|saw that)\b|"
+                     r"\bfound (?:that )?(?:she|he|they|i) (?:did not|didn't|could not|couldn't|was|had)\b|\ball at once\b|"
+                     r"\bthen (?:she|he|they|i) could\b", re.I)
+
+def devices(text):
+    """Doubled sentence openings, sentences that end as they began, and tidy realisations, per 1,000 words, with
+    examples. Story-level only: a single scene is too short to say anything."""
+    ss = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", ' ', text)) if x.strip()]
+    words = lambda x: re.findall(r"[a-z']+", x.lower())
+    n = len(words(text))
+    ex = []
+    for a, b in zip(ss, ss[1:]):
+        wa, wb = words(a), words(b)
+        if len(wa) >= 2 and len(wb) >= 2 and wa[:2] == wb[:2] and wa[0] not in ('the', 'she', 'he', 'it', 'i', 'they', 'and', 'but', 'a'):
+            ex.append(a + ' ' + b)
+    ex += [x for x in ss if len(words(x)) >= 5 and words(x)[:2] == words(x)[-2:]]
+    ex += [m.group(0) for m in REALISE.finditer(text)]
+    rate = len(ex) * 1000 / n if n else 0.0
+    return {'words': n, 'rate': rate, 'examples': ex, 'flag': n >= DEVICE_MIN_WORDS and rate > DEVICE_LINE}
+
 # ---------- the critic's notes (form only) ----------
 
 ADVICE = re.compile(r"\b(?:instead,? (?:say|write|try)|change (?:it|this|the line) to|rewrite (?:it|this) as|replace (?:it|this) with|could read|try:)", re.I)
@@ -133,6 +156,13 @@ def report(story):
     lines += ["## Must-fix notes still open"] + ([f"- Scene {sc}: {x}" for sc, x in must] or ["None."]) + [""]
     two = [(sc, x) for sc in ids for x in check_log(story, sc)]
     if two: lines += ["## Revise rounds"] + [f"- Scene {sc}: {x}" for sc, x in two] + [""]
+    allt = ' '.join(l for sc in ids for _, l, _ in story.scenes.get(sc, []))
+    dv = devices(allt) if story.on('ai_habits') else None
+    if dv and dv['flag']:
+        lines += ["## Repeated devices",
+                  f"- {len(dv['examples'])} doubled openings, echoes and neat realisations in {dv['words']:,} words "
+                  f"({dv['rate']:.1f} per 1,000; novels stay under {DEVICE_LINE} in 98% of stretches this long). Read these:"] + \
+                 [f"  - \"{x}\"" for x in dv['examples'][:8]] + [""]
     minor = sorted(n for n, c in story.cards.items() if c.minor)
     off = [k for k in ('voice_check', 'sound_alike') if not story.on(k)]
     lines += ["## What was not checked",

@@ -104,3 +104,18 @@ says the narration is all action, which readers feel, and it can't tell who wrot
 
 Two small fixes from writing the Hesk story: "Uses objects: none" in a brief now means no objects (V074, K42), and the
 critic check accepts a quote that the revise round removed only when the revise log quotes it (V073, K41).
+
+## Repeated devices (ND1, 4 Dec 2026)
+The owner's reader of the Hesk story draft 2 put it at about 60% AI (draft 1 about 70%), and named what still gave it
+away: phrases doubled for rhythm, neat realisations ("and knew"), the same moves several times. Measured: doubled
+sentence openings, sentences that end as they begin, and realisation clauses, per 1,000 words (script:
+evidence/v0.4/devices_measure.py; the kit's copy is storykit.devices).
+- The line, 1.75, follows the same rule as NB1: the highest 90th-percentile 2,800-word window in the same 10 novels.
+  The rule was fixed before; the AI numbers below had been printed before the line was computed.
+- Held-out 6 novels: 7 of 352 windows over (2.0%). Realisations alone would fail (11.4% over its own line), so only
+  the sum ships.
+- AI-written: trial T1 arm A 0.0, B 0.36, C 1.09 (all under); Hesk draft 1 2.33, draft 2 3.79 (over). So it catches
+  the literary register the redraft moved into, not plain AI prose. Draft 2 traded flat narration for these devices,
+  as the reader said.
+Ships as a story-level note in the report (not per scene; a scene is too short). The critic gets question 16 for the
+same thing. Test V076, proof K44.

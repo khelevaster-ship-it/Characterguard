@@ -38,6 +38,7 @@ BREAKS = [  # (proof id, test, file, old text, new text)
     ('K41', 'Critic.test_revised_away_quote_needs_the_log', C + 'storykit.py', "and norm(q).strip() not in norm(log_text):", ":"),
     ('K42', 'BriefNone.test_none_means_no_objects', C + 'story.py', "if x.strip() and x.strip().lower() not in NOTHING]", "if x.strip()]"),
     ('K43', 'ActionBeats.test_beat_heavy_narration_is_noted', C + 'storykit.py', "if b and b[2]:", "if False:"),
+    ('K44', 'Devices.test_repeated_devices_reach_the_report', C + 'storykit.py', "    if dv and dv['flag']:", "    if False:"),
 ]
 
 def run(test):

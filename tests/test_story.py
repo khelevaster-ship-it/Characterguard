@@ -121,6 +121,15 @@ class ActionBeats(Copy):
             notes = storykit.check_scene(Story(self.f), '001')['may']
             self.assertEqual(any(x.startswith('Narration: ') and 'start with a character' in x for x in notes), want, notes)
 
+class Devices(Copy):
+    def test_repeated_devices_reach_the_report(self):              # V076: owner's reader, 4 Dec
+        heavy = ("Let him rest. Let him have it. She looked and knew. Then she could, all at once. " * 3 + "The rain came. ") * 1
+        self.assertTrue(storykit.devices(heavy * 60)['flag'])
+        plain = "The rain came down on the mill roof and Ben carried the sacks in two at a time. " * 120
+        self.assertFalse(storykit.devices(plain)['flag'])
+        self.write('scenes/001.scene.txt', ''.join(f"NARRATION: {s}\n" for s in (heavy * 30).split('. ') if s))
+        self.assertIn('## Repeated devices', storykit.report(Story(self.f)))
+
 class NoCard(Copy):
     def test_speaker_without_a_card_is_named(self):                # V072: trial T1, half a cast went unnoticed
         self.assertFalse(any('has no card' in x for x in storykit.check_scene(Story(self.f), '001')['may']))
@@ -177,7 +186,7 @@ class Phrases(Copy):
         self.assertIn('Eric W. Tramel', doc); self.assertIn('slop-guard', doc)
 
 class Critic(Copy):
-    GOOD = "Scene 004 critic notes\n" + ''.join(f"{i}. fine\n" for i in range(1, 16)) + "Spots to look at (at most five): none\n"
+    GOOD = "Scene 004 critic notes\n" + ''.join(f"{i}. fine\n" for i in range(1, 17)) + "Spots to look at (at most five): none\n"
     def test_good_notes_pass(self):                                # V062
         self.write('notes/004.critic.md', self.GOOD)
         self.assertEqual(storykit.check_critic(Story(self.f), '004'), [])
