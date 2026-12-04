@@ -710,3 +710,27 @@ There are 694 voices. Each line lists the author, followed by the Project Gutenb
 - **Young, Francis Brett, 1884-1954**: PG#25867 The Tragic Bride; PG#48813 The Black Diamond; PG#49331 The Young Physician; PG#58886 The Crescent Moon
 - **Zangwill, Israel, 1864-1926**: PG#12680 Children of the Ghetto: A Study of a Peculiar People; PG#16408 The Grey Wig: Stories and Novelettes; PG#20078 Merely Mary Ann; PG#28982 Ghetto Comedies
 - **Zangwill, Louis, 1869-1938**: PG#29207 Cleo The Magnificent; Or, The Muse of the Real: A Novel; PG#33747 An Engagement of Convenience: A Novel; PG#34404 The Beautiful Miss Brooke
+
+## slop-guard word lists (v0.4 phrase list)
+The four word groups in `characterguard/phrases.py` (hype adjectives, stock verbs, stock nouns, hedges) are copied from
+slop-guard by Eric W. Tramel, https://github.com/eric-tramel/slop-guard (`src/slop_guard/rules/word/slop_word.py`).
+Only the word lists are used, not its score.
+
+    MIT License
+    Copyright (c) 2026 Eric W. Tramel
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+    rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+    persons to whom the Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+    Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+    WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+    COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+    OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Plays used in the v0.4 voice tests
+Project Gutenberg plain-text editions (public domain in the US): Shaw (Major Barbara, Pygmalion, Heartbreak House, The
+Doctor's Dilemma, Man and Superman), Synge (The Playboy of the Western World), Galsworthy (The Silver Box, Joy, Strife, The
+Eldest Son, Justice, The Fugitive), Barrie (The Admirable Crichton). Downloaded by `evidence/v0.4/plays.py`; no play text
+is shipped.

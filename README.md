@@ -2,7 +2,7 @@
 
 <p align="center">A voice checker for game writers and the AI helpers they write with.<br>Point it at your script and it shows where a character's lines drift into someone else's voice, and why.</p>
 
-<p align="center"><img src="https://img.shields.io/badge/version-0.4.0--dev-b392f0" alt="Version 0.4.0 in development"> <img src="https://img.shields.io/badge/tests-43%20passing-b392f0" alt="43 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
+<p align="center"><img src="https://img.shields.io/badge/version-0.4.0--dev-b392f0" alt="Version 0.4.0 in development"> <img src="https://img.shields.io/badge/tests-67%20passing-b392f0" alt="67 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
 
 <p align="center"><a href="#start-in-one-line">Start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#proof">Proof</a> · <a href="#limits">Limits</a> · <a href="docs/GUIDE.md">Guide</a></p>
 
@@ -36,10 +36,20 @@ Details: [docs/GUIDE.md](docs/GUIDE.md).
 
 ## New, in progress: write a whole story with your AI helper
 
-**Beta, files only.** Give this folder to your AI helper and say: *"Write my story by following AGENT_WRITE.md."* It
-asks you plain questions, plans the story for your approval, gives each main character a voice you pick from three
-auditions, and writes scene by scene against a craft card, a story record (to catch contradictions) and a critic's
-notes. Nothing yet shows that it writes better than your helper would alone; that test is planned (evidence/).
+**Beta.** Give this folder to your AI helper and say: *"Write my story by following AGENT_WRITE.md."* It asks you plain
+questions, plans the story for your approval, gives each main character a voice you pick from auditions, and writes scene
+by scene against a craft card, a story record and a critic's notes. Your helper runs the checks
+(`python -m characterguard.kit check STORY_FOLDER 012` and friends); you never have to.
+
+| Check | Tested how | Result |
+|---|---|---|
+| Story record: speaker not there, dead, journey too fast, wrong holder, fact changed, untold fact, pay-off without set-up | 40 planted in a test story | 40 caught, 0 false alarms |
+| End of story: set-ups never paid, objects never used, characters who vanished | 10 pay-offs removed | 10 listed |
+| Over-used AI words (word lists from slop-guard, credited) | rate in human writing | all 5 groups under 1 per 1,000 words |
+| Voice check against a character's kept lines; sound-alike pairs | old plays | **failed**, so off by default |
+
+Nothing yet shows that a story written with the kit reads better than one your helper writes alone; that needs a full
+story run and human readers (evidence/RESULTS_v0.4.md).
 
 ## Start in one line
 

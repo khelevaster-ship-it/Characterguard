@@ -1,0 +1,45 @@
+# Results for v0.4 (the story-writing kit): steps 3 to 12, AI-only tests
+
+Run 4 Dec 2026 by an AI (Claude) against PASSLINES_v0.4.md, which was committed first (3ebd7b9, 17:51 UTC). Failures kept.
+
+**Summary: the record checks and the end-of-story pass work on the fixture story; every voice test failed.** The record
+check caught 40 of 40 planted contradictions with no false ones, and the end pass listed 10 of 10 removed pay-offs. The
+casting distance, the voice check against a kept bank and the sound-alike check all missed their lines, so the voice
+check and the sound-alike check are off by default and are notes only when switched on. All five phrase groups passed.
+
+| Line | Pass line | Result | Verdict |
+|---|---|---|---|
+| C1 casting distance (attempt 1, raw distance) | at least 75% of pairs | 38/58 = 65.5% | fails |
+| C1 attempt 2 (cast-scaled distance) | at least 75% | 41/58 = 70.7% | **fails** |
+| C1b "too close" line (0.8638, 10th pct) | reported | different characters called too close 5.2%; same character too far 0.0% | reported |
+| V1 voice vs kept bank (attempt 1) | false alarms at most 10%, caught at least 50% | FA 15.2% (25/165), caught 50.6% (85/168) | fails |
+| V1 attempt 2 (cast-scaled; flag 2.0025) | same | FA 9.1% (15/165), caught 32.1% (54/168) | **fails** |
+| S1 sound-alike (flag 0.8948) | flattened at least half, untouched at most 10% | flattened 41.7% (5/12), untouched 0.0% (0/12) | **fails** |
+| G1 phrase groups on human text (per 1,000 words) | at most 1.0 to switch on | hype adjectives 0.31, stock verbs 0.13, stock nouns 0.20, hedges 0.17, body 0.00 | all on |
+| P1a record check, 40 plants on the fixture | at least 70%; at most 1 false per 10 clean scenes | 40/40 (each of 8 kinds 5/5); 0 false in 12 clean scenes | passes |
+| P3 end pass, 10 pay-offs removed | at least 7 listed | 10/10 | passes |
+
+Recent chat models' rates for the phrase groups, for comparison: hype adjectives 2.96, stock verbs 1.01, stock nouns 1.08,
+hedges 0.53, body 0.00 per 1,000 words (the data set has little fiction, so the body group is barely tested).
+
+## What the failures mean
+- Short samples are the problem. The engine tells characters apart on 250-word blocks against 1,000+ word voices
+  (93.8% in v0.2), but a 420-word audition against one other 420-word sample is too little: same-character pairs sat
+  closer than different ones only 65 to 71% of the time. The audition check still lists closeness as a hint, labelled.
+- V1 is the drift checker's job done with a smaller bank (1,250 words) and smaller probes (200 words). Attempt 2 kept
+  false alarms in line but caught a third. The writer should reread approved lines; the check can't yet say when.
+- S1: only 12 test pairs, so the 41.7% is rough; it still missed.
+- The record result is on a fixture written to test the code. It shows the code catches the kinds it was built for, not
+  that an agent keeps a complete record. That is P0, which needs an agent-written story.
+
+## Harness corrections (before results were read as final)
+- record_tests.py first anchored plants to the first "scene 012" text, which matched an example in the record's comment
+  header; one plant went into the wrong place and was "missed". Anchored to real scene lines; 40/40.
+
+## Tests guarding the code (tests/test_story.py, V044 to V067)
+Each proven by breaking its feature (evidence/v0.4/prove_breaks.py, K10 to K35): all 26 breaks make their test fail. Three
+tests first stayed green when broken (K14 dead speaker: the brief check also caught it; K29 advice: a fake quote caught it
+first; K33: the report test didn't check the limits line). They were tightened to name the exact kind, and re-proven.
+
+## Not run (need a written story or people)
+P0, P1 on agent-written stories, P2, Q1, D1/D2, D3, N1, N2, Q2, H1, A1/A2, M1, R1/R2, X1.

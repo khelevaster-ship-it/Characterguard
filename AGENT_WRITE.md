@@ -22,7 +22,8 @@ Run `python -m characterguard.kit new STORY_FOLDER` from this folder (a title is
       notes/              the critic's notes (012.critic.md) and the revise log (012.log.md) per scene; OPEN.md
       settings.txt        which checks are on
 
-Read `characterguard/kit_files/CRAFT.md` and `AUDITIONS.md` once now. You will re-read CRAFT.md before every scene.
+Read `characterguard/kit_files/CRAFT.md`, `characterguard/kit_files/AUDITIONS.md` and
+`characterguard/kit_files/YARDSTICK.md` (two short scenes by people, marked up) once now. You will re-read CRAFT.md before every scene.
 Don't read `CRITIC.md`; it is for the critic.
 
 ## 1. Ask, then write the bible
