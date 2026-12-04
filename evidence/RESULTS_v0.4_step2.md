@@ -69,3 +69,11 @@ and that "sounds human" is judged by people only.
 ## Fix (4 Dec 17:25 UTC): a quoted mention of the pattern is not a use
 Both post drafts' only antithesis hit was the phrase "its not X, its Y" quoted while talking about it. A quoted span holding
 both stand-ins X and Y is now skipped; quoted dialogue is still checked. Test V043; proof B10: the skip undone, V043 fails.
+
+## Styled-AI test (4 Dec 17:45 UTC; owner approved the spend 17:15): numbers don't catch styled short posts
+25 Claude posts from the owner's notes (9 in his voice with a sample, 8 "sound human", 8 plain), $1.30. Every flag we have
+plus five new signals (word variety, small-word chains, GPT-2 predictability, surprise spikes, beginning/middle/end change)
+put 19 of 25 inside the human range; any-flag 6 of 25, near the human false-alarm rate. On the 10,800-text set the best new
+signal is surprise spikes (0.80 separation, needs a small language model) and the best without outside code is small-word
+chains (0.77). What reading finds instead: quirks applied perfectly, a punchy closing line on every post, little maxims, and
+every note fact used in order. Full table and files: project notes characterguard_2026-12-04/styled_test/RESULTS_styled_test.md.
