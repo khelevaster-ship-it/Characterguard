@@ -1,0 +1,6 @@
+# CharacterGuard kit settings. Each check has its own line: on or off.
+# Only checks that have passed their tests are on by default (see evidence/).
+ai_habits = on
+record_checks = off      # planned (step 4); for now the agent reads the record itself
+critic = on              # a reading against CRITIC.md; notes only, never a score
+voice_check = off        # planned (step 7): new lines against the approved bank

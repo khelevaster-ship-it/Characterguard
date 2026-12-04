@@ -1,0 +1,18 @@
+# Craft card (read before every scene)
+
+Write to these. They are not a score; a scene can follow all of them and still be dull, so they don't replace your ear.
+
+1. **Someone wants something, something is in the way, and something turns.** By the end, a plan, a relationship or
+   what someone knows has changed. If nothing changed, the scene isn't needed.
+2. **Nobody tells another character what both already know.** ("As you know, the bridge fell last spring.")
+3. **People seldom name the feeling.** They talk about the rope, the bill or the weather, and the feeling shows. When a
+   character does name it, plainly ("I'm scared"), that can land hard, so save it.
+4. **Don't put every emotion in the body.** Tight chests, held breaths and clenched jaws are a writing-AI habit. Use an
+   action, a choice, a line, or nothing.
+5. **Replies don't always answer.** People dodge, interrupt, change the subject, answer the question before last.
+6. **One detail belongs only here.** Something that could not appear in any other story or place.
+7. **Vary the length of lines and sentences.** Not everyone speaks in whole sentences. Not every paragraph is the same
+   size. Even lengths are the strongest AI tell we measured.
+8. **Say it plainly.** Avoid "it's not X, it's Y" unless the character really argues that way (their card says so).
+9. **Start late, stop early.** No warm-up small talk. No last line that sums up the lesson or states the theme.
+10. **Let some things stay unsaid** between scenes too: not every thread resolves, not every question is answered at once.

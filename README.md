@@ -2,7 +2,7 @@
 
 <p align="center">A voice checker for game writers and the AI helpers they write with.<br>Point it at your script and it shows where a character's lines drift into someone else's voice, and why.</p>
 
-<p align="center"><img src="https://img.shields.io/badge/version-0.3.0%20beta-b392f0" alt="Version 0.3.0, beta"> <img src="https://img.shields.io/badge/tests-33%20passing-b392f0" alt="33 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
+<p align="center"><img src="https://img.shields.io/badge/version-0.4.0--dev-b392f0" alt="Version 0.4.0 in development"> <img src="https://img.shields.io/badge/tests-42%20passing-b392f0" alt="42 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
 
 <p align="center"><a href="#start-in-one-line">Start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#proof">Proof</a> · <a href="#limits">Limits</a> · <a href="docs/GUIDE.md">Guide</a></p>
 
@@ -33,6 +33,13 @@ constructions that writing AIs overuse. A style note only; see [docs/GUIDE.md](d
 
 **It reads** spreadsheets and CSV, Unreal Engine Data Tables, Yarn Spinner, Ink, and plain `NAME: line` scripts.
 Details: [docs/GUIDE.md](docs/GUIDE.md).
+
+## New, in progress: write a whole story with your AI helper
+
+**Beta, files only.** Give this folder to your AI helper and say: *"Write my story by following AGENT_WRITE.md."* It
+asks you plain questions, plans the story for your approval, gives each main character a voice you pick from three
+auditions, and writes scene by scene against a craft card, a story record (to catch contradictions) and a critic's
+notes. Nothing yet shows that it writes better than your helper would alone; that test is planned (evidence/).
 
 ## Start in one line
 

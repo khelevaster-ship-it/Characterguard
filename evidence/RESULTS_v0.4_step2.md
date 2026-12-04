@@ -1,0 +1,41 @@
+# CharacterGuard v0.4, step 2: the story-writing kit as files (results)
+AI-made (Claude), 2026-12-04. Nothing here is a proof run; the pass lines for the kit's proof (PASSLINES_v0.4.md, plan
+step 1) are not written yet, and no claim about the kit's writing is made.
+
+Plan: Fable (API, high effort) wrote the rebuild plan in two passes on 4 Dec 2026, after the owner asked for CharacterGuard
+to become "a way for a person to have their agent write their entire story and have it sound human and each npc be
+distinct", then added writing quality, plot-hole and contradiction checks and creating the voices. Step 2 is "the kit as
+files only: guide, craft card, templates, cast grid, fixed audition scenes, record format, critic checklist, kit new".
+
+## What was built
+- AGENT_WRITE.md: the steps the AI helper follows (setup, questions, outline with approval, casting, scene loop with one
+  revise round, every ten scenes, end of story).
+- characterguard/kit_files/: CRAFT.md (craft card), CRITIC.md (checklist; quotes lines, no score), AUDITIONS.md (casting:
+  a life, then a voice; the cast grid; three auditions on seven fixed scenes), and the story templates (bible, record
+  format, cast grid, voice card, scene brief, open questions, settings).
+- `python -m characterguard.kit new FOLDER "Title"`: makes a story folder; refuses a folder that has anything in it.
+- Outline questions from the StoryScope study (arXiv 2604.03136): a subplot, the theme never stated, an ending that
+  costs something. Craft card item 4 (emotion shown through the body) from the same study.
+
+## Plan step 0 notes
+- RESULTS_v0.3.md wording fixed: "about 2.3 times as common (by mean rate)", matching its own figures.
+- `meaning.py`: core.py imports it only when a caller sets `meaning=True` (default False); the file does not ship. No
+  shipped path reaches it. Left as is.
+- Not done yet from step 0: timing the engine on a long story; reading slop-guard and slop-forensics' code; trying
+  Fast-DetectGPT. The AI habits pull request is not merged (waiting for the owner's word).
+
+## Tests (V034 to V042) and their proofs
+| Break | Test that failed |
+|---|---|
+| K1 a template file removed | V034 folder has every file the guide names |
+| K2 title not written | V035 title goes in the bible |
+| K3 overwrite guard removed | V036 never overwrites |
+| K4 AUDITIONS.md removed | V037 guides the writing guide names exist (and V041 errors: it reads the guides) |
+| K5 "Always says" line added to the voice card | V038 no always-says list |
+| K6 a "Score: N out of 10" line added to CRITIC.md | V039 critic gives no score |
+| K7 "Never do a second round" changed | V040 one revise round |
+| K8 "passes as human" added to the guide | V041 no detector or human claims |
+| K9 the `claims:` entry dropped from the record format | V042 record template names every entry kind |
+
+## Trial (not a proof)
+A fresh AI session with only the repository and a one-paragraph premise follows AGENT_WRITE.md. Its report: TRIAL_step2.md.

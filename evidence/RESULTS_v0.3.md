@@ -3,7 +3,7 @@ AI-made (Claude), 2026-12-04. All runs here were made and judged by AI. No perso
 Pass lines: PASSLINES_v0.3.md (written 16:10 UTC, before any test-split run). Flag lines frozen in commit 6cf7d3b,
 before the test split was read.
 
-**3 of 4 scored lines pass; the one Gemini called "highest leverage" fails.** Antithesis is about three times as common in
+**3 of 4 scored lines pass; the one Gemini called "highest leverage" fails.** Antithesis is about 2.3 times as common (by mean rate) in
 recent chat models' texts as in human ones, but a per-text flag on it catches only 1 in 6 of them. Even sentence and
 paragraph lengths separate far better. So the check lists every antithesis sentence (useful for fixing a draft), and its
 strongest signal is evenness, which applies to prose of five sentences or more, not to short game lines.

@@ -1,0 +1,14 @@
+# Story record. One entry per line; the agent writes it after each scene; later versions of the kit compare it by code.
+# Lines starting with # are notes. Names in CAPITALS, objects in CAPITALS, facts F1, F2..., set-ups S1, S2...
+#
+# scene 012 | day 3 evening | harbour office      starts a scene: number | when | where
+# here: MARA, IDRIS                                who is present
+# fact F31: mara.boat = the Heron                  a fact; key = value. A changed fact gets a new line and a note why
+# knows: IDRIS learns F09 -- saw her sign with a mark    who learned which fact, and how
+# shows: MARA uses F22                             a character acts on a fact (they must already know it)
+# has: MARA takes LEDGER from IDRIS                objects changing hands ("has: MARA holds LEDGER" for a start state)
+# claims: IDRIS says he burned the ledger (false)  something said that may be untrue: (true), (false) or (unknown)
+# leaves: IDRIS to the mill                        someone leaves for a place
+# dies: OLD TAM                                    someone dies
+# setup S07: Idris will hide the debt until spring | due by scene 040
+# payoff S07: Mara finds the debt in the ledger
