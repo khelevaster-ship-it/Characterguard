@@ -4,7 +4,7 @@
 
 <p align="center"><img src="https://img.shields.io/badge/version-0.4.0--dev-b392f0" alt="Version 0.4.0 in development"> <img src="https://img.shields.io/badge/tests-67%20passing-b392f0" alt="67 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
 
-<p align="center"><a href="#start-in-one-line">Start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#proof">Proof</a> · <a href="#limits">Limits</a> · <a href="docs/GUIDE.md">Guide</a></p>
+<p align="center"><a href="#start-in-one-line">Start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#proof">Proof</a> · <a href="#limits">Limits</a> · <a href="docs/GUIDE.md">Guide</a> · <a href="ROADMAP.md">Roadmap</a></p>
 
 > [!NOTE]
 > **Beta, and AI-made.** Claude (Anthropic) wrote the code and the tests and judged the results. No person has judged
@@ -117,6 +117,10 @@ AI, the character's own lines first; the report quotes some. More: [docs/FIX_LOO
 - Thanks to Project Gutenberg's volunteers.
 
 </details>
+
+## Roadmap
+
+Plans for a local literary language model and for game-writing use are in [ROADMAP.md](ROADMAP.md). They are plans, not promises.
 
 ## Licence
 
