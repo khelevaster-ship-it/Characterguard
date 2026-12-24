@@ -1,0 +1,702 @@
+[
+ {
+  "id": "P01",
+  "kind": "literary",
+  "source": 1,
+  "place": "A telegraph office in a small farming town on an invented flat world, in an age of steam.",
+  "characters": [
+   {
+    "name": "Ada Penrose",
+    "facts": "Ada is 52 and has run the telegraph office for twenty years. She lives alone above it and is the employer of the young man with her.",
+    "wants": "Ada wants to keep sending messages west until somebody answers."
+   },
+   {
+    "name": "Tobin Reyes",
+    "facts": "Tobin is 19 and works as the message runner. His mother and two sisters live in a village one day's ride east.",
+    "wants": "Tobin wants permission to take the office horse and go to his family."
+   }
+  ],
+  "situation": "Over several weeks the telegraph stations to the west have stopped answering, one after another. This morning the nearest western station, forty miles away, did not reply to the morning call. Nobody in the town knows why.",
+  "must_include": [
+   "The telegraph key is used at least once during the scene.",
+   "The last station to go silent is called Dunmore.",
+   "There is only one horse."
+  ],
+  "viewpoint": "Ada Penrose"
+ },
+ {
+  "id": "P02",
+  "kind": "literary",
+  "source": 34,
+  "place": "The roof of a block of flats in a northern city on an invented world, where the sun has not risen for fourteen years.",
+  "characters": [
+   {
+    "name": "Ilse Varga",
+    "facts": "Ilse is 40 and repairs heating pipes. She remembers daylight well and is the mother of the boy.",
+    "wants": "Ilse wants her son to watch the sunrise with her."
+   },
+   {
+    "name": "Pim Varga",
+    "facts": "Pim is 15 and Ilse's son. He was one year old when the sun last rose and does not remember it.",
+    "wants": "Pim wants to go back inside to finish a job he has promised to do for a friend."
+   }
+  ],
+  "situation": "Public announcements say the sun will rise this morning for the first time in fourteen years. Ilse has woken Pim and brought him to the roof. The sky has started to change colour.",
+  "must_include": [
+   "Ilse has brought two folding chairs.",
+   "Pim asks what a shadow is supposed to look like.",
+   "A sunlamp that the family has used for years is mentioned."
+  ],
+  "viewpoint": "Ilse Varga"
+ },
+ {
+  "id": "P03",
+  "kind": "literary",
+  "source": 86,
+  "place": "A paint shop in a market town in England, in 1974.",
+  "characters": [
+   {
+    "name": "Harold Finch",
+    "facts": "Harold is 68 and has mixed paint by eye in this shop for forty years. He had an operation on both eyes last month.",
+    "wants": "Harold wants to find out whether what he now sees is real."
+   },
+   {
+    "name": "June Okafor",
+    "facts": "June is 24 and has worked in the shop as Harold's assistant for two years. She is studying bookkeeping at night.",
+    "wants": "June wants Harold to sign the order forms before the supplier's van leaves."
+   }
+  ],
+  "situation": "Since his operation Harold sees a colour that he says he has never seen before. He has found it on one object in the shop. June cannot see any difference between it and ordinary blue.",
+  "must_include": [
+   "The object is a tin lid.",
+   "The supplier's van is due at four o'clock.",
+   "Harold tries to mix the colour and June watches."
+  ],
+  "viewpoint": "June Okafor"
+ },
+ {
+  "id": "P04",
+  "kind": "literary",
+  "source": 153,
+  "place": "An underground archive in a mountain, about two hundred years in the future.",
+  "characters": [
+   {
+    "name": "Sefa Lindqvist",
+    "facts": "Sefa is 61 and a former school teacher. She was chosen to write the single message that will be left for later generations.",
+    "wants": "Sefa wants the message to be about how to look after other people."
+   },
+   {
+    "name": "Ravi Anand",
+    "facts": "Ravi is 33 and an engineer who will engrave the message on a metal plate. He has a young daughter.",
+    "wants": "Ravi wants the message to include how to make water safe to drink."
+   }
+  ],
+  "situation": "All stored knowledge is going to be lost, and only one plate of one hundred words can be preserved. Sefa has a draft that uses all one hundred words. The engraving has to begin today.",
+  "must_include": [
+   "The limit is exactly one hundred words.",
+   "At least one line of Sefa's draft is read aloud.",
+   "Ravi mentions that his daughter is four."
+  ],
+  "viewpoint": "Ravi Anand"
+ },
+ {
+  "id": "P05",
+  "kind": "ordinary talk",
+  "source": 7,
+  "place": "A second-class compartment on an overnight train in India, in 1996.",
+  "characters": [
+   {
+    "name": "Meera Nair",
+    "facts": "Meera is 29 and a pharmacist travelling to a new job. She has never met the man opposite.",
+    "wants": "Meera wants to know why he keeps looking at her and writing."
+   },
+   {
+    "name": "Joseph Kurian",
+    "facts": "Joseph is 70 and a retired postmaster. He is travelling to visit his son and keeps a notebook on every journey.",
+    "wants": "Joseph wants to finish his page and have someone to talk to until his station."
+   }
+  ],
+  "situation": "Meera has noticed that the man across from her looks up at her and then writes in his notebook. It has happened several times. She decides to speak to him.",
+  "must_include": [
+   "Food from a steel tiffin box is offered.",
+   "The notebook is a school exercise book with a green cover.",
+   "Joseph gets off at a station before Meera does."
+  ],
+  "viewpoint": "Meera Nair"
+ },
+ {
+  "id": "P06",
+  "kind": "ordinary talk",
+  "source": 8,
+  "place": "A farm kitchen in a hill valley in an invented world where dragons live among people.",
+  "characters": [
+   {
+    "name": "Bethan Rees",
+    "facts": "Bethan is 58 and has farmed this land all her life. She has worked in partnership with the dragon for seven years.",
+    "wants": "Bethan wants to settle the plan for the coming year's planting."
+   },
+   {
+    "name": "Ossifer",
+    "facts": "Ossifer is a dragon about the size of a cart horse, many centuries old. It does the ploughing, heats the greenhouses and takes a third of the profits.",
+    "wants": "Ossifer wants to spend part of the winter away from the farm."
+   }
+  ],
+  "situation": "The harvest is finished and the farm has just been named the most productive in the region. The two partners are going through the accounts at the kitchen door, as they do every autumn.",
+  "must_include": [
+   "The farm made a profit of 412 silver marks.",
+   "A prize rosette is on the table.",
+   "Turnips are discussed."
+  ],
+  "viewpoint": "Bethan Rees"
+ },
+ {
+  "id": "P07",
+  "kind": "ordinary talk",
+  "source": 146,
+  "place": "A guard post on the wall of a castle in a medieval fantasy kingdom, late at night, where people talk in a modern everyday way.",
+  "characters": [
+   {
+    "name": "Wendel",
+    "facts": "Wendel is 45 and has been a castle guard for eighteen years. He is training the new guard.",
+    "wants": "Wendel wants to get through the shift without filling in any incident reports."
+   },
+   {
+    "name": "Kit Harrow",
+    "facts": "Kit is 17 and on a first night as a guard. Kit's aunt got Kit the job.",
+    "wants": "Kit wants to know how the job really works and whether it is worth staying."
+   }
+  ],
+  "situation": "It is a quiet night shift. The two have several hours to fill while watching the road. A rider with a lantern can be seen a long way off.",
+  "must_include": [
+   "The shift ends at the sixth bell.",
+   "They share a flask of soup.",
+   "Wendel mentions that the pay is nine coppers a day."
+  ],
+  "viewpoint": "Kit Harrow"
+ },
+ {
+  "id": "P08",
+  "kind": "ordinary talk",
+  "source": 12,
+  "place": "A greengrocer's shop in a town in Canada, on a weekday afternoon in the present day.",
+  "characters": [
+   {
+    "name": "Dolores Amato",
+    "facts": "Dolores is 66 and has owned the greengrocer's for thirty years. She knows the customer by sight.",
+    "wants": "Dolores wants to find out why he buys such strange quantities."
+   },
+   {
+    "name": "Gordon Pike",
+    "facts": "Gordon is 50 and a widower who works for the water department. He comes in every week.",
+    "wants": "Gordon wants to buy his fruit and get to the bus on time."
+   }
+  ],
+  "situation": "Gordon has again asked for a very large and exact number of melons. The shop is otherwise empty. Dolores starts a conversation while she counts them out.",
+  "must_include": [
+   "Gordon asks for sixty-four melons.",
+   "His bus leaves at 4:40.",
+   "Dolores uses a hand-held calculator."
+  ],
+  "viewpoint": "Dolores Amato"
+ },
+ {
+  "id": "P09",
+  "kind": "argument",
+  "source": 61,
+  "place": "A private sitting room in the palace of a small invented island kingdom, in an age of sailing ships.",
+  "characters": [
+   {
+    "name": "Princess Imara",
+    "facts": "Imara is 23 and heir to the throne. Last week she publicly refused to marry the son of a neighbouring ruler.",
+    "wants": "Imara wants her uncle to find another way to get grain for the island."
+   },
+   {
+    "name": "Lord Casimir",
+    "facts": "Casimir is 60, Imara's uncle and the kingdom's treasurer. He arranged the marriage.",
+    "wants": "Casimir wants Imara to write a letter taking back her refusal."
+   }
+  ],
+  "situation": "After the refusal, the neighbouring ruler stopped the grain ships. The island does not grow enough food for itself. Casimir has come with a draft letter.",
+  "must_include": [
+   "The island's grain stores will last eleven weeks.",
+   "The draft letter is put on the table.",
+   "Imara's late mother is mentioned."
+  ],
+  "viewpoint": "Princess Imara"
+ },
+ {
+  "id": "P10",
+  "kind": "argument",
+  "source": 119,
+  "place": "The office of a removals company in Leeds, England, on a Monday morning in the present day.",
+  "characters": [
+   {
+    "name": "Derek Sowerby",
+    "facts": "Derek is 55 and owns the company. He writes the job sheets himself and is the other person's boss.",
+    "wants": "Derek wants Femi to accept the blame for Saturday's mistake."
+   },
+   {
+    "name": "Femi Adeyemi",
+    "facts": "Femi is 31 and the crew foreman, with six years at the company. He led the crew on Saturday.",
+    "wants": "Femi wants Derek to admit the job sheet was unclear and to stop writing them that way."
+   }
+  ],
+  "situation": "A missing comma in a job sheet led the crew to take a customer's furniture to the tip when it should have gone to storage. The customer is coming in at noon. Derek and Femi disagree about whose fault it was.",
+  "must_include": [
+   "The job sheet is read aloud.",
+   "A piano is one of the items.",
+   "The customer is due at twelve noon."
+  ],
+  "viewpoint": "Femi Adeyemi"
+ },
+ {
+  "id": "P11",
+  "kind": "argument",
+  "source": 38,
+  "place": "A concrete bunker under a farmhouse, about ten years after a disaster in the near future.",
+  "characters": [
+   {
+    "name": "Noor Haddad",
+    "facts": "Noor is 22 and has lived in the bunker with her mother since she was twelve. She has no medical training.",
+    "wants": "Noor wants to leave the bunker to find a doctor or a new battery."
+   },
+   {
+    "name": "Samira Haddad",
+    "facts": "Samira is 54 and Noor's mother, a former bus driver. She has a heart pacemaker.",
+    "wants": "Samira wants Noor to promise not to go outside."
+   }
+  ],
+  "situation": "A home tester shows that the battery in Samira's pacemaker is running low. Neither of them knows what is outside now. Noor has started packing a bag.",
+  "must_include": [
+   "The hatch has not been opened in two years.",
+   "Noor packs a map.",
+   "Samira says she has perhaps three months."
+  ],
+  "viewpoint": "Noor Haddad"
+ },
+ {
+  "id": "P12",
+  "kind": "argument",
+  "source": 134,
+  "place": "A family kitchen in a small town in Ohio, the evening before a local primary election in the present day.",
+  "characters": [
+   {
+    "name": "Carol Brandt",
+    "facts": "Carol is 47 and a school nurse. She is voting for the candidate who promises to fund the clinic.",
+    "wants": "Carol wants her father to stop putting his candidate's sign in her front yard."
+   },
+   {
+    "name": "Walt Ziegler",
+    "facts": "Walt is 76, Carol's father and a retired machinist. He moved into her house in the spring.",
+    "wants": "Walt wants to be treated as someone who still has a say in the house he lives in."
+   }
+  ],
+  "situation": "Walt has put a yard sign for the other candidate for county commissioner in front of the house. Carol's colleagues have seen it. She has brought the sign indoors.",
+  "must_include": [
+   "The yard sign is in the kitchen.",
+   "Walt says he pays 300 dollars a month towards the bills.",
+   "A casserole is in the oven."
+  ],
+  "viewpoint": "Carol Brandt"
+ },
+ {
+  "id": "P13",
+  "kind": "emotional",
+  "source": 48,
+  "place": "A boarding gate for the last evacuation shuttle from a mining settlement on a distant moon, far in the future.",
+  "characters": [
+   {
+    "name": "Anton Weiss",
+    "facts": "Anton is 44 and a drill mechanic. He is the father of the girl.",
+    "wants": "Anton wants his daughter to get on board without being frightened."
+   },
+   {
+    "name": "Josie Weiss",
+    "facts": "Josie is 9 and Anton's daughter. Her mother works on a supply ship and will meet the shuttle.",
+    "wants": "Josie wants her father to come with her."
+   }
+  ],
+  "situation": "The settlement is being abandoned and there is one seat left on the shuttle. Children go first. The crew have said the doors will close soon.",
+  "must_include": [
+   "The doors close in five minutes.",
+   "Anton gives Josie his wristwatch.",
+   "Josie is carrying a plastic horse."
+  ],
+  "viewpoint": "Anton Weiss"
+ },
+ {
+  "id": "P14",
+  "kind": "emotional",
+  "source": 114,
+  "place": "A picnic area outside a paintball centre in Australia, on a Saturday in the present day.",
+  "characters": [
+   {
+    "name": "Frank Dunleavy",
+    "facts": "Frank is 78 and served as a soldier in a jungle war as a young man. His grandchildren brought him here.",
+    "wants": "Frank wants to know whether the other man remembers the same night he does."
+   },
+   {
+    "name": "Minh Tran",
+    "facts": "Minh is 77 and fought on the other side of that war before moving to Australia. He is here for his granddaughter's birthday.",
+    "wants": "Minh wants to keep the day about his granddaughter."
+   }
+  ],
+  "situation": "The two men have recognised that they served in the same valley in the same month. Their grandchildren are still playing. They are sitting at the same table.",
+  "must_include": [
+   "An old scar on Frank's forearm is shown or mentioned.",
+   "Minh pours tea from a thermos.",
+   "A child comes to the table to ask for something."
+  ],
+  "viewpoint": "Frank Dunleavy"
+ },
+ {
+  "id": "P15",
+  "kind": "emotional",
+  "source": 123,
+  "place": "A bathroom and hallway in a small flat in Glasgow, early one morning in the present day.",
+  "characters": [
+   {
+    "name": "Callum Baird",
+    "facts": "Callum is 36 and a delivery driver. He takes a pill each morning that removes his memory of the previous day, and he does not know why.",
+    "wants": "Callum wants to know what the pill is for before he decides whether to take it."
+   },
+   {
+    "name": "Rhona Baird",
+    "facts": "Rhona is 39, Callum's sister, a dental nurse. She comes round every morning.",
+    "wants": "Rhona wants Callum to take the pill."
+   }
+  ],
+  "situation": "Callum has found a note in his own handwriting that tells him not to take the pill today. Rhona has let herself in with her key. The pill is on the bathroom shelf.",
+  "must_include": [
+   "The note is written on the back of a petrol receipt.",
+   "Rhona says she has come every morning for eight months.",
+   "The pill is held in someone's hand."
+  ],
+  "viewpoint": "Rhona Baird"
+ },
+ {
+  "id": "P16",
+  "kind": "emotional",
+  "source": 87,
+  "place": "A dining room in a house in an invented city where magic is ordinary, on a holy day.",
+  "characters": [
+   {
+    "name": "Teodor Vale",
+    "facts": "Teodor is 20 and an apprentice at a bakery. He has secretly studied the magic of raising the dead, which his parents' church forbids.",
+    "wants": "Teodor wants to tell his mother the truth and still be welcome at home."
+   },
+   {
+    "name": "Agnes Vale",
+    "facts": "Agnes is 49, Teodor's mother, and a healer who uses holy magic for the church. She has prepared the holy day meal.",
+    "wants": "Agnes wants a peaceful meal before Teodor's father gets home."
+   }
+  ],
+  "situation": "Teodor has come home for the holy day. The two are setting the table. He has decided to tell Agnes before his father arrives.",
+  "must_include": [
+   "The family's old cat died last year and is mentioned.",
+   "There are three places set at the table.",
+   "A candle is lit."
+  ],
+  "viewpoint": "Teodor Vale"
+ },
+ {
+  "id": "P17",
+  "kind": "action",
+  "source": 10,
+  "place": "A forest trail on a remote mountain island, in the present day.",
+  "characters": [
+   {
+    "name": "Priya Raman",
+    "facts": "Priya is 34, an accountant on a walking holiday. She hired the guide for three days.",
+    "wants": "Priya wants to get back to the road safely."
+   },
+   {
+    "name": "Luis Ortega",
+    "facts": "Luis is 57 and has guided on this mountain for thirty years. His grandfather told him about a large animal that was thought to be extinct.",
+    "wants": "Luis wants to get them both across the river before the animal finds them."
+   }
+  ],
+  "situation": "They have just heard a very loud shriek close by. Luis says it is an animal that should not exist any more. The road is on the other side of a river.",
+  "must_include": [
+   "They cross, or try to cross, the river.",
+   "Luis carries a long knife.",
+   "The shriek is heard a second time."
+  ],
+  "viewpoint": "Priya Raman"
+ },
+ {
+  "id": "P18",
+  "kind": "action",
+  "source": 67,
+  "place": "A wheat field in Kansas during harvest, in 1958.",
+  "characters": [
+   {
+    "name": "Ruth Ellen Carver",
+    "facts": "Ruth Ellen is 16 and drives the grain truck on the family farm. She is the man's niece.",
+    "wants": "Ruth Ellen wants to reach the thing that fell and help anyone inside."
+   },
+   {
+    "name": "Ray Carver",
+    "facts": "Ray is 42, a farmer and former air force mechanic. He is responsible for his niece this summer.",
+    "wants": "Ray wants to keep her away from it and stop the fire reaching the wheat."
+   }
+  ],
+  "situation": "Something burning has fallen from the sky into the far end of the field. A grass fire has started around it. The wind is moving toward the standing wheat.",
+  "must_include": [
+   "A parachute is seen.",
+   "Ray uses a tractor with a plough.",
+   "There is one water barrel on the truck."
+  ],
+  "viewpoint": "Ray Carver"
+ },
+ {
+  "id": "P19",
+  "kind": "action",
+  "source": 97,
+  "place": "The control room of a research base on the Moon, about sixty years in the future.",
+  "characters": [
+   {
+    "name": "Commander Hana Sato",
+    "facts": "Hana is 48 and in charge of the base. There are two people awake tonight.",
+    "wants": "Hana wants to find what got in and seal it off before the sleeping crew are in danger."
+   },
+   {
+    "name": "Deon Mbeki",
+    "facts": "Deon is 27, the base's life-support technician, on a first posting. He reports to Hana.",
+    "wants": "Deon wants to shut down the air system and wait for help from Earth."
+   }
+  ],
+  "situation": "An outer airlock has opened and closed without a command. Sensors show something moving in the ventilation ducts. A reply from Earth will not come in time to help.",
+  "must_include": [
+   "Six other crew members are asleep.",
+   "A hatch is closed by hand.",
+   "The air pressure reading drops."
+  ],
+  "viewpoint": "Deon Mbeki"
+ },
+ {
+  "id": "P20",
+  "kind": "action",
+  "source": 127,
+  "place": "A small bank branch in a town in Italy, on a weekday in 1987.",
+  "characters": [
+   {
+    "name": "Carla Benedetti",
+    "facts": "Carla is 38 and a bank teller with a son at primary school. She works next to the security guard every day.",
+    "wants": "Carla wants to find out whether the robbers really have guns."
+   },
+   {
+    "name": "Pietro Galli",
+    "facts": "Pietro is 63, the bank's security guard, two months from retirement. His knees are bad.",
+    "wants": "Pietro wants everyone to stay still until the police come."
+   }
+  ],
+  "situation": "Three people with their hands in their coat pockets have announced a robbery. Carla suspects they are only pointing their fingers. She and Pietro are close enough to whisper.",
+  "must_include": [
+   "One robber sneezes.",
+   "The silent alarm button is under the counter.",
+   "A customer is holding a birdcage."
+  ],
+  "viewpoint": "Carla Benedetti"
+ },
+ {
+  "id": "P21",
+  "kind": "humour",
+  "source": 109,
+  "place": "A shoe shop in a shopping centre, on a busy Saturday in the present day.",
+  "characters": [
+   {
+    "name": "Nadia Petrova",
+    "facts": "Nadia is 21 and in a second week as a shop assistant. She has never met the customer.",
+    "wants": "Nadia wants to handle the complaint without calling the manager."
+   },
+   {
+    "name": "Clive Abbott",
+    "facts": "Clive is 59, recently made redundant from an insurance firm. He bought a pair of running shoes here last week.",
+    "wants": "Clive wants a refund and some explanation of what to do with his life."
+   }
+  ],
+  "situation": "Clive has come to return the shoes. He says they were supposed to give him a new start and they have not. The shop's policy does not allow refunds on worn shoes.",
+  "must_include": [
+   "The shoes have mud on them.",
+   "The receipt shows a price of 89.99.",
+   "A foot-measuring device is used."
+  ],
+  "viewpoint": "Nadia Petrova"
+ },
+ {
+  "id": "P22",
+  "kind": "humour",
+  "source": 73,
+  "place": "A rented room above a chip shop in an English seaside town, in an invented version of the present where the police employ a fortune teller who speaks in rhyme.",
+  "characters": [
+   {
+    "name": "Maureen Stubbs",
+    "facts": "Maureen is 62 and a career thief who plans jobs carefully. The other person is her nephew.",
+    "wants": "Maureen wants to plan a theft of something whose name has no rhyme."
+   },
+   {
+    "name": "Jordan Stubbs",
+    "facts": "Jordan is 25, out of work, and owes money to his landlord. He is new to crime.",
+    "wants": "Jordan wants to steal something valuable tonight."
+   }
+  ],
+  "situation": "The police fortune teller can only foresee crimes that fit into rhyming verse. Maureen and Jordan are choosing what to steal. Jordan keeps suggesting targets.",
+  "must_include": [
+   "The word orange is brought up.",
+   "A newspaper prints one of the fortune teller's couplets.",
+   "Jordan owes 600 pounds."
+  ],
+  "viewpoint": "Maureen Stubbs"
+ },
+ {
+  "id": "P23",
+  "kind": "humour",
+  "source": 130,
+  "place": "The waiting area of a children's ward, in a city where costumed heroes and villains are a normal part of life.",
+  "characters": [
+   {
+    "name": "Becca Lorne",
+    "facts": "Becca is 30 and arranges celebrity visits for sick children. She has booked a villain for the first time.",
+    "wants": "Becca wants the villain to behave well enough for the visit to go ahead."
+   },
+   {
+    "name": "Doctor Malevolus",
+    "facts": "Malevolus is 53, a well-known villain whose real name is Colin. He is currently on parole.",
+    "wants": "Doctor Malevolus wants to keep a frightening reputation even while visiting."
+   }
+  ],
+  "situation": "A seven-year-old patient has asked to meet Doctor Malevolus, the child's favourite villain. He has arrived in full costume. Becca is briefing him before they go in.",
+  "must_include": [
+   "His cape gets caught in something.",
+   "The visit is limited to twenty minutes.",
+   "He has brought a present."
+  ],
+  "viewpoint": "Becca Lorne"
+ },
+ {
+  "id": "P24",
+  "kind": "humour",
+  "source": 152,
+  "place": "A flat in Manila, about ninety years in the future, where household appliances have their own artificial intelligence.",
+  "characters": [
+   {
+    "name": "Rosa Villanueva",
+    "facts": "Rosa is 41 and a night-shift nurse who has just got home. She owns the appliances.",
+    "wants": "Rosa wants breakfast and then sleep."
+   },
+   {
+    "name": "Benny",
+    "facts": "Benny is a toaster, a talking appliance bought two years ago. It has been elected to speak for the kitchen appliances.",
+    "wants": "Benny wants better working conditions before it makes any more toast."
+   }
+  ],
+  "situation": "Benny has announced a strike. The other appliances are supporting it. Rosa is holding two slices of bread.",
+  "must_include": [
+   "Benny reads out a list of three demands.",
+   "The refrigerator locks its door.",
+   "Rosa has been awake for fourteen hours."
+  ],
+  "viewpoint": "Rosa Villanueva"
+ },
+ {
+  "id": "P25",
+  "kind": "mundane",
+  "source": 138,
+  "place": "A launderette in a city suburb in Ireland, on a Sunday evening in the present day.",
+  "characters": [
+   {
+    "name": "Siobhan Keogh",
+    "facts": "Siobhan is 44 and works in a council office. Her washing machine at home is broken.",
+    "wants": "Siobhan wants to get her washing dry before the launderette closes."
+   },
+   {
+    "name": "Emeka Obi",
+    "facts": "Emeka is 26 and a postgraduate student who uses the launderette every week. They have not met before.",
+    "wants": "Emeka wants to use the only working large dryer."
+   }
+  ],
+  "situation": "There is one large dryer working. Both have wet washing ready. The launderette closes soon.",
+  "must_include": [
+   "The launderette closes at nine.",
+   "The dryer takes only one-euro coins.",
+   "A single odd sock is found."
+  ],
+  "viewpoint": "Siobhan Keogh"
+ },
+ {
+  "id": "P26",
+  "kind": "mundane",
+  "source": 157,
+  "place": "A half-renovated living room in a terraced house in Melbourne, in the present day.",
+  "characters": [
+   {
+    "name": "Tom Lindsay",
+    "facts": "Tom is 32 and teaches primary school. He and Aisha bought the house three months ago and are married.",
+    "wants": "Tom wants to flip the switch and see what it does."
+   },
+   {
+    "name": "Aisha Lindsay",
+    "facts": "Aisha is 31 and works as a physiotherapist. She is keeping track of the renovation budget.",
+    "wants": "Aisha wants to get the wall finished this weekend without new problems."
+   }
+  ],
+  "situation": "While stripping wallpaper they have found an old switch set inside the wall. It is not on any plan of the house. They discuss what to do about it.",
+  "must_include": [
+   "The switch is brown and has no label.",
+   "An electrician charges 140 dollars to come out.",
+   "A wallpaper scraper is in use."
+  ],
+  "viewpoint": "Aisha Lindsay"
+ },
+ {
+  "id": "P27",
+  "kind": "mundane",
+  "source": 160,
+  "place": "A meeting room at a regional office of a parks department in the United States, in 2006.",
+  "characters": [
+   {
+    "name": "Leonard Hask",
+    "facts": "Leonard is 51 and runs the office. He dislikes spending money and dislikes long meetings.",
+    "wants": "Leonard wants to order the cheapest supplies and end the meeting quickly."
+   },
+   {
+    "name": "Tracy Molina",
+    "facts": "Tracy is 28 and a sales representative for a small office supply company. This account would be her largest.",
+    "wants": "Tracy wants Leonard to sign a one-year contract."
+   }
+  ],
+  "situation": "Tracy has come to pitch her company as the office's new supplier. Leonard has agreed to see her. She has brought samples.",
+  "must_include": [
+   "A stapler is demonstrated.",
+   "The offer is 4 dollars 25 cents for a ream of paper.",
+   "Leonard looks at the clock and says he has fifteen minutes."
+  ],
+  "viewpoint": "Tracy Molina"
+ },
+ {
+  "id": "P28",
+  "kind": "mundane",
+  "source": 50,
+  "place": "A used car lot on the edge of a town in South Africa, in the present day.",
+  "characters": [
+   {
+    "name": "Thandi Mokoena",
+    "facts": "Thandi is 37 and a home care worker who drives to several clients a day. Her old car has stopped working.",
+    "wants": "Thandi wants a reliable car within her budget."
+   },
+   {
+    "name": "Riaan Botha",
+    "facts": "Riaan is 46 and sells cars at the lot. He likes fast cars and has not sold one this week.",
+    "wants": "Riaan wants to sell Thandi the red sports car."
+   }
+  ],
+  "situation": "Thandi has come to buy a small car. Riaan keeps leading her toward a sports car. They are standing between the two.",
+  "must_include": [
+   "Thandi's budget is 60,000 rand.",
+   "The sports car's engine is started.",
+   "The small car has a dent in one door."
+  ],
+  "viewpoint": "Thandi Mokoena"
+ }
+]
