@@ -64,3 +64,10 @@ fiction, and a Claude reader judging Claude stories shares their taste, so this 
 - The designer of the test knows the habits. The writers and the maker of the situations do not.
 - Claude Code adds a few lines of its own to every Claude prompt. They are the same for all versions.
 - Sanity check on old stories: with nothing changed the score moved by 0.01; with 30% of the three habits cut it moved by 0.67.
+
+## Addition 1 (24 Dec 2026, after the two newest Claude models were counted; before any story below was written)
+Both newest models were already below people on heavy nouns and softeners in their **plain** stories, so by the first line there is
+nothing to reduce there and the main question can't be answered on them. Added, to ask it where a gap may still exist: two older
+Claude models, **claude-haiku-4-5 and claude-sonnet-4-6**, with the same situations, prompts, counting and lines. They stand
+as the "Claude" kind for the main comparison. The addition was made because of what the first count showed, so a pass on these two needs a
+repeat on new situations before it is claimed.
