@@ -5,6 +5,30 @@ recent-model stories (EQ-Bench Creative Writing v3: Claude Opus 4, o3, GPT-4.5, 
 GLM-4.5), 158 pieces of 9 Gutenberg novels and stories, 200 human creative-writing texts. Nothing here is in the tool yet:
 all three stay notes or critic ideas.
 
+## Corrections (24 Dec 2026, later the same day)
+The verdicts and the 7.7 line stand. Two statements below were wrong and are struck here; the text is left as written.
+Script: evidence/v0.6/recheck.py. Everything in this section was looked at after the result, so it proves nothing new.
+
+1. **"The craft card's existing rules already keep it out" is not supported.** In trial T1 the arm with no kit (A, a plain
+   prompt) had the lowest rate of the three. Narration only: A 0.0, B 2.0, C 1.2 per 1,000 words, on 0, 3 and 2 hits. The
+   95% ranges overlap (A 0 to 2.5, B 0.4 to 5.9, C 0.1 to 4.2). Hesk drafts, narration only: 0.7 and 1.7, not 0.4 and
+   1.0 (their dialogue had been counted as narration). Low numbers came with and without the kit, so nothing here says
+   the kit caused them. These stories also differ from the benchmark stories in model, format and premise.
+2. **The "human creative writing" set is not modern and not all fiction.** All 701 texts are the opening pages of Project
+   Gutenberg books (pre-1919), front matter included, among them histories, magazines and presidential addresses. So the
+   trial had no modern human fiction, and "separates modern human fiction from model fiction well" is withdrawn.
+
+On 2,034 modern amateur stories (r/WritingPrompts, a random draw from the validation split of euclaise/writingprompts),
+the frozen rule gives 4.7 per 1,000 words, and **20.2% of the stories are over the 7.7 line**. The check would have failed
+on modern people too, by more than it failed on old novels. Models still use the device about three times as often.
+
+Gutenberg false alarms (test half): 17 of 158 pieces, from four of nine books: The Call of the Wild 8, Wuthering Heights 4,
+A Tale of Two Cities 4, Pride and Prejudice 1. Jack London is high in the calibration half too (The Sea-Wolf 7 of 20,
+White Fang 4 of 20). It follows action and landscape writing more than the century.
+
+A hand look at 50 model hits found about 47 real trailing clauses. In the "human creative writing" set many hits were
+"concerning", "owing" or Project Gutenberg's own notices.
+
 ## Verdicts
 | Check | Test result | Pass line | Verdict |
 |---|---|---|---|
@@ -18,9 +42,11 @@ all three stay notes or critic ideas.
 - By model, stories over the line: GPT-4.5 91%, Gemini 2.5 Pro 79%, DeepSeek R1 79%, GLM-4.5 71%, Claude Opus 4 46%,
   o3 21%, Kimi K2 17%.
 - Why it fails: 19th-century narration uses the device too (10.8% of Gutenberg pieces over the line, against 7%
-  allowed). It separates modern human fiction from model fiction well, and old novels less well.
+  allowed). It separates modern human fiction from model fiction well, and old novels less well. **(Wrong: see
+  Corrections 2.)**
 - This project's own kit-written fiction is far under the line: Hesk drafts 1 and 2 at 0.4 and 1.0, trial T1 arms at
-  0.0 to 2.0 per 1,000. The craft card's existing rules (plain beats, varied rhythm) already keep it out.
+  0.0 to 2.0 per 1,000. The craft card's existing rules (plain beats, varied rhythm) already keep it out. **(Wrong: see
+  Corrections 1.)**
 - One change on calibration before freezing: participles straight after a speech tag ("said I, laughing") are skipped.
 
 ## T1, concession openers
