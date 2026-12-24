@@ -74,6 +74,45 @@ def find(text):
         if kind: out.append({'kind': kind, 'sentence': s})
     return out
 
+# Tease-then-reveal (v0.5): "What really gave them away was rhythm." / "The real difference is trust." / "The catch? It costs
+# money." Short = 3 words or fewer after is/was. Results: evidence/RESULTS_v0.5_reveal.md (it FAILED its pass line on the test
+# texts, so it is a note to the writer only and never counts toward a flag, the exit code or the cast-wide note).
+REVEAL_RATE = 0.0         # hits per 1,000 words: a note is shown above this (any hit in 150+ words); set on calibration
+REVEAL_ADVICE = "This holds back the point and then reveals it. Say the point first."
+REV_COP = rf"(?:is|was|are|were|isn{_A}?t|wasn{_A}?t|aren{_A}?t|weren{_A}?t|is\s+not|was\s+not|is\s+never|was\s+never)"
+REV_EMPH = (r"(?:real|only|biggest|hardest|easiest|key|true|best|worst|secret|trick|catch|kicker|twist|crucial|"
+        r"interesting|funny|strange|weird|surprising|scary|ironic|tricky|actual|bottom|deeper|bigger|telling)")
+REV_NOUN = r"(?:difference|answer|truth|reason|secret|trick|catch|kicker|twist|lesson|takeaway|giveaway|tell|clue|culprit|surprise|irony)"
+REV_LEAD = r"^[\"'“‘]?(?:and\s+|but\s+|so\s+)?"
+REV_WHAT = re.compile(REV_LEAD + rf"what\s+(?!if\b|about\b|the\s+hell\b|the\s+heck\b|on\s+earth\b)(?:\w+{_A}?\w*\s+){{1,8}}?{REV_COP}\s+(?P<tail>[^?]+?)[.!…]*[\"'”’]?$", re.I)
+REV_THE = re.compile(REV_LEAD + rf"(?:the|my|our|your|his|her|their)\s+(?:(?:{REV_EMPH})\s+(?:\w+\s+){{0,2}}?|(?:\w+\s+){{0,2}}?{REV_NOUN}\s+(?:here\s+|now\s+|though\s+)?)"
+                 rf"{REV_COP}\s+(?P<tail>[^?]+?)[.!…]*[\"'”’]?$", re.I)
+REV_Q = re.compile(REV_LEAD + rf"(?:the|my|our|your|and\s+the|but\s+the)?\s*(?:\w+\s+){{0,2}}?(?:{REV_NOUN}|result|verdict|outcome|answer)\?[\"'”’]?$", re.I)
+def _reveal(s, nxt=None):
+    """(kind, tail words) when s holds back its point and reveals it at the end; else None."""
+    s = s.strip()
+    if s.endswith((':', ',', ';')) or not WORD.search(s): return None
+    if s.endswith('?'):
+        if REV_Q.match(s) and len(WORD.findall(s)) <= 4 and nxt and not nxt.strip().endswith('?'):
+            return 'question', len(WORD.findall(nxt))
+        return None
+    for name, p in (('what', REV_WHAT), ('the', REV_THE)):
+        m = p.match(s)
+        if m:
+            t = len(WORD.findall(m.group('tail')))
+            if t == 0 or t > 12: return None
+            return name, t
+    return None
+
+def find_reveals(text):
+    """Every tease-then-reveal: a list of {'kind', 'sentence', 'short'}. 'question' kinds quote the answer too."""
+    out, ss = [], sentences(text)
+    for i, s in enumerate(ss):
+        c = _reveal(s, ss[i + 1] if i + 1 < len(ss) else None)
+        if c:
+            out.append({'kind': c[0], 'sentence': s + (' ' + ss[i + 1] if c[0] == 'question' else ''), 'short': c[1] <= 3})
+    return out
+
 def spread(lengths):
     """std/mean of a list of lengths; lower = more even."""
     m = statistics.mean(lengths)
