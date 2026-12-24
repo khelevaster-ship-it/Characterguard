@@ -20,7 +20,7 @@ Script: evidence/v0.6/recheck.py. Everything in this section was looked at after
 
 On 2,034 modern amateur stories (r/WritingPrompts, a random draw from the validation split of euclaise/writingprompts),
 the frozen rule gives 4.7 per 1,000 words, and **20.2% of the stories are over the 7.7 line**. The check would have failed
-on modern people too, by more than it failed on old novels. Models still use the device about three times as often.
+on modern people too, by more than it failed on old novels. Models still use the device two to three times as often (11.0 and 13.9 in the two halves).
 
 Gutenberg false alarms (test half): 17 of 158 pieces, from four of nine books: The Call of the Wild 8, Wuthering Heights 4,
 A Tale of Two Cities 4, Pride and Prejudice 1. Jack London is high in the calibration half too (The Sea-Wolf 7 of 20,
