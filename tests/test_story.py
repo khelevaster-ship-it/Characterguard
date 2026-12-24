@@ -121,6 +121,15 @@ class ActionBeats(Copy):
             notes = storykit.check_scene(Story(self.f), '001')['may']
             self.assertEqual(any(x.startswith('Narration: ') and 'start with a character' in x for x in notes), want, notes)
 
+class Reveal(Copy):
+    def test_tease_then_reveal_is_a_note(self):                     # V083: owner, 24 Dec; a note, never must or may
+        self.write('scenes/001.scene.txt', "NARRATION: What really gave them away was the rain.\nANNA: The real problem is Ben.\nBEN: Rhythm gave it away.\n")
+        r = storykit.check_scene(Story(self.f), '001')
+        got = [x for x in r['info'] if 'Say the point first' in x]
+        self.assertEqual(len(got), 2, r['info'])
+        self.assertTrue(any('narration' in x for x in got)); self.assertTrue(any('ANNA' in x for x in got))
+        self.assertFalse(any('Say the point first' in x for x in r['must'] + r['may']))
+
 class Devices(Copy):
     def test_repeated_devices_reach_the_report(self):              # V076: owner's reader, 4 Dec
         heavy = ("Let him rest. Let him have it. She looked and knew. Then she could, all at once. " * 3 + "The rain came. ") * 1

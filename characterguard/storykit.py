@@ -41,6 +41,10 @@ def check_scene(story, sc):
             out['may'].append(f"Narration: {b[0]} of {b[1]} sentences start with a character's name or he/she ({b[0] / b[1]:.0%}). "
                               f"In 16 novels it is about 1 in 3, and a scene-sized stretch passes {BEATS_LINE:.0%} under 2% of the "
                               "time. Let the viewpoint character notice, think and remember; cut beats that only move people.")
+        for who, line, n in rows:   # tease-then-reveal: missed its pass line (RESULTS_v0.5_reveal.md), so a note only
+            for h in habits.find_reveals(line):
+                out['info'].append(f"Row {n}: {'narration' if who == 'NARRATION' else who}: \"{h['sentence']}\" "
+                                   f"{habits.REVEAL_ADVICE} (Unless this character talks that way on purpose.)")
         if nar:
             r = habits.check(nar)
             if r['sent_flag']: out['may'].append("Narration sentences are unusually even in length.")

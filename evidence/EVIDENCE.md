@@ -14,6 +14,7 @@ written before each run and failures are kept.
 | `--gate` on clean held-out plays | see G1 | RESULTS.md |
 | AI habits: antithesis flag (optional check) | recent chat models 15.6% flagged, people 5.5%: **fails** our 20% line | RESULTS_v0.3.md |
 | AI habits: even sentences / paragraphs | recent 33.4% / 44.4%, people 5.1% / 5.0% | RESULTS_v0.3.md |
+| AI habits: tease-then-reveal ("The real difference is trust.") | recent chat models 0.4% flagged, people 2.3%: **fails** our 20% line; a note only | RESULTS_v0.5_reveal.md |
 | Fixing lines with its help | helps a writer without the lines; loses to one with them | ../docs/FIX_LOOP_PROCEDURE.md |
 | Story record: 40 planted contradictions in a test story | 40 caught, 0 false | RESULTS_v0.4.md |
 | End of story: 10 pay-offs removed | 10 listed | RESULTS_v0.4.md |

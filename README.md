@@ -2,7 +2,7 @@
 
 <p align="center">A voice checker for game writers and the AI helpers they write with.<br>Point it at your script and it shows where a character's lines drift into someone else's voice, and why.</p>
 
-<p align="center"><img src="https://img.shields.io/badge/version-0.4.0--dev-b392f0" alt="Version 0.4.0 in development"> <img src="https://img.shields.io/badge/tests-76%20passing-b392f0" alt="76 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
+<p align="center"><img src="https://img.shields.io/badge/version-0.4.0--dev-b392f0" alt="Version 0.4.0 in development"> <img src="https://img.shields.io/badge/tests-83%20passing-b392f0" alt="83 tests passing"> <img src="https://img.shields.io/badge/python-3.8%2B-3776ab" alt="Python 3.8 or newer"> <img src="https://img.shields.io/badge/outside%20code-none-8b949e" alt="No outside code"> <img src="https://img.shields.io/badge/internet-not%20needed-8b949e" alt="No internet needed"> <img src="https://img.shields.io/badge/licence-MIT-8b949e" alt="MIT licence"></p>
 
 <p align="center"><a href="#start-in-one-line">Start</a> · <a href="#what-it-finds">What it finds</a> · <a href="#proof">Proof</a> · <a href="#limits">Limits</a> · <a href="docs/GUIDE.md">Guide</a> · <a href="ROADMAP.md">Roadmap</a></p>
 
@@ -83,6 +83,7 @@ its file are listed in [evidence/EVIDENCE.md](evidence/EVIDENCE.md).
 | That drift running for three blocks in a row | **26.6%** flagged: **fails** our 50% line |
 | AI habits: antithesis flag, recent chat-model texts (10,775 texts) | **15.6%** flagged, people 5.5%: **fails** our 20% line |
 | AI habits: even sentence lengths, same texts | **33.4%** flagged, people 5.1% |
+| AI habits: tease-then-reveal ("The real difference is trust."), same texts | **0.4%** flagged, people 2.3%: **fails**, so a note to the writer only |
 
 **Fixing lines with its help** (AI readers only): rewriting to please the score made lines worse. Its notes helped a
 writer who did not have the character's lines, but lost to a writer who simply had them. So give your writer, human or

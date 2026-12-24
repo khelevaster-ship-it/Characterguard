@@ -91,3 +91,51 @@ class Mention(unittest.TestCase):
         self.assertEqual(len(habits.find(said)), 1)
 
 if __name__ == '__main__': unittest.main()
+
+
+class Reveal(unittest.TestCase):
+    """Tease-then-reveal (v0.5). It missed its pass line (evidence/RESULTS_v0.5_reveal.md), so it is a note only."""
+    CATCH = ["What really gave them away was rhythm.", "The real difference is trust.",
+             "The hardest part wasn't the code.", "The catch? It costs money."]
+    LEAVE = ["What is the url", "What are we doing with this?", "tell me what you think is best", "Rhythm gave it away."]
+    def test_catches_each_example(self):                           # V077: the owner's four examples, short reveals
+        for s in self.CATCH:
+            hits = habits.find_reveals(s)
+            self.assertEqual(len(hits), 1, s); self.assertTrue(hits[0]['short'], s)
+        self.assertEqual(habits.find_reveals("The catch? It costs money.")[0]['sentence'], "The catch? It costs money.")
+    def test_leaves_questions_and_plain_lines_alone(self):          # V078: real questions, mid-sentence "what", plain version
+        for s in self.LEAVE + ["What a difference there is between you!", "What time is it?"]:
+            self.assertEqual(habits.find_reveals(s), [], s)
+    def test_human_shape_is_long_and_never_a_flag(self):            # V079: one hit alone never means AI
+        s = "What we give up is tunnels and water flowing through them."
+        hits = habits.find_reveals(s)
+        self.assertEqual(len(hits), 1); self.assertFalse(hits[0]['short'])
+        body = plain_speech(12)
+        r, plain = habits.check(s + ' ' + body), habits.check("We give up tunnels and water flowing through them. " + body)
+        self.assertTrue(r['reveal_note']); self.assertFalse(plain['reveal_note'])
+        for k in ('antithesis_flag', 'para_flag', 'sent_flag'): self.assertEqual(r[k], plain[k], k)
+    def test_quotes_and_advises_without_rewriting(self):            # V080: exact sentence, plain advice, exit code unchanged
+        from characterguard.habits import main
+        p = os.path.join(HERE, '_reveal.txt')
+        open(p, 'w', encoding='utf-8').write("The real difference is trust. Bring the goats in.")
+        self.addCleanup(os.remove, p)
+        buf = io.StringIO()
+        with redirect_stdout(buf): code = main([p])
+        out = buf.getvalue()
+        self.assertIn('"The real difference is trust."', out)
+        self.assertIn("This holds back the point and then reveals it. Say the point first.", out)
+        self.assertEqual(code, 0)
+    def test_one_character_alone_but_the_whole_cast_noted(self):    # V081: per character; the cast-wide note
+        tease = ' '.join(f"What really mattered was the {w}. The real problem is the {w}." for w in
+                         ['rain', 'goats', 'fence', 'path', 'roof', 'well'])
+        one = [('Preacher', tease + ' ' + plain_speech(10), 'row 1'), ('Ann', plain_speech(12), 'row 2'),
+               ('Bo', plain_speech(12), 'row 3'), ('Cy', plain_speech(12), 'row 4')]
+        self.assertEqual(habits.reveal_cast_note(habits.by_character(one)), [])
+        allc = [(w, tease + ' ' + plain_speech(10), f'row {i}') for i, w in enumerate(['Ann', 'Bo', 'Cy', 'Di'])]
+        note = '\n'.join(habits.reveal_cast_note(habits.by_character(allc)))
+        self.assertIn('4 of 4 characters do it', note); self.assertIn('Say the point first', note)
+        self.assertIn('never counts toward calling something AI', note)
+    def test_play_by_people_has_no_cast_note(self):                 # V082 (R3): Sheridan, 1777
+        res = habits.by_character(read_script(EX, None, None))
+        self.assertEqual(habits.reveal_cast_note(res), [])
+        self.assertLessEqual(sum(c['reveal_note'] for c in res.values()), 1)

@@ -3,7 +3,8 @@
 Finds two habits that writing AIs lean on and that matching a character's word choice does not remove:
   1. antithesis: a negated statement corrected straight away ("it's not X, it's Y", "doesn't X, it just Y",
      "not only X but Y", "isn't about X. It's about Y.", "less X, more Y", "X, not Y.");
-  2. evenness: paragraphs (and sentences) of nearly the same length.
+  2. evenness: paragraphs (and sentences) of nearly the same length;
+  3. a note only (it failed its test): tease-then-reveal, "What really gave them away was rhythm." (find_reveals).
 People use both too. A flag means "leans on the habit more than 95% of the human texts we measured", never "an AI wrote
 this". Not an AI detector. Flag lines and results: evidence/PASSLINES_v0.3.md and evidence/RESULTS_v0.3.md.
 
@@ -84,7 +85,7 @@ REV_EMPH = (r"(?:real|only|biggest|hardest|easiest|key|true|best|worst|secret|tr
         r"interesting|funny|strange|weird|surprising|scary|ironic|tricky|actual|bottom|deeper|bigger|telling)")
 REV_NOUN = r"(?:difference|answer|truth|reason|secret|trick|catch|kicker|twist|lesson|takeaway|giveaway|tell|clue|culprit|surprise|irony)"
 REV_LEAD = r"^[\"'“‘]?(?:and\s+|but\s+|so\s+)?"
-REV_WHAT = re.compile(REV_LEAD + rf"what\s+(?!if\b|about\b|the\s+hell\b|the\s+heck\b|on\s+earth\b)(?:\w+{_A}?\w*\s+){{1,8}}?{REV_COP}\s+(?P<tail>[^?]+?)[.!…]*[\"'”’]?$", re.I)
+REV_WHAT = re.compile(REV_LEAD + rf"what\s+(?!if\b|about\b|an?\s|the\s+hell\b|the\s+heck\b|on\s+earth\b)(?:\w+{_A}?\w*\s+){{1,8}}?{REV_COP}\s+(?P<tail>[^?]+?)[.!…]*[\"'”’]?$", re.I)
 REV_THE = re.compile(REV_LEAD + rf"(?:the|my|our|your|his|her|their)\s+(?:(?:{REV_EMPH})\s+(?:\w+\s+){{0,2}}?|(?:\w+\s+){{0,2}}?{REV_NOUN}\s+(?:here\s+|now\s+|though\s+)?)"
                  rf"{REV_COP}\s+(?P<tail>[^?]+?)[.!…]*[\"'”’]?$", re.I)
 REV_Q = re.compile(REV_LEAD + rf"(?:the|my|our|your|and\s+the|but\s+the)?\s*(?:\w+\s+){{0,2}}?(?:{REV_NOUN}|result|verdict|outcome|answer)\?[\"'”’]?$", re.I)
@@ -122,7 +123,8 @@ def paragraphs(text):
     return [p for p in re.split(r"\n\s*\n", text) if words(p) >= 5]
 
 def check(text):
-    """Counts and flags for one text. Keys: words, hits, rate, antithesis_flag, para_spread, para_flag, sent_spread, sent_flag."""
+    """Counts and flags for one text. Keys: words, hits, rate, antithesis_flag, para_spread, para_flag, sent_spread, sent_flag,
+    reveals, reveal_rate, reveal_note (the reveal note never counts as a flag)."""
     n, hits = words(text), find(text)
     r = {'words': n, 'hits': hits, 'rate': round(1000 * len(hits) / n, 2) if n else 0.0}
     r['antithesis_flag'] = n >= MIN_WORDS and r['rate'] > ANTITHESIS_RATE
@@ -132,6 +134,10 @@ def check(text):
     ss = [words(s) for s in sentences(text)]
     r['sent_spread'] = round(spread(ss), 3) if len(ss) >= 5 else None
     r['sent_flag'] = bool(SENT_EVEN and r['sent_spread'] is not None and r['sent_spread'] < SENT_EVEN)
+    rv = find_reveals(text)
+    r['reveals'] = rv
+    r['reveal_rate'] = round(1000 * len(rv) / n, 2) if n else 0.0
+    r['reveal_note'] = n >= MIN_WORDS and r['reveal_rate'] > REVEAL_RATE   # a note only: never part of a flag
     return r
 
 def unlike_own(new_text, own_text):
@@ -144,11 +150,12 @@ def unlike_own(new_text, own_text):
 def by_character(rows, skip=()):
     """For --ai-habits on a script: rows are (speaker, line, place). Per character: words, rate, flag, up to 3 hits with
     their place. Characters in `skip` are left out."""
-    texts, where = {}, {}
+    texts, where, rwhere = {}, {}, {}
     for who, line, place in rows:
         if who in skip: continue
         texts.setdefault(who, []).append(line)
         for h in find(line): where.setdefault(who, []).append(dict(h, place=place))
+        for h in find_reveals(line): rwhere.setdefault(who, []).append(dict(h, place=place))
     out = {}
     for who, lines in texts.items():
         n = sum(words(l) for l in lines)
@@ -156,7 +163,26 @@ def by_character(rows, skip=()):
         out[who] = {'words': n, 'hits': len(hits), 'rate': round(1000 * len(hits) / n, 2) if n else 0.0,
                     'checked': n >= MIN_WORDS, 'examples': hits[:3]}
         out[who]['flag'] = out[who]['checked'] and out[who]['rate'] > ANTITHESIS_RATE
+        rv = rwhere.get(who, [])
+        out[who]['reveals'] = len(rv)
+        out[who]['reveal_rate'] = round(1000 * len(rv) / n, 2) if n else 0.0
+        out[who]['reveal_examples'] = rv[:3]
+        out[who]['reveal_note'] = out[who]['checked'] and out[who]['reveal_rate'] > REVEAL_RATE
     return out
+
+def reveal_cast_note(res):
+    """The cast-wide tease-then-reveal note: shown only when at least 2 checked characters, and at least half of them, use it.
+    One character who talks this way is left alone (it may be on purpose)."""
+    checked = {w: c for w, c in res.items() if c['checked']}
+    using = [w for w, c in checked.items() if c.get('reveal_note')]
+    if len(using) < 2 or len(using) * 2 < len(checked): return []
+    out = [f"**Tease-then-reveal: {len(using)} of {len(checked)} characters do it.** (\"What really gave them away was rhythm.\", "
+           f"\"The real difference is trust.\") When most of a cast holds back the point and then reveals it, it is usually the "
+           f"writer's habit, not the characters'. {REVEAL_ADVICE} A note only: this check missed its pass line, so it never "
+           f"counts toward calling something AI."]
+    for w in using:
+        out += [f"- {w}, {h['place']}: \"{h['sentence']}\"" for h in res[w]['reveal_examples'][:2]]
+    return out + [""]
 
 def report_md(res):
     """The --ai-habits section of the voice report."""
@@ -173,6 +199,7 @@ def report_md(res):
     if len(flagged) >= 2 and len(flagged) * 2 >= len(checked):
         out.append(f"**{len(flagged)} of {len(checked)} characters share this habit.** When most of a cast shares one habit "
                    f"it is usually the writer's (or the writing AI's), not the characters'.")
+    out += reveal_cast_note(res)
     for w in flagged:
         c = checked[w]
         out.append(f"### {w}: {c['hits']} in {c['words']:,} words ({c['rate']:g} per 1,000)")
@@ -197,6 +224,9 @@ def main(argv=None):
     elif r['antithesis_flag']: print("  Leans on antithesis more than 95% of the human texts measured. Try saying the second half plainly.")
     if r['para_flag']: print(f"  Paragraphs are unusually even in length (spread {r['para_spread']}, flag line {PARA_EVEN}).")
     if r['sent_flag']: print(f"  Sentences are unusually even in length (spread {r['sent_spread']}, flag line {SENT_EVEN}).")
+    for x in r['reveals']:
+        print(f"  - Tease-then-reveal: \"{x['sentence']}\" {REVEAL_ADVICE}")
+    if r['reveals']: print("    (A note only. People write this way too, and this check missed its pass line, so it never counts as a flag.)")
     print("  A style note, not an AI detector. People use these habits too.")
     return 1 if (r['antithesis_flag'] or r['para_flag'] or r['sent_flag']) else 0
 
