@@ -71,3 +71,21 @@ nothing to reduce there and the main question can't be answered on them. Added, 
 Claude models, **claude-haiku-4-5 and claude-sonnet-4-6**, with the same situations, prompts, counting and lines. They stand
 as the "Claude" kind for the main comparison. The addition was made because of what the first count showed, so a pass on these two needs a
 repeat on new situations before it is claimed.
+
+## Addition 2 (25 Dec 2026 UTC, before any story below was written): which part of the kit makes prose choppy?
+An outside review asked whether the kit swaps AI habits for a habit of its own. **The frozen count of very short sentences was unfair both
+ways:** it counted speech tags left behind when dialogue is cut out ("he said."), and our scenes hold twice as much dialogue as the people's
+stories. `short_sentences.py` leaves tags out. This fairer count was made after seeing the pilot, so it explains; it can't pass or fail anything,
+and the frozen count and its harm line stay as they were. By it people write 15.6% (17.7% in stories with as much dialogue as ours), and
+the kit 27.3% and 25.9% on the two older Claude models (lookalike 20.4% and 18.3%, plain 16.6% and 18.2%). On the two newest models the kit adds nothing clear.
+- **Test:** the same 28 situations, two writings, the same filled voice cards, on the two older models, with one part taken out:
+  the whole craft card; the voice cards; rule 7 (vary lengths); rule 12 (let the viewpoint character think); the cutting rules (4, 8, 9, 10, 11, 13).
+- **A part is named as a cause** if taking it out lowers the share by at least 3.6 points (half of the kit's 7.3 over the lookalike), averaged
+  over both models, with Holm's correction over the five holding at 0.05. If none does, the answer is "no single part".
+- This only finds a cause. The kit is not changed here. Any fix is tested later on new situations, against the present kit, and must not lose
+  the AI readers' preference.
+
+## Addition 3 (same time): two questions, kept apart
+"Does the kit reduce habits it was never told about?" and "Do people prefer what it writes?" are separate questions. The first plan let human readers in
+only if the first passed; that was wrong, since a kit can fail one and pass the other. The human pilot now runs whatever the first answer is. Its own lines
+are committed before its page is shared. Everything decided above for the first question stays.
