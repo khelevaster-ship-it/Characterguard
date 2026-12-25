@@ -63,3 +63,20 @@ about the same length. It says nothing yet about people.
 
 On the cut openings made for the people pilot (claude-sonnet-5-6, first writing, about 410 words) the same reader chose the kit 89% (81 to 97) for keep
 reading, 79% (65 to 92) for natural and 66% (49 to 83) for speakers, so cutting the scenes does not lose the preference.
+
+## Which part of the kit makes prose choppy? (addition 2; 560 stories, none left out)
+Very short sentences without speech tags, on the two older Claude models. Last column: how far the share falls when that part is taken out.
+
+| Version | haiku-4-5 | sonnet-4-6 | falls by, both averaged (95% range), p |
+|---|---|---|---|
+| kit | 27.3% | 25.9% | |
+| without the craft card | 22.7% | 23.8% | 3.3 (1.3 to 5.3), 0.002 |
+| without rule 7 (vary lengths) | 25.0% | 23.1% | 2.5 (0.8 to 4.2), 0.007 |
+| without the voice cards | 23.0% | 25.7% | 2.2 (0.3 to 4.1), 0.02 |
+| without the cutting rules | 24.3% | 26.9% | 1.0 (-0.7 to 2.6), 0.23 |
+| without rule 12 (let the character think) | 27.5% | 28.7% | -1.5 (-3.5 to 0.5), 0.13 |
+
+**By the line set in advance (3.6 points): no single part is the cause.** The craft card and rule 7 do hold after Holm's correction, but each explains
+less than half of the kit's 7.3 points. Either half of the kit alone still leaves prose choppier than plain (16.6% and 18.2%), so cutting one rule won't
+cure it. The kit is unchanged. No fix is proposed until the small models are counted, because the newest Claude models don't show the problem and
+a fix that suits one kind of model could hurt another.
