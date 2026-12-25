@@ -34,8 +34,11 @@ The average is over the 0.25 line with its range above zero. It is **not a clean
 - One of the two models shows nothing clear by itself, and the small models are still to come.
 
 ## Side effects of the kit (against the lookalike)
-- **Choppier prose.** Sentences of four words or fewer: 33% against 27% (haiku-4-5) and 33% against 29% (sonnet-4-6); people 15%. Both hold after
-  correction. Under the harm line (a rise of half), but every version is already about twice people's level and the kit adds to it.
+- **Choppier prose, on the older two models.** By the frozen count, sentences of four words or fewer are 33% against 27% (haiku-4-5) and 33% against
+  29% (sonnet-4-6); both hold after correction, both under the harm line (a rise of half). **That count was unfair:** it took in speech tags ("he said.") and set our
+  half-dialogue scenes beside people's stories with half as much talk. Without tags (`short_sentences.py`): kit 27.3% and 25.9%, lookalike 20.4% and
+  18.3%, plain 16.6% and 18.2%, people 17.7% in stories with as much dialogue. So these models start at people's level and the kit pushes them to about 1.5
+  times it, 7.3 points over the lookalike (5.5 to 9.0). On the newest two there is no clear rise (15.7% against 15.6%; 19.5% against 18.7%).
 - **More thought in the narration** (words like "wondered", "knew"): higher in all four models, 7.0 against 4.1 in sonnet-4-6; people 5.2. The kit asks for
   this (rule 12), so it is not an unseen habit. The harm line on lost thought is not crossed.
 - **Shorter stories** in three of four models, by 58 to 151 words, and less dialogue in three of four.
@@ -57,3 +60,6 @@ Kit chosen over the lookalike, 95% range by situation:
 
 A Claude reader judging Claude stories may simply share their taste. The preference is not explained by length: it holds among pairs of
 about the same length. It says nothing yet about people.
+
+On the cut openings made for the people pilot (claude-sonnet-5-6, first writing, about 410 words) the same reader chose the kit 89% (81 to 97) for keep
+reading, 79% (65 to 92) for natural and 66% (49 to 83) for speakers, so cutting the scenes does not lose the preference.
