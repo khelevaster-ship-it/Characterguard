@@ -79,3 +79,8 @@ probably fail too, at about half its mark. They stay as they are.
 **How the ten stories are picked.** For story *i* (1 to 10) take the SHA-256 of "story *i*" as a number. Its remainder by 1,000, plus 1001, is the seed. Odd stories have agreements on, even ones off. The start is a
 day in years 5 to 45, from the same number divided by 1,000. The person is drawn, by the next digits, from everyone aged 14 or over in the village that day. The story is what that person took part in over the
 next three years, with what directly caused it, at most 15 lines, the weightiest kept. Fewer than 6 lines: the next person in the same draw. No story is dropped for being dull.
+
+**A change to how the ten stories are picked (26 Dec 2026, made on practice worlds, before any counted world was opened for a story).** Trying the rule above on twelve practice worlds showed three gaps, so:
+an agreement and what came of it are one line, and so is everybody who sat with the same person for the same trouble. The person is drawn from everyone aged 18 or over, not 14. If nobody in the village has
+six lines in those three years, the one with the most is used, and the story stays short. The writer's SHA-256 is `190655d58c1a477c1ba07e276f11781de3b5ed45d60d44b920ea01700dce18f9`. The lines are put together by fixed code from the record, with made-up names. No AI
+writes, picks or orders them.
