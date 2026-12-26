@@ -82,6 +82,70 @@ class Record(Copy):
         self.assertEqual(sorted(x['kind'] for x in probs if x['must']), ['knowledge', 'object'])
         self.assertTrue(slice_)
 
+class RecordAsWritersWriteIt(Copy):
+    """Fixes from trial T1 (4 Dec): the record lines a real writer produced, read as meant."""
+    def probs(self):
+        _, p = record.replay(Story(self.f)); return p
+    def test_note_after_dashes_on_has_line(self):                  # V068
+        self.rec_add('004', 'has: BEN holds SPADE -- leaning by the door')
+        st, p = record.replay(Story(self.f))
+        self.assertNotIn('format', [x['kind'] for x in p]); self.assertEqual(st.holder.get('SPADE'), 'BEN')
+    def test_first_appearance_is_a_record_gap_not_a_conflict(self): # V069
+        self.rec_add('004', 'has: BEN drops PAIL')
+        p = self.probs()
+        self.assertTrue(any('PAIL first appears' in x['text'] and not x['must'] for x in p))
+        self.assertEqual([x for x in p if x['must']], [])
+        self.rec_add('005', 'has: COLE takes PAIL from ANNA')    # after that, a wrong hand-over is still a conflict
+        self.assertIn('object', [x['kind'] for x in self.probs() if x['must']])
+    def test_knows_line_with_several_names(self):                  # V070
+        self.rec_add('004', 'knows: TAM, COLE F4 -- Anna told them')
+        self.rec_add('005', 'shows: COLE F4')
+        self.assertEqual([x for x in self.probs() if x['kind'] == 'knowledge'], [])
+    def test_a_claim_can_be_heard(self):                           # V071
+        self.rec_add('004', 'claims: BEN F77 (unknown) -- says the mill wheel was cracked')
+        self.rec_add('005', 'knows: COLE F77 -- heard Ben say it')
+        self.assertNotIn('unknown fact', [x['kind'] for x in self.probs()])
+
+class BriefNone(Copy):
+    def test_none_means_no_objects(self):                           # V074: Hesk story, 4 Dec
+        from characterguard.story import read_brief
+        self.assertEqual(read_brief("Uses objects: none\nUses facts:\n")['objects'], [])
+        self.assertEqual(read_brief("Uses objects: KEY, none\n")['objects'], ['KEY'])
+
+class ActionBeats(Copy):
+    def test_beat_heavy_narration_is_noted(self):                   # V075: owner's reader, 4 Dec
+        beats = ' '.join(f"NARRATION: Anna walks to the door. She opens it. He sits down. Ben looks at the fire." for _ in range(4))
+        calm = ' '.join("NARRATION: The kettle was old. Rain came in under the door. Anna thought of the mill, and of the letter, and of whether it was still in the drawer." for _ in range(4))
+        for text, want in ((beats, True), (calm, False)):
+            self.write('scenes/001.scene.txt', text.replace(' NARRATION:', '\nNARRATION:') + "\nANNA: Up.\nBEN: No.\n")
+            notes = storykit.check_scene(Story(self.f), '001')['may']
+            self.assertEqual(any(x.startswith('Narration: ') and 'start with a character' in x for x in notes), want, notes)
+
+class Reveal(Copy):
+    def test_tease_then_reveal_is_a_note(self):                     # V083: owner, 24 Dec; a note, never must or may
+        self.write('scenes/001.scene.txt', "NARRATION: What really gave them away was the rain.\nANNA: The real problem is Ben.\nBEN: Rhythm gave it away.\n")
+        r = storykit.check_scene(Story(self.f), '001')
+        got = [x for x in r['info'] if 'Say the point first' in x]
+        self.assertEqual(len(got), 2, r['info'])
+        self.assertTrue(any('narration' in x for x in got)); self.assertTrue(any('ANNA' in x for x in got))
+        self.assertFalse(any('Say the point first' in x for x in r['must'] + r['may']))
+
+class Devices(Copy):
+    def test_repeated_devices_reach_the_report(self):              # V076: owner's reader, 4 Dec
+        heavy = ("Let him rest. Let him have it. She looked and knew. Then she could, all at once. " * 3 + "The rain came. ") * 1
+        self.assertTrue(storykit.devices(heavy * 60)['flag'])
+        plain = "The rain came down on the mill roof and Ben carried the sacks in two at a time. " * 120
+        self.assertFalse(storykit.devices(plain)['flag'])
+        self.write('scenes/001.scene.txt', ''.join(f"NARRATION: {s}\n" for s in (heavy * 30).split('. ') if s))
+        self.assertIn('## Repeated devices', storykit.report(Story(self.f)))
+
+class NoCard(Copy):
+    def test_speaker_without_a_card_is_named(self):                # V072: trial T1, half a cast went unnoticed
+        self.assertFalse(any('has no card' in x for x in storykit.check_scene(Story(self.f), '001')['may']))
+        os.remove(os.path.join(self.f, 'cast', 'BEN.md'))
+        r = storykit.check_scene(Story(self.f), '001')
+        self.assertTrue(any(x.startswith('BEN speaks here but has no card') for x in r['may']), r['may'])
+
 class EndPass(Copy):
     def test_unpaid_unused_vanished(self):                         # V053
         p = os.path.join(self.f, 'record.txt'); t = open(p, encoding='utf-8').read()
@@ -131,7 +195,7 @@ class Phrases(Copy):
         self.assertIn('Eric W. Tramel', doc); self.assertIn('slop-guard', doc)
 
 class Critic(Copy):
-    GOOD = "Scene 004 critic notes\n" + ''.join(f"{i}. fine\n" for i in range(1, 16)) + "Spots to look at (at most five): none\n"
+    GOOD = "Scene 004 critic notes\n" + ''.join(f"{i}. fine\n" for i in range(1, 17)) + "Spots to look at (at most five): none\n"
     def test_good_notes_pass(self):                                # V062
         self.write('notes/004.critic.md', self.GOOD)
         self.assertEqual(storykit.check_critic(Story(self.f), '004'), [])
@@ -141,6 +205,12 @@ class Critic(Copy):
                     self.GOOD.replace('none', '1, 2, 3, 4, 5, 6'), self.GOOD.replace('9. fine\n', '')):
             self.write('notes/004.critic.md', bad)
             self.assertTrue(storykit.check_critic(Story(self.f), '004'), bad[-80:])
+    def test_revised_away_quote_needs_the_log(self):               # V073: Hesk story, 4 Dec
+        self.write('notes/004.critic.md', self.GOOD.replace('3. fine', '3. "The ship is sinking." -- says the plot'))
+        self.write('notes/004.log.md', "Round 1\n- 3: cut.\n")
+        self.assertTrue(storykit.check_critic(Story(self.f), '004'))          # the log doesn't quote it: still a fake
+        self.write('notes/004.log.md', "Round 1\n- 3: Before: \"The ship is sinking.\" After: cut.\n")
+        self.assertEqual(storykit.check_critic(Story(self.f), '004'), [])
     def test_one_round_only(self):                                 # V064
         self.write('notes/004.log.md', "Round 1\n- changed x\n")
         self.assertEqual(storykit.check_log(Story(self.f), '004'), [])

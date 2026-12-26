@@ -119,9 +119,10 @@ def replay(story, upto=None, travel=None):
                     out.append(_p(sc, 'format', f"knows line not read: '{data}' (write: knows: BEN F9 -- how)", n, must=False)); continue
                 if f not in st.fact_text:
                     out.append(_p(sc, 'unknown fact', f"{p} learns {f}, but {f} isn't a fact yet", n, must=False))
-                if p in st.unaware.get(f, set()) and kind == 'knows':
-                    st.unaware[f].discard(p)          # learning it now is the point of marking them unaware
-                (st.knows if kind == 'knows' else st.partly).setdefault(p, set()).add(f)
+                for q in _names(p):                  # "knows: RUNA, PELL F12" names several people (trial T1)
+                    if q in st.unaware.get(f, set()) and kind == 'knows':
+                        st.unaware[f].discard(q)      # learning it now is the point of marking them unaware
+                    (st.knows if kind == 'knows' else st.partly).setdefault(q, set()).add(f)
             elif kind == 'unaware':
                 p, f, _ = _who_fact(data)
                 if f and f in st.knows.get(p, set()):
@@ -133,13 +134,20 @@ def replay(story, upto=None, travel=None):
                     part = f in st.partly.get(p, set())
                     out.append(_p(sc, 'knowledge', f"{p} acts on {f} but " + ("only knows part of it" if part else "was never given it"), n, must=not part))
             elif kind == 'has':
+                data = re.sub(r"\s+--\s.*$", '', data)      # a note after " -- " is for people (trial T1: writers add them)
                 m = re.match(r"(.+?)\s+(holds|takes|finds|drops|gives|loses)\s+([A-Z][\w '\-]*?)(?:\s+(?:from|to)\s+(.+))?\s*$", data)
                 if not m:
                     out.append(_p(sc, 'format', f"has line not read: '{data}' (write: has: ANNA takes KEY from BEN)", n, must=False)); continue
                 p, verb, obj, other = norm_name(m.group(1)), m.group(2), norm_name(m.group(3)), m.group(4)
                 other = norm_name(other) if other else None
                 cur = st.holder.get(obj)
+                first = obj not in st.objects_seen
                 st.objects_seen.setdefault(obj, []).append(sc)
+                if first and cur is None and verb in ('takes', 'gives', 'drops', 'loses'):
+                    # The record never said who had it: a gap in the record, not in the story (trial T1).
+                    out.append(_p(sc, 'object', f"{obj} first appears here and the record never said who held it; add 'has: {p} holds {obj}' to the start block or before this line", n, must=False))
+                    st.holder[obj] = '(lost)' if verb in ('drops', 'loses', 'gives') else p
+                    continue
                 if verb == 'takes':
                     if other and cur != other:
                         out.append(_p(sc, 'object', f"{p} takes {obj} from {other}, but " + (f"{cur} holds it" if cur else "nobody holds it"), n))
@@ -168,7 +176,9 @@ def replay(story, upto=None, travel=None):
                 elif tag in st.paid: out.append(_p(sc, 'pay-off', f"{tag} is paid twice (first in scene {st.paid[tag]})", n, must=False))
                 else: st.paid[tag] = sc
             elif kind == 'claims':
-                pass                                   # a claim may be false: never a contradiction
+                # A claim may be false: never a contradiction. Its number can still be heard, so knows lines may name it.
+                p, f, rest = _who_fact(data)
+                if f and f not in st.fact_text: st.fact_text[f] = ('claim', rest)
         b['here'] = here
         if sc != 'start':
             out += _scene_vs_record(story, sc, here)
