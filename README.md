@@ -121,7 +121,7 @@ AI, the character's own lines first; the report quotes some. More: [docs/FIX_LOO
 
 ## Roadmap
 
-Plans for a local literary language model and for game-writing use are in [ROADMAP.md](ROADMAP.md). They are plans, not promises.
+CharacterGuard is meant to grow into a general-purpose generative narrative engine: characters, relationships, dialogue, storylines and quest chains created while a game is played, with the game's own world always having the last word. The steps, what each has shown so far, and how we will judge the end are in [ROADMAP.md](ROADMAP.md). They are plans, not promises.
 
 ## Licence
 
