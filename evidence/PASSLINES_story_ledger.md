@@ -84,3 +84,18 @@ next three years, with what directly caused it, at most 15 lines, the weightiest
 an agreement and what came of it are one line, and so is everybody who sat with the same person for the same trouble. The person is drawn from everyone aged 18 or over, not 14. If nobody in the village has
 six lines in those three years, the one with the most is used, and the story stays short. The writer's SHA-256 is `190655d58c1a477c1ba07e276f11781de3b5ed45d60d44b920ea01700dce18f9`. The lines are put together by fixed code from the record, with made-up names. No AI
 writes, picks or orders them.
+
+## Second freeze (26 Dec 2026): the first version was stopped before it was counted
+
+The ten stories were drawn from the first version while its long run was still going, and reading them showed two faults no mark had caught. The run was stopped after about 100 of the 1,000 worlds, nothing from
+it was counted, and those ten stories are kept. (The note above about how stories are picked was written before the draw. Its commit landed a few minutes after it, because the first attempt to commit was refused.)
+
+- **A father wouldn't feed one hungry child because another of his was hungry**, so both went without. Now, when someone is asked to feed their own child, another hungry child of theirs isn't a reason to refuse.
+- **People asked the same person dozens of times after being told no.** Part of this was in the ledger: a full mind dropped "she told me no" to make room for heavier news about other people. Now what happened to
+  you outweighs news by 30 points when a full mind has to drop something. And nobody asks a person who has told them no twice within a year. In the stories, the same refusal repeated is one line with a count.
+
+**No mark is changed.** Because ten of the worlds from 1001 to 2000 have been read, everything is now counted on seeds **2001 to 3000**, the paired runs on the first 400 of those with an agreement, the open-door
+runs on the first 200, and the ten stories are drawn again from "second story 1" to "second story 10" with 2001 as the first seed. The ledger's code is the commit that adds this section. The link, the checker, the paired-run scripts and the story writer together have the SHA-256 `3e172d81a9702dd5b2ab855b513cc49a04caab1671eccbcb6ec57d5ff42f21e6`.
+
+**What I now expect to fail, from 16 practice worlds:** P3's first half (92% of people who go short get an agreement at some point in their lives, and the mark is 90%), P4 (84% of agreements are kept to their
+end) and P5. The mended rule makes P3 and P4 worse, not better. They stay as they are.

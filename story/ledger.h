@@ -169,6 +169,7 @@ namespace story
 	struct Tuning
 	{
 		std::int32_t KnowsMost = 64;           // the most one party keeps in mind; the lightest and oldest go first
+		std::int32_t WeightOwn = 30;           // how much more a thing weighs to somebody who took part in it, when a full mind has to drop one
 		std::int32_t WeightSaidNo = 25, WeightAgreed = 50, WeightEnded = 45, WeightBroke = 65;
 		std::int32_t PartiesMost = 8, DutiesMost = 8, EndingsMost = 8, CausesMost = 8;
 	};

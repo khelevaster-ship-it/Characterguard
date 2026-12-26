@@ -246,11 +246,12 @@ namespace story
 		if (Raw) { Raw->Line("K " + Str(K.Time) + " " + Str(Who) + " " + Str(K.Event) + " " + (K.By == How::TookPart ? "part" : (K.By == How::Saw ? "saw" : "told")) + " " + Str(K.From)); }
 		if (Mind.size() > Z(T.KnowsMost))
 		{
-			// (the lightest goes, then the oldest; never what a standing agreement of theirs rests on)
+			// (the lightest goes, then the oldest, and what happened to them outweighs news; never what a standing agreement of theirs rests on)
+			const auto Heavy = [this](const Known& X) { return X.Weight + (X.By == How::TookPart ? T.WeightOwn : 0); };
 			std::size_t Go = Mind.size();
 			for (std::size_t I = 0; I < Mind.size(); ++I)
 			{
-				if ((Go == Mind.size() || Mind[I].Weight < Mind[Go].Weight) && !RestsOn(Mind[I].Event)) { Go = I; }
+				if ((Go == Mind.size() || Heavy(Mind[I]) < Heavy(Mind[Go])) && !RestsOn(Mind[I].Event)) { Go = I; }
 			}
 			if (Go < Mind.size())
 			{

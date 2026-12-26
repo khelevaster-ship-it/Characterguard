@@ -175,6 +175,17 @@ namespace
 		M.T.KnowsMost = 3;
 		for (std::int32_t I = 0; I < 5; ++I) { M.Happened(At(M, "day", I, { Man(1) }, {}, I == 1 ? 90 : 10)); }
 		Is(M.AllKnown(Man(1)).size() == 3 && M.Knows(Man(1), 1) && !M.Knows(Man(1), 0), "a full mind lets the lightest and oldest go");
+
+		Ledger O;
+		O.CanKnow(Sailor);
+		O.T.KnowsMost = 3;
+		const std::int32_t Mine = O.Happened(At(O, "told_no", 1, { Man(2), Man(1) }, {}, 25));
+		for (std::int32_t I = 0; I < 6; ++I)
+		{
+			const std::int32_t News = O.Happened(At(O, "day", 2 + I, { Man(3) }, {}, 40));
+			O.Saw(Man(1), News, 2 + I);
+		}
+		Is(O.Knows(Man(1), Mine), "and what happened to them outlasts news a little heavier than it");
 	}
 
 	void Saving()
