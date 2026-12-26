@@ -99,3 +99,17 @@ runs on the first 200, and the ten stories are drawn again from "second story 1"
 
 **What I now expect to fail, from 16 practice worlds:** P3's first half (92% of people who go short get an agreement at some point in their lives, and the mark is 90%), P4 (84% of agreements are kept to their
 end) and P5. The mended rule makes P3 and P4 worse, not better. They stay as they are.
+
+## Third freeze (26 Dec 2026): the second mend didn't work, and now a check watches it
+
+The note above says nobody asks a person who has told them no twice within a year. That was wrong. In the second set of ten stories, one woman asked the same neighbour 34 times in three years: a very busy mind still
+lost the refusals. That count was stopped in its first minutes, and nothing from it was counted.
+
+- A person now keeps being told no as their own memory for a year, apart from news.
+- The separate checker now tests what the rule says of itself: never the same request twice within 30 days, never a third time in a year after two refusals, and never "another child of mine is hungry" as a reason
+  not to feed your own. It finds both faults in the earlier versions (2,048 third requests in one practice world) and none in 26 practice worlds of this one.
+
+**No mark is changed.** Everything is counted on seeds **3001 to 4000**. The ten stories are "third story 1" to "third story 10", with 3001 as the first seed. The first two sets are kept, faults and all. The ledger's
+code is the same as at the second freeze. The link, checker, paired-run scripts and story writer together have the SHA-256 `6b537c47197fd082269f498cd82b1a2a0e557ebb6481a2bae70d6e3d737132da`.
+
+**What I now expect to fail:** P3's first half (96% of people who go short get an agreement at some point, and the mark is 90%), P4 (82% kept) and P5.
