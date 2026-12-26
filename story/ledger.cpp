@@ -182,10 +182,19 @@ namespace story
 	{
 		static const char* const Names[OwnCount] = { "asked", "said_no", "agreed", "ended", "broke_word", "party_gone" };
 		for (const char* N : Names) { W.Of(N); }
+		OwnWords();
+	}
+	void Ledger::OwnWords()
+	{
 		NoShape = W.Of("bad_shape");
 		NoCause = W.Of("bad_cause");
 		NoOne = W.Of("someone_not_here");
 		OverAlready = W.Of("over_already");
+		NWanted = W.Of("wanted");
+		NWantEnded = W.Of("want_ended");
+		NWantAlready = W.Of("wants_it_already");
+		NWanterGone = W.Of("they_were_gone");
+		NTooLate = W.Of("too_late");
 	}
 
 	const Event* Ledger::Find(std::int32_t Id) const
@@ -247,7 +256,7 @@ namespace story
 		if (Mind.size() > Z(T.KnowsMost))
 		{
 			// (the lightest goes, then the oldest, and what happened to them outweighs news; never what a standing agreement of theirs rests on)
-			const auto Heavy = [this](const Known& X) { return X.Weight + (X.By == How::TookPart ? T.WeightOwn : 0); };
+			const auto Heavy = [this](const Known& X) { return X.Weight + (X.By == How::TookPart ? T.WeightOwn : (X.By == How::Told ? T.WeightTold : 0)); };
 			std::size_t Go = Mind.size();
 			for (std::size_t I = 0; I < Mind.size(); ++I)
 			{
@@ -332,7 +341,8 @@ namespace story
 	}
 	bool Ledger::RestsOn(std::int32_t Id) const
 	{
-		return std::any_of(Agreements.begin(), Agreements.end(), [&](const Agreement& A) { return A.MadeBy == Id; });
+		return std::any_of(Agreements.begin(), Agreements.end(), [&](const Agreement& A) { return A.MadeBy == Id; })
+			|| std::any_of(Wants.begin(), Wants.end(), [&](const Want& X) { return X.MadeBy == Id || std::find(X.Causes.begin(), X.Causes.end(), Id) != X.Causes.end(); });   // (nobody forgets why they want something while they still want it)
 	}
 
 	/** 0 when it could be an agreement at all, before the world is asked what it thinks of it. */
@@ -494,6 +504,26 @@ namespace story
 			const Party Place = B ? B->Place : Party();   // (where the word was met)
 			End(I, Time, Ended, Over->Meaning, Party(), Place, B ? std::vector<I32>{ Behind } : std::vector<I32>());
 		}
+		CheckWants(Time, Game);
+	}
+
+	void Ledger::CheckWants(std::int64_t Time, const Judge& Game)
+	{
+		for (std::size_t I = 0; I < Wants.size();)
+		{
+			const Want& X = Wants[I];
+			const bool bGone = !Game.IsHere(X.Who), bLate = X.About.IsSet() && !Game.IsHere(X.About);
+			const auto Over = std::find_if(X.Endings.begin(), X.Endings.end(), [&](const Ending& E) { return Game.Holds(E.When); });
+			if (!bGone && !bLate && Over == X.Endings.end())
+			{
+				++I;
+				continue;
+			}
+			const I32 Behind = bGone || bLate ? -1 : Game.EventBehind(Over->When);
+			const Event* B = Behind >= 0 ? Find(Behind) : nullptr;
+			const Party Place = B ? B->Place : Party();
+			EndWant(I, Time, Place, bGone ? NWanterGone : (bLate ? NTooLate : Over->Meaning), B ? std::vector<I32>{ Behind } : std::vector<I32>());
+		}
 	}
 
 	void Ledger::DidDuty(std::int32_t Id, std::size_t Duty, std::int64_t Amount)
@@ -520,6 +550,90 @@ namespace story
 		return End(static_cast<std::size_t>(A - Agreements.data()), Time, PartyGone, -1, Who, Party(), Cause >= 0 ? std::vector<I32>{ Cause } : std::vector<I32>());
 	}
 
+	// Wants ---------------------------------------------------------------------------------------------------------------------
+
+	const Want* Ledger::FindWant(std::int32_t Id) const
+	{
+		const auto At = std::lower_bound(Wants.begin(), Wants.end(), Id, [](const Want& X, I32 V) { return X.Id < V; });
+		return At != Wants.end() && At->Id == Id ? &*At : nullptr;
+	}
+	const Want* Ledger::WantOf(const Party& Who, std::int32_t Word, const Party& About) const
+	{
+		const auto At = std::find_if(Wants.begin(), Wants.end(), [&](const Want& X) { return X.Who == Who && X.Word == Word && X.About == About; });
+		return At != Wants.end() ? &*At : nullptr;
+	}
+
+	Answer Ledger::SayWant(const Want& P, Answer A)
+	{
+		Stream = Mixed(Mixed(Mixed(Mixed(Mixed(Stream, P.Id), P.Since), P.Who), P.About), W.Code(P.Word));
+		for (const Ending& E : P.Endings) { Stream = Mixed(Stream, E, W); }
+		Stream = Mixed(Mixed(Stream, static_cast<I32>(A.What)), W.Code(A.Reason));
+		if (Raw)
+		{
+			Raw->Line("Q " + Str(P.Id) + " " + Str(P.Since) + " " + W.Name(P.Source) + " " + W.Name(P.Word) + " " + Str(P.Who) + " " + Str(P.About) + " " + Str(P.Endings, W) + " " + Str(P.Causes) + " "
+				+ (A.What == Verdict::Agreed ? "wanted ." : (A.What == Verdict::SaidNo ? "does_not_want " : "not_possible ") + W.Name(A.Reason)) + " " + Str(NextEvent));
+		}
+		return A;
+	}
+
+	Answer Ledger::Intend(Want P, const Judge& Game)
+	{
+		P.Id = NextWant++;
+		std::vector<Party> Who = { P.Who };
+		if (P.About.IsSet() && P.About != P.Who) { Who.push_back(P.About); }
+		const bool bShape = P.Who.IsSet() && !P.Endings.empty() && P.Endings.size() <= Z(T.EndingsMost) && P.Causes.size() <= Z(T.CausesMost) && P.Since >= Last;
+		const bool bCauses = std::all_of(P.Causes.begin(), P.Causes.end(), [&](I32 C) { return CanCause(C, Who, P.Place, P.Since); });
+		Answer A;
+		A.Reason = !bShape ? NoShape : (!bCauses ? NoCause : (!Game.IsHere(P.Who) || (P.About.IsSet() && !Game.IsHere(P.About)) ? NoOne : (WantOf(P.Who, P.Word, P.About) ? NWantAlready : Game.WhyNotWant(P, *this))));
+		if (!A.Reason && std::any_of(P.Endings.begin(), P.Endings.end(), [&](const Ending& E) { return Game.Holds(E.When); })) { A.Reason = OverAlready; }
+		if (A.Reason) { return SayWant(P, A); }
+		A.Reason = Game.WontWant(P, *this);
+		A.What = A.Reason ? Verdict::SaidNo : Verdict::Agreed;
+		A.By = P.Who;
+		if (A.Reason) { return SayWant(P, A); }
+		A.Agreement = P.Id;
+		SayWant(P, A);
+		Event E;
+		E.Time = P.Since;
+		E.Word = NWanted;
+		E.Detail = P.Word;
+		E.Place = P.Place;
+		E.Who = Who;
+		E.Weight = T.WeightWanted;
+		E.Causes = P.Causes;
+		A.Event = P.MadeBy = Happened(E);
+		Wants.push_back(P);
+		return A;
+	}
+
+	std::int32_t Ledger::EndWant(std::size_t At, std::int64_t Time, const Party& Place, std::int32_t Meaning, const std::vector<std::int32_t>& Causes)
+	{
+		const Want X = Wants[At];
+		Wants.erase(Wants.begin() + static_cast<std::ptrdiff_t>(At));
+		Event E;
+		E.Time = Time;
+		E.Word = NWantEnded;
+		E.Detail = Meaning;
+		E.Place = Place;
+		E.Who = { X.Who };
+		if (X.About.IsSet() && X.About != X.Who) { E.Who.push_back(X.About); }
+		E.Weight = T.WeightWantEnded;
+		E.Causes = { X.MadeBy };
+		for (const I32 C : Causes)
+		{
+			if (C != X.MadeBy && E.Causes.size() < Z(T.CausesMost) && CanCause(C, E.Who, E.Place, E.Time)) { E.Causes.push_back(C); }
+		}
+		const I32 Id = Happened(E);
+		if (Raw) { Raw->Line("Y " + Str(X.Id) + " " + Str(Time) + " " + W.Name(Meaning) + " " + Str(Id)); }
+		return Id;
+	}
+
+	std::int32_t Ledger::GiveUp(std::int32_t Id, std::int64_t Time, const Party& Place, std::int32_t Meaning, const std::vector<std::int32_t>& Causes)
+	{
+		const Want* X = FindWant(Id);
+		return X ? EndWant(static_cast<std::size_t>(X - Wants.data()), Time, Place, Meaning, Causes) : -1;
+	}
+
 	// Keeping -------------------------------------------------------------------------------------------------------------------
 
 	std::int32_t Ledger::Fade(std::int64_t Time)
@@ -537,6 +651,7 @@ namespace story
 			}
 		}
 		for (const Agreement& A : Agreements) { Mark(A.MadeBy); }
+		for (const Want& X : Wants) { Mark(X.MadeBy); }
 		for (std::size_t I = Events.size(); I-- > 0;)
 		{
 			if (Keep[I]) { for (const I32 C : Events[I].Causes) { Mark(C); } }   // (causes are always earlier: one pass back reaches them all)
@@ -574,6 +689,7 @@ namespace story
 			H = Mixed(Mixed(Mixed(H, A.Id), A.Since), A.MadeBy);
 			for (const I64 D : A.Done) { H = Mixed(H, D); }
 		}
+		for (const Want& X : Wants) { H = Mixed(Mixed(Mixed(Mixed(Mixed(H, X.Id), X.Who), X.About), X.Since), X.MadeBy); }
 		return H;
 	}
 
@@ -596,6 +712,12 @@ namespace story
 		{
 			S += "A " + Str(A.Id) + " " + W.Name(A.Source) + " " + Str(A.Since) + " " + Str(A.MadeBy) + " " + Str(A.Parties) + " " + Str(A.Duties, W) + " " + Str(A.Endings, W) + " "
 				+ Str(A.Done) + " " + Str(A.Times) + "\n";
+		}
+		if (NextWant) { S += "M " + Str(NextWant) + "\n"; }   // (a ledger nobody has wanted anything in saves as it did before there were wants)
+		for (const Want& X : Wants)
+		{
+			S += "I " + Str(X.Id) + " " + W.Name(X.Source) + " " + W.Name(X.Word) + " " + Str(X.Who) + " " + Str(X.About) + " " + Str(X.Place) + " " + Str(X.Since) + " " + Str(X.MadeBy) + " "
+				+ Str(X.Endings, W) + " " + Str(X.Causes) + "\n";
 		}
 		return S;
 	}
@@ -669,15 +791,29 @@ namespace story
 				bOk = A.Done.size() == A.Duties.size() && A.Times.size() == A.Duties.size();
 				N.Agreements.push_back(A);
 			}
+			else if (K == "M" && F.size() == 2) { N.NextWant = R.Small(F[1]); }
+			else if (K == "I" && F.size() == 11)
+			{
+				Want X;
+				X.Id = R.Small(F[1]);
+				X.Source = R.Word(F[2]);
+				X.Word = R.Word(F[3]);
+				X.Who = R.Who(F[4]);
+				X.About = R.Who(F[5]);
+				X.Place = R.Who(F[6]);
+				X.Since = R.Num(F[7]);
+				X.MadeBy = R.Small(F[8]);
+				X.Endings = R.Endings(F[9]);
+				X.Causes = R.Smalls(F[10]);
+				bOk = X.Id < N.NextWant && N.Find(X.MadeBy) != nullptr;
+				N.Wants.push_back(X);
+			}
 			else { bOk = false; }
 			bOk = bOk && !R.bBad;
 		}
 		bOk = bOk && N.W.Count() >= OwnCount && N.W.Name(PartyGone) == "party_gone";
 		if (!bOk) { N = Ledger(); N.T = T; N.Raw = Raw; }
-		N.NoShape = N.W.Of("bad_shape");
-		N.NoCause = N.W.Of("bad_cause");
-		N.NoOne = N.W.Of("someone_not_here");
-		N.OverAlready = N.W.Of("over_already");
+		N.OwnWords();
 		*this = N;
 		return bOk;
 	}

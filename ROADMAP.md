@@ -48,7 +48,7 @@ that kind goes on that list before it is made.
 | Step | What it adds | Useful alone because | Measured by | Status |
 |---|---|---|---|---|
 | E1 Story ledger | A record of what happened, who saw it, who heard it and what caused it. No AI. | Any game can ask "who knows this, and how?" | Nobody ever knows something they could not have learned; same seed, same record | In progress |
-| E2 Agreements | People make and keep, or break, agreements that last until something the world can check. First kind: sharing food. No AI. | It changes who eats | The same worlds run with and without it | Planned |
+| E2 Agreements and wants | People make and keep, or break, agreements that last until something the world can check. First kind: sharing food. They also go after things that last: get someone fed, win back trust, make someone answer for it, pay someone back. No AI. | It changes who eats, and what people hold against each other | The same worlds run with and without it, and a separate checker finds no want without a real reason | In a test world, being counted |
 | E3 Storylines | Notices when events have become a story worth following, and keeps track of it | A game can say "this is worth going back to" | People who weren't told which is which pick the noticed ones over random ones | Proposed |
 | E4 Quest chains | Things a player can do about a storyline, with more than one way through | Tasks that come from real trouble | A robot player finishes them, or fails for a reason it can name | Proposed |
 | E5 Scenes and lines | Hands the voices a short record of what must be said, and by whom | Lines that match what happened | Blind comparison with plain fallback lines | Proposed |

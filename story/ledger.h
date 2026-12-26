@@ -135,6 +135,20 @@ namespace story
 		std::vector<std::int32_t> Times;       // by duty: how many times
 	};
 
+	/** Something one party is after, until an ending holds (decision 12). It makes nobody do anything: the game's own minds read it and act, or don't.
+	 *  Handed in by the same door as an agreement, with the same yes or no. What came of it is every event with MadeBy among its causes. */
+	struct Want
+	{
+		std::int32_t Id = -1;                  // (given by the ledger)
+		std::int32_t Source = 0;               // a word: what handed it in
+		std::int32_t Word = 0;                 // what they want
+		Party Who, About, Place;
+		std::int64_t Since = 0;
+		std::vector<Ending> Endings;
+		std::vector<std::int32_t> Causes;
+		std::int32_t MadeBy = -1;              // the event it began with (given by the ledger)
+	};
+
 	class Ledger;
 
 	/** The game's side. It has the last word on everything (decision 4). */
@@ -149,6 +163,10 @@ namespace story
 		virtual bool Holds(const Fact& F) const = 0;
 		/** Whether the party is still here to hold to anything. */
 		virtual bool IsHere(const Party& Who) const = 0;
+		/** 0 when the world could tell whether this want has ended, else a word for why not. (A game without wants needn't answer.) */
+		virtual std::int32_t WhyNotWant(const Want&, const Ledger&) const { return 0; }
+		/** 0 when this is something they would want, by their own mind and what they know; else a word for why not. */
+		virtual std::int32_t WontWant(const Want&, const Ledger&) const { return 0; }
 		/** The event that made the fact hold, when the game knows it (-1 not). */
 		virtual std::int32_t EventBehind(const Fact&) const { return -1; }
 
@@ -170,7 +188,8 @@ namespace story
 	{
 		std::int32_t KnowsMost = 64;           // the most one party keeps in mind; the lightest and oldest go first
 		std::int32_t WeightOwn = 30;           // how much more a thing weighs to somebody who took part in it, when a full mind has to drop one
-		std::int32_t WeightSaidNo = 25, WeightAgreed = 50, WeightEnded = 45, WeightBroke = 65;
+		std::int32_t WeightTold = 0;           // and how much more to somebody who was only told (below zero: hearsay fades before what they saw)
+		std::int32_t WeightSaidNo = 25, WeightAgreed = 50, WeightEnded = 45, WeightBroke = 65, WeightWanted = 55, WeightWantEnded = 55;
 		std::int32_t PartiesMost = 8, DutiesMost = 8, EndingsMost = 8, CausesMost = 8;
 	};
 
@@ -207,6 +226,8 @@ namespace story
 		Answer Propose(Proposal P, const Judge& Game);
 		/** Ends whatever is over: the first ending that holds, or a party no longer here. */
 		void Check(std::int64_t Time, const Judge& Game);
+		/** The same for wants alone: for a game whose wants can be settled by a promise that has only just ended. */
+		void CheckWants(std::int64_t Time, const Judge& Game);
 		void DidDuty(std::int32_t Agreement, std::size_t Duty, std::int64_t Amount);
 		/** Someone went back on their word: it ends here. The event's number, or -1. */
 		std::int32_t Broke(std::int32_t Agreement, const Party& Who, std::int64_t Time, const Party& Place, const std::vector<std::int32_t>& Causes);
@@ -214,6 +235,16 @@ namespace story
 		std::int32_t CannotGoOn(std::int32_t Agreement, const Party& Who, std::int64_t Time, std::int32_t Cause = -1);
 		const std::vector<Agreement>& Standing() const { return Agreements; }
 		const Agreement* FindAgreement(std::int32_t Id) const;
+
+		// Wants -----------------------------------------------------------------------------------------------------------------
+		/** The same door: the shape, then the world, then the one whose want it would be. (Answer.Agreement is the want's number.) */
+		Answer Intend(Want P, const Judge& Game);
+		/** They stop: they gave up, let it go, or found another way. The event's number, or -1. */
+		std::int32_t GiveUp(std::int32_t Want, std::int64_t Time, const Party& Place, std::int32_t Meaning, const std::vector<std::int32_t>& Causes);
+		const std::vector<Want>& Wanting() const { return Wants; }
+		const Want* FindWant(std::int32_t Id) const;
+		/** The want this party has with this word about that party, or null. */
+		const Want* WantOf(const Party& Who, std::int32_t Word, const Party& About) const;
 
 		// Keeping ---------------------------------------------------------------------------------------------------------------
 		/** Lets go of events nobody knows, nothing standing rests on, and nothing kept was caused by. How many went. */
@@ -231,9 +262,10 @@ namespace story
 		std::vector<Event> Events;             // rising id
 		std::map<Party, std::vector<Known>> Minds;   // each rising event
 		std::vector<Agreement> Agreements;     // standing, rising id
+		std::vector<Want> Wants;               // standing, rising id
 		std::vector<std::int32_t> Knowers;
 		std::vector<Party> Left;               // gone for good, rising: they learn nothing more
-		std::int32_t NextEvent = 0, NextProposal = 0, NextAgreement = 0, Faded = 0;
+		std::int32_t NextEvent = 0, NextProposal = 0, NextAgreement = 0, NextWant = 0, Faded = 0;
 		std::int64_t Last = INT64_MIN;
 		std::uint64_t Stream = 0x9e3779b97f4a7c15ull;
 
@@ -243,8 +275,12 @@ namespace story
 		std::int32_t WrongShape(const Proposal& P, const Judge& Game) const;
 		Answer Refused(const Proposal& P, Verdict What, std::int32_t Reason, const Party& By);
 		std::int32_t End(std::size_t At, std::int64_t Time, std::int32_t Word, std::int32_t Meaning, const Party& First, const Party& Place, const std::vector<std::int32_t>& Causes);
+		std::int32_t EndWant(std::size_t At, std::int64_t Time, const Party& Place, std::int32_t Meaning, const std::vector<std::int32_t>& Causes);
+		Answer SayWant(const Want& P, Answer A);
 		void SayProposal(const Proposal& P, const Answer& A);
 		std::int32_t NoShape = 0, NoCause = 0, NoOne = 0, OverAlready = 0;   // (the ledger's own reasons)
+		std::int32_t NWanted = 0, NWantEnded = 0, NWantAlready = 0, NWanterGone = 0, NTooLate = 0;
+		void OwnWords();
 	};
 
 	/** Faults planted on purpose, to prove the checks catch them. 0 in anything real; only a build made with STORY_BREAKS can set it. */

@@ -37,6 +37,12 @@ namespace
 			return 0;
 		}
 		std::int32_t SaysNo(const Party& Who, const Proposal&, const Ledger&) const override { return Who.Id == 9 ? Wont : 0; }
+		std::int32_t WhyNotWant(const Want& P, const Ledger&) const override
+		{
+			for (const Ending& E : P.Endings) { if (E.When.Word != Port && E.When.Word != Day) { return NoWord; } }
+			return 0;
+		}
+		std::int32_t WontWant(const Want& P, const Ledger&) const override { return P.Who.Id == 9 ? Wont : 0; }
 		bool Holds(const Fact& F) const override { return F.Word == Port ? bInPort : Today >= F.Amount; }
 		bool IsHere(const Party& Who) const override { return Who.Kind == Sailor && Ashore.count(Who.Id) == 0; }
 	};
@@ -225,6 +231,103 @@ namespace
 	}
 }
 
+namespace
+{
+	void Wanting()
+	{
+		Ledger L;
+		L.CanKnow(Sailor);
+		AShip S(L);
+		const std::int32_t Insult = L.Happened(At(L, "insulted", 1, { Man(2), Man(1) }));
+		Want X;
+		X.Since = 2;
+		X.Word = L.W.Of("get_even");
+		X.Source = L.W.Of("rule");
+		X.Who = Man(1);
+		X.About = Man(2);
+		X.Endings = { { { S.Port, { Ship, 0 }, 0 }, L.W.Of("let_it_go") } };
+		X.Causes = { Insult };
+		const Answer A = L.Intend(X, S);
+		Is(A.What == Verdict::Agreed && L.WantOf(Man(1), X.Word, Man(2)) && L.Find(A.Event)->Causes == std::vector<std::int32_t>{ Insult }, "a want stands, and its beginning says what caused it");
+		Is(L.Intend(X, S).What == Verdict::NotPossible && L.Wanting().size() == 1, "nobody wants the same thing twice at once");
+		Want Y = X;
+		Y.Who = Man(9);
+		Y.Causes = {};
+		Is(L.Intend(Y, S).What == Verdict::SaidNo && L.Wanting().size() == 1, "nobody can be made to want something");
+		Y.Who = Man(3);
+		Y.Endings[0].When.Word = L.W.Of("moon_falls");
+		Is(L.Intend(Y, S).Reason == S.NoWord, "a want the game couldn't tell the end of is refused");
+		Y.Endings = X.Endings;
+		Y.About = Man(4);
+		Y.Causes = { Insult };
+		Is(L.Intend(Y, S).What == Verdict::NotPossible, "nor one with a cause that has nothing to do with them");
+		const std::string Text = L.Save();
+		Ledger M;
+		Is(M.Load(Text) && M.Save() == Text && M.Fingerprint() == L.Fingerprint() && M.Wanting().size() == L.Wanting().size(), "wants are saved and loaded the same");
+		L.Fade(3);
+		Is(L.Find(A.Event) && L.Find(Insult), "what a standing want rests on stays");
+		S.bInPort = true;
+		L.Check(4, S);
+		Is(L.Wanting().empty() && L.Find(L.EventsEver() - 1)->Detail == L.W.Of("let_it_go"), "it ends when its ending holds");
+
+		Ledger G;
+		G.CanKnow(Sailor);
+		AShip T(G);
+		Want Z;
+		Z.Since = 1;
+		Z.Word = G.W.Of("find_him");
+		Z.Source = G.W.Of("rule");
+		Z.Who = Man(1);
+		Z.About = Man(2);
+		Z.Endings = { { { T.Port, { Ship, 0 }, 0 }, G.W.Of("found") } };
+		const std::int32_t First = G.Intend(Z, T).Agreement;
+		Z.About = Man(3);
+		const std::int32_t Second = G.Intend(Z, T).Agreement;
+		Is(G.GiveUp(Second, 2, Deck, G.W.Of("gave_up"), {}) >= 0 && G.GiveUp(Second, 2, Deck, G.W.Of("gave_up"), {}) == -1 && G.FindWant(First), "they can give up, once");
+		T.Ashore.insert(2);
+		G.Gone(Man(2), 3);
+		G.Check(3, T);
+		Is(G.Wanting().empty() && G.Find(G.EventsEver() - 1)->Detail == G.W.Of("too_late"), "it is too late once the one it was about is gone");
+
+		Ledger H;                              // (a mind that holds three things)
+		H.CanKnow(Sailor);
+		H.T.KnowsMost = 3;
+		AShip U(H);
+		Event Small = At(H, "snubbed", 1, { Man(2), Man(1) });
+		Small.Weight = 1;
+		const std::int32_t Snub = H.Happened(Small);
+		Want Q;
+		Q.Since = 1;
+		Q.Word = H.W.Of("get_even");
+		Q.Source = H.W.Of("rule");
+		Q.Who = Man(1);
+		Q.About = Man(2);
+		Q.Endings = { { { U.Port, { Ship, 0 }, 0 }, H.W.Of("let_it_go") } };
+		Q.Causes = { Snub };
+		H.Intend(Q, U);
+		for (std::int32_t I = 0; I < 5; ++I) { H.Happened(At(H, "storm", 2 + I, { Man(1) })); }
+		Is(H.Knows(Man(1), Snub), "nobody forgets why they want something while they still want it");
+		U.bInPort = true;
+		H.CheckWants(9, U);
+		Is(H.Wanting().empty(), "wants can be settled without looking at the agreements");
+		H.Happened(At(H, "storm", 10, { Man(1) }));
+		Is(!H.Knows(Man(1), Snub), "and once it is over, small things are forgotten like any other");
+
+		Ledger K;
+		K.CanKnow(Sailor);
+		K.T.KnowsMost = 1;
+		K.T.WeightTold = -35;
+		Event Far = At(K, "sank", 1, { Man(5) });
+		Far.Weight = 60;
+		Event Near2 = At(K, "sang", 2, { Man(6) });
+		Near2.Weight = 40;
+		const std::int32_t Heard = K.Happened(Far), Seen = K.Happened(Near2);
+		K.Saw(Man(1), Seen, 2);
+		K.Told(Man(5), Man(1), Heard, 3);
+		Is(K.Knows(Man(1), Seen) && !K.Knows(Man(1), Heard), "with hearsay set lighter, what they saw outlasts what they were told");
+	}
+}
+
 int main()
 {
 	Knowing();
@@ -235,6 +338,7 @@ int main()
 	Fading();
 	Saving();
 	SameEveryTime();
+	Wanting();
 	std::printf("%d of %d ledger checks passed\n", Ran - Failed, Ran);
 	return Failed ? 1 : 0;
 }
