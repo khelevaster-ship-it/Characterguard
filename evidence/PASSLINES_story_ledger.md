@@ -59,3 +59,23 @@ of them nonsense on purpose (dead people, unknown words, food below zero, ending
 ## If it fails
 
 The failure is written up as it stands. E1 failing on L1 to L5 stops the work until fixed, and the fix is counted on fresh seeds (2001 to 3000). E2 failing P2 or P6 means the rule is wrong, and it stays out of any game.
+
+## Frozen before the count (26 Dec 2026, added after practice on seeds 1 to 60 only)
+
+No mark above has been changed. The ledger's code is the commit that adds this section. The link to the test world, the separate checker and the paired-run scripts aren't in this repository; together their
+SHA-256 is `453bb628ad183f079df7cb8163bdf04ceaa5b32cbdcb7a18e387f1c247ac7176`.
+
+**The rule's numbers.** Short means a day's hunger of 6,000 or more out of 10,000 (the test world's own line for "weak"), and it is news after 5 days running. A person asks at most once in 30 days. They ask for 3
+units a meal out of 12. Nobody owes more than 6 units a meal. The chance of going back on it is at most 0.6% a meal, for the hungriest and least honest. The band's hungry time begins under 70% food a head and is
+over above 74%. The ending is the first of these that fits why they are short: they are ill or hurt (until well), an orphan (until grown), a hungry time (until there is enough), winter (until it is over),
+otherwise 30 days.
+
+**What the paired runs block.** The chosen pair's asks are answered as a no would be: the asker loses that month's ask. A harder version, where the asker turns to someone else at once, is run and reported beside
+it without a mark.
+
+**What I already expect from practice.** P4 will probably fail: about 80% of agreements are kept to their end and 18% broken, and deaths and partings are near 1% each, because most agreements last one winter. P5 will
+probably fail too, at about half its mark. They stay as they are.
+
+**How the ten stories are picked.** For story *i* (1 to 10) take the SHA-256 of "story *i*" as a number. Its remainder by 1,000, plus 1001, is the seed. Odd stories have agreements on, even ones off. The start is a
+day in years 5 to 45, from the same number divided by 1,000. The person is drawn, by the next digits, from everyone aged 14 or over in the village that day. The story is what that person took part in over the
+next three years, with what directly caused it, at most 15 lines, the weightiest kept. Fewer than 6 lines: the next person in the same draw. No story is dropped for being dull.
