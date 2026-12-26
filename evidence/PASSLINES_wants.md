@@ -46,3 +46,5 @@ ledger doesn't know them, and a fifth needs no change to it.
 - W10 was run before the count, on two practice worlds: 10 of 10 planted faults caught in each, and both untouched records passed.
 - **Expected to fail:** W5 for "make someone answer for it". In practice 59% are let go and 30% forgiven, and no third ending reaches 5%. The mark stays.
 - The first version's own marks and counts (`PASSLINES_story_ledger.md`) are untouched. They are counted on the version before wants.
+- **Changed after the freeze, before any counted want was drawn or read:** the wording of the followed wants, not which ones are picked. It now gives a child's age and, at the end, what became of everyone it was about.
+  The program that words them has the SHA-256 `253984f4af46e0eb5fbd8bdd4f0a747b8fcf3101e719b57b8eea03d885cc8ccf`. The one that lists and counts is still the first.
