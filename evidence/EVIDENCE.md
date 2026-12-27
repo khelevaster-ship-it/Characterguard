@@ -25,5 +25,6 @@ written before each run and failures are kept.
 | Story engine, promises to share food (same worlds) | 4 of 7 marks passed. **Failed:** nearly everybody gets one some time; too few end in a death or a parting; the wording and the need rarely part | RESULTS_story_ledger.md |
 | Story engine, random proposals from outside (200 worlds) | 4 of 4 marks passed: 0 impossible ones accepted, 29,443 of a kind nobody planned carried out | RESULTS_story_ledger.md |
 | Story engine, wants that last (300 test worlds, no AI) | 8 of 10 marks passed. **Failed:** grudges end in too few ways; one record of 300 was over 1 MB | RESULTS_wants.md |
+| Story engine, more than food: love, leaving, crafts, sickness (200 test worlds, no AI) | 10 of 11 marks passed. **Failed:** 3 findings where a recovery was never written down. Cost: 18.7% fewer people alive than in the world as it was | RESULTS_lives.md |
 
-Pass lines: PASSLINES_v0.1.md, PASSLINES_v0.2.md, PASSLINES.md (v0.2.1), PASSLINES_v0.3.md, PASSLINES_v0.4.md, PASSLINES_story_ledger.md, PASSLINES_wants.md.
+Pass lines: PASSLINES_v0.1.md, PASSLINES_v0.2.md, PASSLINES.md (v0.2.1), PASSLINES_v0.3.md, PASSLINES_v0.4.md, PASSLINES_story_ledger.md, PASSLINES_wants.md, PASSLINES_lives.md.
