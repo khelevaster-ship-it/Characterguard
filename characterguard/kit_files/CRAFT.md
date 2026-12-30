@@ -18,3 +18,14 @@ Write to these. They are not a score; a scene can follow all of them and still b
 10. **Don't over-explain.** Trust the reader. No asides in brackets that explain the joke, the reason or the term; if it
     matters, a character can ask. (Owner's note, 4 Dec 2026.)
 11. **Let some things stay unsaid** between scenes too: not every thread resolves, not every question is answered at once.
+12. **Let the viewpoint character think.** Rules 3 and 4 are about speech and bodies, not the mind. In narration, let
+    the character whose side we are on notice things, remember, misjudge, and want, in her own words. A reader who
+    only sees "she did this, he did that" calls it robotic (owner's reader, 4 Dec 2026). Cut beats that only move people
+    around; the scene check counts sentences that open with a name or he/she and notes a scene well above novels.
+    Don't dodge the count by turning sentences round ("Up the hill went Tobb"): that is a new habit, not a fix.
+13. **Don't explain the reason for a gesture.** "which was his way", "because it was going to fall", "it was something
+    to do with them": if the act is clear, the reason is the reader's to find.
+14. **Don't tease and then reveal.** "What really gave them away was rhythm." "The real difference is trust." "The catch?
+    It costs money." Each holds back the point and drops it at the end like a punchline. Say the point first: "Rhythm gave
+    it away." In dialogue and in narration. People do talk this way now and then, so one is fine for a character whose
+    card says so; a whole cast doing it is the writer's habit. The scene check quotes each one as a note.

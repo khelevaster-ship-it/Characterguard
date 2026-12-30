@@ -27,10 +27,15 @@ format ("row 363" in a CSV, "line 364" in a text file).
   overuse ("it's not X, it's Y", "doesn't X, it just Y", "not only X but Y"), with up to three of their sentences. It is a
   style note: it never changes the voice flags or stops `--gate`. When most of a cast shares the habit, the report says it
   is probably the writer's (or the writing AI's), not the characters'.
+  It also notes the tease-then-reveal line ("What really gave them away was rhythm.", "The real difference is trust.",
+  "The catch? It costs money.") when at least half the cast does it; one character who talks that way is left alone. This
+  one missed its pass line (people use it more than models in our test texts), so it is a note only and never counts
+  toward an AI-habits flag. [evidence/RESULTS_v0.5_reveal.md](../evidence/RESULTS_v0.5_reveal.md).
 
 ## One text on its own (AI habits)
 `python -m characterguard.habits FILE` (or `-` to paste text) checks a single text, such as a draft post or a page of
-generated lore, for antithesis and for unusually even sentence and paragraph lengths. It exits 1 when one of them passes
+generated lore, for antithesis and for unusually even sentence and paragraph lengths, and quotes any tease-then-reveal line
+with "Say the point first" (a note only). It exits 1 when one of them passes
 its flag line. For lines generated live, `habits.unlike_own(new_line, the_characters_own_lines)` says whether a new line
 uses antithesis when the character's own lines rarely do. Figures and limits: [evidence/RESULTS_v0.3.md](../evidence/RESULTS_v0.3.md).
 Antithesis alone flags only about 1 in 6 texts from recent chat models (and 1 in 18 human texts), so read the sentences

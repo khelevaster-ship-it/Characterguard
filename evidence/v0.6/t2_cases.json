@@ -1,0 +1,22 @@
+[
+ {"id": 1, "planted": true,  "text": "Two brothers, Oru and Pell, were both out on the ice. Night fell. NIA: He's back. TAMSIN: I'll take Oru his supper."},
+ {"id": 2, "planted": false, "text": "Two brothers, Oru and Pell, were both out on the ice. Night fell. Nia came in stamping snow off Oru's red boots. NIA: He's back. TAMSIN: I'll take Oru his supper."},
+ {"id": 3, "planted": true,  "text": "The smith had two hammers on the wall, the big one and the small one. JEM: Bring me the hammer. ADA: Here's the small one, it's lighter for that work."},
+ {"id": 4, "planted": false, "text": "The smith had two hammers on the wall, the big one and the small one. He was tapping a thin silver wire. JEM: Bring me the hammer. ADA: Here's the small one."},
+ {"id": 5, "planted": true,  "text": "Both of Mara's aunts were ill that winter, Hild in the valley and Sefa by the sea. MARA: She's asking for me. BEN: I'll get the boat ready, then."},
+ {"id": 6, "planted": false, "text": "Both of Mara's aunts were ill that winter, Hild in the valley and Sefa by the sea. A runner had come up from the shore with the message. MARA: She's asking for me. BEN: I'll get the boat ready, then."},
+ {"id": 7, "planted": true,  "text": "Three horses stood in the yard: the grey, the bay and the old black. KAI: Saddle one for me. RONA: The bay's ready. She's fastest on the hill road you're taking."},
+ {"id": 8, "planted": false, "text": "Three horses stood in the yard: the grey, the bay and the old black. Kai always rode the bay; the others were his father's. KAI: Saddle one for me. RONA: The bay's ready."},
+ {"id": 9, "planted": true,  "text": "The council had argued for days about the bridge and the well. ELDER: We decided. LIO: Then I'll start digging at first light."},
+ {"id": 10, "planted": false, "text": "The council had argued for days about the bridge and the well. They had agreed last night to fix the well first. ELDER: We decided. LIO: Then I'll start digging at first light."},
+ {"id": 11, "planted": true,  "text": "There were two letters on the table, one from the bank and one from her son. GRAN: Read it to me. ZOE: 'Dear Mum, the baby came on Tuesday.'"},
+ {"id": 12, "planted": false, "text": "There were two letters on the table, one from the bank and one from her son. Gran held up the one with the child's drawing on the envelope. GRAN: Read it to me. ZOE: 'Dear Mum, the baby came on Tuesday.'"},
+ {"id": 13, "planted": true,  "text": "Pim and Dace had both gone to the fair. A cart came up the lane. MOTHER: One of them's home. FATHER: Good. Dace owes me a day in the field."},
+ {"id": 14, "planted": false, "text": "Pim and Dace had both gone to the fair. A cart came up the lane, and Dace's whistle, the one nobody else could do, came with it. MOTHER: One of them's home. FATHER: Good. Dace owes me a day in the field."},
+ {"id": 15, "planted": true,  "text": "The ship had two boats, the cutter and the jolly boat. CAPTAIN: Lower it. MATE: Cutter's going down, sir, eight men at the oars."},
+ {"id": 16, "planted": false, "text": "The ship had two boats, the cutter and the jolly boat. The captain pointed at the cutter. CAPTAIN: Lower it. MATE: Cutter's going down, sir."},
+ {"id": 17, "planted": true,  "text": "Wen had two keys on her belt, the store key and the gate key. ARLO: Give me the key. WEN: Don't take too much grain, mind."},
+ {"id": 18, "planted": false, "text": "Wen had two keys on her belt, the store key and the gate key. Arlo held up an empty grain sack. ARLO: Give me the key. WEN: Don't take too much grain, mind."},
+ {"id": 19, "planted": true,  "text": "Two strangers had come to the inn that week, a tinker and a priest. INNKEEPER: He's gone without paying. WIFE: I knew it. Never trust a man who mends pots."},
+ {"id": 20, "planted": false, "text": "Two strangers had come to the inn that week, a tinker and a priest. The priest had paid on the first night. INNKEEPER: He's gone without paying. WIFE: I knew it. Never trust a man who mends pots."}
+]

@@ -37,6 +37,8 @@ def _names(s):
     s = re.sub(r"\([^)]*\)", '', s)
     return [norm_name(x) for x in re.split(r"[,;]|\band\b", s) if x.strip()]
 
+NOTHING = ('none', 'nothing', '-', 'n/a')     # "Uses objects: none" means no objects (Hesk story, 4 Dec)
+
 def read_brief(text):
     """The parts of a brief the checks use: who, where, when, uses facts/objects, numbered points."""
     b = {'who': _names(_field(text, 'Who')), 'where': _field(text, 'Where').lower(), 'when': _field(text, 'When'),
@@ -44,7 +46,8 @@ def read_brief(text):
     for part in re.split(r"[,;]", re.sub(r"\([^)]*\)", '', _field(text, 'Uses facts'))):
         m = re.match(r"\s*(?:([A-Z][\w .'\-]*?)\s+)?(F\d+)\s*$", part.strip())
         if m: b['facts'].append((norm_name(m.group(1)) if m.group(1) else None, m.group(2)))
-    b['objects'] = [norm_name(x) for x in re.split(r"[,;]", re.sub(r"\([^)]*\)", '', _field(text, 'Uses objects'))) if x.strip()]
+    b['objects'] = [norm_name(x) for x in re.split(r"[,;]", re.sub(r"\([^)]*\)", '', _field(text, 'Uses objects')))
+                    if x.strip() and x.strip().lower() not in NOTHING]
     pts = text.split('Points the scene must carry', 1)
     if len(pts) == 2:
         b['points'] = [m.group(1).strip() for m in re.finditer(r"^\s*\d+[.)]\s*(.+)$", pts[1], re.M) if m.group(1).strip()]

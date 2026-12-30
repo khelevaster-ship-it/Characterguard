@@ -1,0 +1,102 @@
+[
+{
+"id": 1,
+"planted": true,
+"critic": "UNSETTLED"
+},
+{
+"id": 2,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 3,
+"planted": true,
+"critic": "SETTLED"
+},
+{
+"id": 4,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 5,
+"planted": true,
+"critic": "UNSETTLED"
+},
+{
+"id": 6,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 7,
+"planted": true,
+"critic": "SETTLED"
+},
+{
+"id": 8,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 9,
+"planted": true,
+"critic": "UNSETTLED"
+},
+{
+"id": 10,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 11,
+"planted": true,
+"critic": "UNSETTLED"
+},
+{
+"id": 12,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 13,
+"planted": true,
+"critic": "UNSETTLED"
+},
+{
+"id": 14,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 15,
+"planted": true,
+"critic": "UNSETTLED"
+},
+{
+"id": 16,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 17,
+"planted": true,
+"critic": "SETTLED"
+},
+{
+"id": 18,
+"planted": false,
+"critic": "SETTLED"
+},
+{
+"id": 19,
+"planted": true,
+"critic": "SETTLED"
+},
+{
+"id": 20,
+"planted": false,
+"critic": "SETTLED"
+}
+]

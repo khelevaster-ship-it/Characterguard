@@ -4,7 +4,7 @@ import csv, io, json, os, re
 from . import cards, record, phrases, casting, habits
 from .story import Story, speech, narration
 
-CRITIC_QUESTIONS = 15
+CRITIC_QUESTIONS = 16
 
 # ---------- one scene ----------
 
@@ -19,6 +19,10 @@ def check_scene(story, sc):
         for p in probs:
             if p['scene'] == sc: (out['must'] if p['must'] else out['may']).append(f"Record: {p['text']}.")
     if story.on('card_rules'):
+        for who in sorted({w for w, _, _ in rows if w != 'NARRATION'} - set(story.cards)):
+            # trial T1: a cut-off setup left two speakers with no card and nothing said so
+            out['may'].append(f"{who} speaks here but has no card in cast/. Write one (the minor template will do) so the "
+                              f"checks and the critic know how {who} talks.")
         for h in cards.never_words(story, sc):
             out['must'].append(f"Row {h['row']}: {h['who']} says \"{h['word']}\", which is on their Never list: \"{h['line']}\"")
         for h in cards.copied_lines(story, sc):
@@ -32,6 +36,15 @@ def check_scene(story, sc):
             for h in hits:
                 out['may'].append(f"Row {h['row']}: {who} uses \"{h['kind']}\" (an AI habit; say the second half plainly unless they argue this way): \"{h['sentence']}\"")
         nar = ' '.join(l for _, l, _ in narration(rows))
+        b = action_beats(nar, story.cards)
+        if b and b[2]:
+            out['may'].append(f"Narration: {b[0]} of {b[1]} sentences start with a character's name or he/she ({b[0] / b[1]:.0%}). "
+                              f"In 16 novels it is about 1 in 3, and a scene-sized stretch passes {BEATS_LINE:.0%} under 2% of the "
+                              "time. Let the viewpoint character notice, think and remember; cut beats that only move people.")
+        for who, line, n in rows:   # tease-then-reveal: missed its pass line (RESULTS_v0.5_reveal.md), so a note only
+            for h in habits.find_reveals(line):
+                out['info'].append(f"Row {n}: {'narration' if who == 'NARRATION' else who}: \"{h['sentence']}\" "
+                                   f"{habits.REVEAL_ADVICE} (Unless this character talks that way on purpose.)")
         if nar:
             r = habits.check(nar)
             if r['sent_flag']: out['may'].append("Narration sentences are unusually even in length.")
@@ -48,6 +61,42 @@ def check_scene(story, sc):
                        if any(c.minor for c in story.cards.values()) else '')
     out['info'] = [x for x in out['info'] if x]
     return out
+
+# ---------- action beats in narration (owner's reader, 4 Dec: "he does that, she does this") ----------
+BEATS_LINE, BEATS_MIN = 0.57, 12      # the line: the highest 90th-percentile window in 10 novels; held-out 6 novels 1.7%
+
+def action_beats(text, cards):
+    """(beats, sentences, over_line) for narration text: sentences that open with he/she/they/it/I/we/his/her/their
+    or a cast name. None when there are fewer than BEATS_MIN sentences."""
+    names = sorted({n.title() for n in cards} | {n for n in cards}, key=len, reverse=True)
+    starts = re.compile(r"(?:He|She|They|It|I|We|His|Her|Their" + ''.join('|' + re.escape(n) for n in names) + r")\b")
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", ' ', text)) if len(x.split()) >= 3]
+    if len(sents) < BEATS_MIN: return None
+    n = sum(1 for x in sents if starts.match(x.strip()))
+    return n, len(sents), n / len(sents) > BEATS_LINE
+
+# ---------- repeated devices across a story (owner's reader, 4 Dec: "doubled phrases", "and knew") ----------
+DEVICE_LINE, DEVICE_MIN_WORDS = 1.75, 1500   # per 1,000 words; the highest 90th-percentile 2,800-word window in 10
+                                             # novels; 6 held-out novels pass it in 2.0% of windows (RESULTS_v0.4.md)
+REALISE = re.compile(r"\b(?:and|then)\s+(?:she|he|they|i)?\s*(?:knew|understood|realised|realized|saw that)\b|"
+                     r"\bfound (?:that )?(?:she|he|they|i) (?:did not|didn't|could not|couldn't|was|had)\b|\ball at once\b|"
+                     r"\bthen (?:she|he|they|i) could\b", re.I)
+
+def devices(text):
+    """Doubled sentence openings, sentences that end as they began, and tidy realisations, per 1,000 words, with
+    examples. Story-level only: a single scene is too short to say anything."""
+    ss = [x for x in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", ' ', text)) if x.strip()]
+    words = lambda x: re.findall(r"[a-z']+", x.lower())
+    n = len(words(text))
+    ex = []
+    for a, b in zip(ss, ss[1:]):
+        wa, wb = words(a), words(b)
+        if len(wa) >= 2 and len(wb) >= 2 and wa[:2] == wb[:2] and wa[0] not in ('the', 'she', 'he', 'it', 'i', 'they', 'and', 'but', 'a'):
+            ex.append(a + ' ' + b)
+    ex += [x for x in ss if len(words(x)) >= 5 and words(x)[:2] == words(x)[-2:]]
+    ex += [m.group(0) for m in REALISE.finditer(text)]
+    rate = len(ex) * 1000 / n if n else 0.0
+    return {'words': n, 'rate': rate, 'examples': ex, 'flag': n >= DEVICE_MIN_WORDS and rate > DEVICE_LINE}
 
 # ---------- the critic's notes (form only) ----------
 
@@ -68,9 +117,11 @@ def check_critic(story, sc):
     spots = re.findall(r"\d+", m.group(1)) if m else []
     if len(spots) > 5: out.append(f"{len(spots)} spots listed; at most five.")
     scene_text = ' '.join(l for _, l, _ in story.scenes.get(sc, [])).lower()
+    lp = story.note_path(sc, 'log')     # after the revise round a quoted line may be gone; the log must quote it then
+    log_text = open(lp, encoding='utf-8').read() if os.path.exists(lp) else ''
     norm = lambda s: re.sub(r"[^a-z0-9' ]", '', s.lower().replace('’', "'"))
     for q in re.findall(r"[\"“]([^\"”]{4,})[\"”]", text):
-        if norm(q).strip() and norm(q).strip() not in norm(scene_text):
+        if norm(q).strip() and norm(q).strip() not in norm(scene_text) and norm(q).strip() not in norm(log_text):
             out.append(f"Quoted line not found in the scene: \"{q}\".")
     if SCORE.search(text): out.append("The notes give a score, grade or percentage. The critic never scores.")
     if ADVICE.search(text): out.append("The notes suggest new wording. The critic only quotes and says why.")
@@ -109,6 +160,13 @@ def report(story):
     lines += ["## Must-fix notes still open"] + ([f"- Scene {sc}: {x}" for sc, x in must] or ["None."]) + [""]
     two = [(sc, x) for sc in ids for x in check_log(story, sc)]
     if two: lines += ["## Revise rounds"] + [f"- Scene {sc}: {x}" for sc, x in two] + [""]
+    allt = ' '.join(l for sc in ids for _, l, _ in story.scenes.get(sc, []))
+    dv = devices(allt) if story.on('ai_habits') else None
+    if dv and dv['flag']:
+        lines += ["## Repeated devices",
+                  f"- {len(dv['examples'])} doubled openings, echoes and neat realisations in {dv['words']:,} words "
+                  f"({dv['rate']:.1f} per 1,000; novels stay under {DEVICE_LINE} in 98% of stretches this long). Read these:"] + \
+                 [f"  - \"{x}\"" for x in dv['examples'][:8]] + [""]
     minor = sorted(n for n, c in story.cards.items() if c.minor)
     off = [k for k in ('voice_check', 'sound_alike') if not story.on(k)]
     lines += ["## What was not checked",

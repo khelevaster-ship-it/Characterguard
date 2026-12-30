@@ -16,4 +16,5 @@ When cornered:
 Nearest voice:            Differs:
 
 ## Lines (approved; never changed after casting)
+(These show how this person talks. Never put one into a scene; the check flags a copied line.)
 > 
